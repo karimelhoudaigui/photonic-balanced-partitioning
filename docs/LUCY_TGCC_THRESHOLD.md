@@ -133,8 +133,44 @@ python3 -m $M analyze --capture <dir> [--capture <dir> ...] --output results/qpu
 
 | # | Circuit | Plan SHA-256 | Commit | Job | État |
 | --- | --- | --- | --- | --- | --- |
-| — | identity | `8e60461b…3f14` | `0ff247c` | aucun | 30/11 ≈12:00 UTC, refusé avant soumission (`calibration`) ; trace `lucy-identity-capture-01` |
-| 1 | identity | `8e60461b…3f14` | `0ff247c` | **SJob105058** | soumis 12:20:08 UTC, `slurm_sent` ; QPU en calibration à 12:42 (file=1) ; résultat en attente |
+| — | identity | `8e60461b…3f14` | `0ff247c` | aucun | 12:10 et 12:11 UTC, refusés avant soumission (`calibration`) ; traces `lucy-identity-capture-01--`, `-01` |
+| 1 | identity | `8e60461b…3f14` | `0ff247c` | **SJob105058** | soumis 12:20:08, exécuté 12:48:49–12:49:03 UTC (attente d'une calibration) ; **capturé** |
 
-Registre au 30/11 12:20 UTC : 1 acquisition, 1 000 shots réservés sur 3 000.
-Aucun résultat matériel n'est encore disponible ; aucun n'est revendiqué.
+Registre : 1 acquisition, 1 000 shots réservés sur 3 000.
+Enregistrement versionné : [01-identity-SJob105058.json](../qpu/tgcc/acquisitions/01-identity-SJob105058.json)
+(comptes, empreintes des fichiers natifs, provenance, analyse). Les fichiers
+natifs restent sur TGCC (et copie opérateur), hors Git.
+
+Comportement client constaté : avec qlmaas 1.14.1, `QuandelaQPU.submit()`
+**ne rend la main qu'à la fin du job** (identifiants et résultat écrits à
+12:49). Le délai local doit donc couvrir file d'attente et calibrations.
+
+### Résultat 1 — identité (SJob105058)
+
+1 000 détections non vides (shots fournisseur), `physical_attempts=null` :
+
+| Motif de clics (modes logiques 0123) | Counts |
+| --- | --- |
+| `0100` | 523 |
+| `1000` | 463 |
+| `1100` | 14 |
+| tout autre motif (clics en 2 ou 3, ≥ 3 clics) | 0 |
+
+* **Routage conforme** : 986/986 clics simples en modes 0/1 (borne Wilson
+  95 % basse 0,996) et 14/14 coïncidences sur `1100` (borne basse 0,785).
+  Aucun clic en modes 2/3 : diaphonie < 0,39 % (borne haute) à ce niveau de
+  statistique.
+* **Fraction de coïncidences** `c = 0,014` [0,0084 ; 0,0234]. Pour comparaison
+  seulement, η/(2−η) avec la transmittance *déclarée* 2,82 % donne 0,0143 ; ce
+  n'est pas une mesure indépendante de η (hypothèses : transmissions égales,
+  dark counts négligés).
+* **Clics simples asymétriques** : mode 1 = 0,530 [0,499 ; 0,561] au lieu de
+  0,5 (écart à la limite de l'intervalle). Avec η petit, cela indiquerait une
+  efficacité du chemin du mode 1 (entrée physique 2) ≈ 13 % plus élevée que celle
+  du mode 0. À surveiller : l'analyse HOM suppose des transmissions égales ; un
+  écart de cet ordre biaise peu le rapport r mais doit être reporté comme limite.
+* Champs fournisseur conservés sans interprétation : `physical_perf = 0,00197`,
+  `logical_perf = 1`, `computed_circuit` (circuit compilé sur la puce).
+
+Conclusion : la préparation, le routage et la chaîne de mesure sont validés
+pour ce circuit ; les contrôles permettent de poursuivre avec HOM.
