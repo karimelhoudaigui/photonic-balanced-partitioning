@@ -73,3 +73,4 @@ paper/*.bbl
 paper/*.out
 paper/*.toc
 paper/*.synctex.gz
+.source-commit

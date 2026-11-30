@@ -50,8 +50,15 @@ def metadata():
         commit = git.stdout.strip() if git.returncode == 0 else None
     except (OSError, subprocess.TimeoutExpired):
         commit = None
+    commit_source = "git" if commit else None
+    marker = ROOT / ".source-commit"
+    if not commit and marker.is_file():
+        # Copies without .git (rsync to TGCC) carry the commit written before transfer.
+        text = marker.read_text().strip()
+        if len(text) == 40 and all(c in "0123456789abcdef" for c in text):
+            commit, commit_source = text, ".source-commit (not verifiable without .git)"
     return {"created_utc": datetime.now(timezone.utc).isoformat(),
-            "git_commit": commit,
+            "git_commit": commit, "git_commit_source": commit_source,
             "adapter_sha256": sha(__file__), "python": sys.version.split()[0],
             "packages": versions, "credential_values_recorded": False}
 
