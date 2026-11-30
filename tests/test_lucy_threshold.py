@@ -253,3 +253,12 @@ def test_single_click_marginals():
                "patterns": {"1000": 25, "0100": 25, "0010": 25, "0001": 25, "1100": 3}}
     check = t.single_click_check(summary)
     assert check["single_click_events"] == 100 and check["max_abs_deviation"] == pytest.approx(0)
+
+
+@pytest.mark.parametrize("status,verdict", [("calibration", "BLOCK"), ("running", "PASS")])
+def test_live_check_reports_without_submitting(tmp_path, status, verdict):
+    _, auth, _ = setup(tmp_path)
+    runtime, calls, _, _ = mock_runtime(status=status)
+    report = t.live_check(auth, tmp_path / "chk", runtime_factory=runtime)
+    assert report["verdict"].startswith(verdict) and report["submit_called"] is False
+    assert not any(c[0] == "submit" for c in calls)

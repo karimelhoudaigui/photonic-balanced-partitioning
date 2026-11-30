@@ -468,6 +468,29 @@ def preflight(plan_path, output, *, runtime_factory=None):
     return report
 
 
+def live_check(authorization, output, *, runtime_factory=v1.load_runtime):
+    """Query live specs and apply the pre-submission checks; never submits."""
+    auth = json.loads(Path(authorization).read_text())
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    _, helper, factory = runtime_factory()
+    with v1.bounded_wait(120):
+        snapshot = live_snapshot(factory(), helper)
+    v1.write_json(output / "live-specs.json", serializable_snapshot(snapshot))
+    try:
+        check_live(snapshot, auth)
+        verdict = "PASS"
+    except ValueError as error:
+        verdict = "BLOCK: " + str(error)
+    report = {"verdict": verdict, "platform_status": snapshot.get("platform_status"),
+              "waiting_jobs": snapshot.get("waiting_jobs"),
+              "performances": snapshot.get("performances"),
+              "provider_name": snapshot.get("provider_name"),
+              "queried_utc": snapshot["queried_utc"], "submit_called": False}
+    v1.write_json(output / "live-check.json", report)
+    return report
+
+
 def job_status(job_id, *, connection_factory=None):
     if connection_factory is None:
         from qat.qlmaas import QLMaaSConnection as connection_factory
@@ -651,6 +674,9 @@ def main(argv=None):
     pre = sub.add_parser("preflight", help="Build the exact job offline in ccc-quantum")
     pre.add_argument("--plan", required=True, type=Path)
     pre.add_argument("--output", required=True, type=Path)
+    chk = sub.add_parser("live-check", help="Live specs + pre-submission checks; never submits")
+    chk.add_argument("--authorization", required=True, type=Path)
+    chk.add_argument("--output", required=True, type=Path)
     sta = sub.add_parser("status", help="Status of an existing job; never submits")
     sta.add_argument("--job-id", required=True)
     ana = sub.add_parser("analyze", help="Analyze preserved captures (local)")
@@ -673,6 +699,8 @@ def main(argv=None):
         result = fetch(args.job_id, args.plan, args.output)
     elif args.command == "preflight":
         result = preflight(args.plan, args.output)
+    elif args.command == "live-check":
+        result = live_check(args.authorization, args.output)
     elif args.command == "status":
         result = {"job_id": args.job_id, "status": job_status(args.job_id)}
     else:
