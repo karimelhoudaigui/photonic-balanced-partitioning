@@ -305,3 +305,22 @@ def test_hom_reference_pair_mixing_and_calibration_sensitivity(tmp_path):
     corr = sens["corrected_ratios"]["identity"]
     assert corr["corrected_ratio"] == pytest.approx(corr["raw_ratio"] * corr["declared_eta_correction_factor"])
     assert sens["corrected_ratios"]["pair_mixing"]["declared_eta_correction_factor"] == pytest.approx(1)
+
+
+def test_hom_conditional_exact_test():
+    mk = lambda cid, c: {"circuit_id": cid, "coincidence_fraction": {"successes": c, "trials": 1000}}
+    hom, ident, mix = mk("hom", 1), mk("identity", 14), mk("pair_mixing", 15)
+    both = t.hom_conditional_test(hom, [ident, mix])
+    # C_hom | 30 ~ Bin(30, 0.2) under r=1/2: P(X<=1) = 0.8^30 + 30*0.2*0.8^29
+    assert both["p_value_vs_distinguishable_r_half"] == pytest.approx(.8**30 + 6 * .8**29)
+    assert both["ratio_95_clopper_pearson"]["estimate"] == pytest.approx((1 / 29) * 2)
+    assert 0 < both["visibility_1_minus_2r"]["low"] < both["visibility_1_minus_2r"]["estimate"]
+    eta = {"hom": .0225, "identity": .0282, "pair_mixing": .0245}
+    corr = t.hom_conditional_test(hom, [ident, mix], eta)
+    assert corr["p_value_vs_distinguishable_r_half"] > both["p_value_vs_distinguishable_r_half"]
+
+
+def test_provenance_hashes_threshold_module():
+    meta = t.metadata()
+    assert meta["threshold_module_sha256"] == offline.digest(Path(t.__file__).read_bytes())
+    assert meta["credential_values_recorded"] is False

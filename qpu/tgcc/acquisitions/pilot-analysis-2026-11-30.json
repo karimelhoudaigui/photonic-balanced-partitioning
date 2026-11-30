@@ -1,0 +1,615 @@
+{
+  "acquisitions": [
+    "01-identity-SJob105058",
+    "02-hom-SJob105078",
+    "03-pair_mixing-SJob105083"
+  ],
+  "analysis_inputs": {
+    "hom": {
+      "file": "results/qpu/lucy-hom-capture-01/threshold-counts.json",
+      "sha256": "82682b6acd09775982040e18af9fb633f7ba50246b9099713664d025f5140f85"
+    },
+    "identity": {
+      "file": "results/qpu/lucy-identity-capture-02/threshold-counts.json",
+      "sha256": "1cdd24c35b1159e63208479ae34b4ca3e8e15f041fa017c3b4a1021b915c67c7"
+    },
+    "pair_mixing": {
+      "file": "results/qpu/lucy-pair_mixing-capture-01/threshold-counts.json",
+      "sha256": "13edf88b21e5a696e1824438aabcf96e7da0134d02ea50295399f43c0800614f"
+    }
+  },
+  "analysis_sha256": "e85a56edb06f561f35a2b0b4ec565e0bd2c4b5b44a35bbd409c2bace7ac06876",
+  "budget_used": {
+    "acquisitions": 3,
+    "limit": "3 x 1000 shots / 1000 samples",
+    "provider_shots_reserved": 3000
+  },
+  "checks": {
+    "calibration_sensitivity": {
+      "corrected_ratios": {
+        "identity": {
+          "corrected_ratio": 0.0897826013456402,
+          "corrected_visibility": 0.8204347973087196,
+          "declared_eta_correction_factor": 1.2569564188389628,
+          "raw_ratio": 0.07142857142857142
+        },
+        "pair_mixing": {
+          "corrected_ratio": 0.0726660854729698,
+          "corrected_visibility": 0.8546678290540604,
+          "declared_eta_correction_factor": 1.089991282094547,
+          "raw_ratio": 0.06666666666666667
+        }
+      },
+      "declared_transmittance_at_submission": {
+        "hom": 0.0225,
+        "identity": 0.0282,
+        "pair_mixing": 0.0245
+      },
+      "status": "sensitivity analysis on provider-declared values; not a measurement"
+    },
+    "hom_coincidence_ratio_vs_identity": {
+      "assumptions": [
+        "equal transmission for both photons and detectors used",
+        "threshold detectors; nonempty-event rate independent of bunching",
+        "multiphoton (g2) and dark counts neglected",
+        "same source/calibration state between the two jobs"
+      ],
+      "ideal": "ratio 0 (indistinguishable), 1/2 (distinguishable)",
+      "ratio": {
+        "confidence": ">=0.95 simultaneous (Bonferroni)",
+        "estimate": 0.07142857142857142,
+        "high": 0.8802189927989585,
+        "low": 0.005796331206286341,
+        "upper_unbounded": false
+      },
+      "reference": "identity",
+      "visibility_1_minus_2r": {
+        "estimate": 0.8571428571428572,
+        "high": 0.9884073375874273,
+        "low": -0.7604379855979171
+      }
+    },
+    "hom_coincidence_ratio_vs_pair_mixing": {
+      "assumptions": [
+        "equal transmission for both photons and detectors used",
+        "threshold detectors; nonempty-event rate independent of bunching",
+        "multiphoton (g2) and dark counts neglected",
+        "same source/calibration state between the two jobs",
+        "pair_mixing coincidences use all 4 detectors, HOM only modes 0/1"
+      ],
+      "ideal": "ratio 0 (indistinguishable), 1/2 (distinguishable)",
+      "ratio": {
+        "confidence": ">=0.95 simultaneous (Bonferroni)",
+        "estimate": 0.06666666666666667,
+        "high": 0.8055790957496575,
+        "low": 0.005517080157484137,
+        "upper_unbounded": false
+      },
+      "reference": "pair_mixing",
+      "visibility_1_minus_2r": {
+        "estimate": 0.8666666666666667,
+        "high": 0.9889658396850317,
+        "low": -0.6111581914993149
+      }
+    },
+    "hom_exact_conditional_tests": {
+      "identity": {
+        "assumptions": "Poisson coincidences, equal efficiencies within each job, no drift inside a job, g2/dark counts neglected",
+        "eta_correction": null,
+        "hom_coincidences": 1,
+        "p_value_vs_distinguishable_r_half": 0.019411095214429953,
+        "ratio_95_clopper_pearson": {
+          "estimate": 0.07142857142857142,
+          "high": 0.46947438792373075,
+          "low": 0.0016892790927007168
+        },
+        "reference_coincidences": 14,
+        "references": [
+          "identity"
+        ],
+        "visibility_1_minus_2r": {
+          "estimate": 0.8571428571428572,
+          "high": 0.9966214418145986,
+          "low": 0.0610512241525385
+        }
+      },
+      "identity (declared-eta corrected)": {
+        "assumptions": "Poisson coincidences, equal efficiencies within each job, no drift inside a job, g2/dark counts neglected",
+        "eta_correction": "provider-declared transmittance (sensitivity)",
+        "hom_coincidences": 1,
+        "p_value_vs_distinguishable_r_half": 0.04585866786577614,
+        "ratio_95_clopper_pearson": {
+          "estimate": 0.0897826013456402,
+          "high": 0.5901088453812267,
+          "low": 0.0021233501987806256
+        },
+        "reference_coincidences": 14,
+        "references": [
+          "identity"
+        ],
+        "visibility_1_minus_2r": {
+          "estimate": 0.8204347973087196,
+          "high": 0.9957532996024387,
+          "low": -0.1802176907624533
+        }
+      },
+      "identity+pair_mixing": {
+        "assumptions": "Poisson coincidences, equal efficiencies within each job, no drift inside a job, g2/dark counts neglected",
+        "eta_correction": null,
+        "hom_coincidences": 1,
+        "p_value_vs_distinguishable_r_half": 0.010522490333925749,
+        "ratio_95_clopper_pearson": {
+          "estimate": 0.06896551724137931,
+          "high": 0.4159533779105668,
+          "low": 0.0016885662786813417
+        },
+        "reference_coincidences": 29,
+        "references": [
+          "identity",
+          "pair_mixing"
+        ],
+        "visibility_1_minus_2r": {
+          "estimate": 0.8620689655172413,
+          "high": 0.9966228674426373,
+          "low": 0.1680932441788664
+        }
+      },
+      "identity+pair_mixing (declared-eta corrected)": {
+        "assumptions": "Poisson coincidences, equal efficiencies within each job, no drift inside a job, g2/dark counts neglected",
+        "eta_correction": "provider-declared transmittance (sensitivity)",
+        "hom_coincidences": 1,
+        "p_value_vs_distinguishable_r_half": 0.02251320581074939,
+        "ratio_95_clopper_pearson": {
+          "estimate": 0.08092923106667274,
+          "high": 0.488110411991366,
+          "low": 0.0019814883728125135
+        },
+        "reference_coincidences": 29,
+        "references": [
+          "identity",
+          "pair_mixing"
+        ],
+        "visibility_1_minus_2r": {
+          "estimate": 0.8381415378666546,
+          "high": 0.9960370232543749,
+          "low": 0.023779176017267978
+        }
+      },
+      "pair_mixing": {
+        "assumptions": "Poisson coincidences, equal efficiencies within each job, no drift inside a job, g2/dark counts neglected",
+        "eta_correction": null,
+        "hom_coincidences": 1,
+        "p_value_vs_distinguishable_r_half": 0.013701949563127026,
+        "ratio_95_clopper_pearson": {
+          "estimate": 0.06666666666666667,
+          "high": 0.4333233838084537,
+          "low": 0.001583615595948997
+        },
+        "reference_coincidences": 15,
+        "references": [
+          "pair_mixing"
+        ],
+        "visibility_1_minus_2r": {
+          "estimate": 0.8666666666666667,
+          "high": 0.996832768808102,
+          "low": 0.1333532323830926
+        }
+      },
+      "pair_mixing (declared-eta corrected)": {
+        "assumptions": "Poisson coincidences, equal efficiencies within each job, no drift inside a job, g2/dark counts neglected",
+        "eta_correction": "provider-declared transmittance (sensitivity)",
+        "hom_coincidences": 1,
+        "p_value_vs_distinguishable_r_half": 0.01984234256942495,
+        "ratio_95_clopper_pearson": {
+          "estimate": 0.0726660854729698,
+          "high": 0.4723187106789239,
+          "low": 0.0017261271937733674
+        },
+        "reference_coincidences": 15,
+        "references": [
+          "pair_mixing"
+        ],
+        "visibility_1_minus_2r": {
+          "estimate": 0.8546678290540604,
+          "high": 0.9965477456124533,
+          "low": 0.055362578642152216
+        }
+      }
+    },
+    "hom_two_click_on_1100": {
+      "estimate": 1.0,
+      "high": 1.0,
+      "low": 0.20654931437723745,
+      "successes": 1,
+      "trials": 1
+    },
+    "identity_routing": {
+      "ideal": "1 and 1 (lossless, threshold)",
+      "single_click_in_modes_0_1": {
+        "estimate": 1.0,
+        "high": 1.0,
+        "low": 0.9961191170702519,
+        "successes": 986,
+        "trials": 986
+      },
+      "two_click_on_expected_pattern_1100": {
+        "estimate": 1.0,
+        "high": 1.0,
+        "low": 0.7846891972623643,
+        "successes": 14,
+        "trials": 14
+      }
+    },
+    "pair_mixing_coincidence_ratio_vs_identity": {
+      "confidence": ">=0.95 simultaneous (Bonferroni)",
+      "estimate": 1.0714285714285714,
+      "high": 3.3897201739716643,
+      "low": 0.3386589820859548,
+      "upper_unbounded": false
+    },
+    "pair_mixing_pattern_fractions": {
+      "0011": {
+        "estimate": 0.06666666666666667,
+        "high": 0.2981652987378003,
+        "low": 0.011866895493268553,
+        "successes": 1,
+        "trials": 15
+      },
+      "0110": {
+        "estimate": 0.4,
+        "high": 0.6425316987937539,
+        "low": 0.1982449614134158,
+        "successes": 6,
+        "trials": 15
+      },
+      "1001": {
+        "estimate": 0.2,
+        "high": 0.45185448715169363,
+        "low": 0.07047549346981563,
+        "successes": 3,
+        "trials": 15
+      },
+      "1100": {
+        "estimate": 0.3333333333333333,
+        "high": 0.5828645226148023,
+        "low": 0.1517632443971473,
+        "successes": 5,
+        "trials": 15
+      }
+    },
+    "pair_mixing_two_click_support": {
+      "estimate": 1.0,
+      "high": 1.0,
+      "low": 0.7961166989641515,
+      "successes": 15,
+      "trials": 15
+    },
+    "single_click_mode_distribution": {
+      "hom": {
+        "assumption": "equal transmission of both inputs; bunched pairs give one click",
+        "ideal_lossless_equal_transmission": [
+          0.5,
+          0.5,
+          0.0,
+          0.0
+        ],
+        "max_abs_deviation": 0.033533533533533555,
+        "observed": {
+          "0": {
+            "estimate": 0.46646646646646645,
+            "high": 0.4974713280793093,
+            "low": 0.4357185102438991,
+            "successes": 466,
+            "trials": 999
+          },
+          "1": {
+            "estimate": 0.5315315315315315,
+            "high": 0.5622952047225936,
+            "low": 0.5005262905854341,
+            "successes": 531,
+            "trials": 999
+          },
+          "2": {
+            "estimate": 0.002002002002002002,
+            "high": 0.007270047817230143,
+            "low": 0.0005491929528068282,
+            "successes": 2,
+            "trials": 999
+          },
+          "3": {
+            "estimate": 0.0,
+            "high": 0.0038305744012733026,
+            "low": 0.0,
+            "successes": 0,
+            "trials": 999
+          }
+        },
+        "single_click_events": 999
+      },
+      "identity": {
+        "assumption": "equal transmission of both inputs; bunched pairs give one click",
+        "ideal_lossless_equal_transmission": [
+          0.5,
+          0.5,
+          0.0,
+          0.0
+        ],
+        "max_abs_deviation": 0.030425963488843855,
+        "observed": {
+          "0": {
+            "estimate": 0.4695740365111562,
+            "high": 0.5007829827717198,
+            "low": 0.4386012494552425,
+            "successes": 463,
+            "trials": 986
+          },
+          "1": {
+            "estimate": 0.5304259634888439,
+            "high": 0.5613987505447575,
+            "low": 0.49921701722828016,
+            "successes": 523,
+            "trials": 986
+          },
+          "2": {
+            "estimate": 0.0,
+            "high": 0.003880882929748036,
+            "low": 0.0,
+            "successes": 0,
+            "trials": 986
+          },
+          "3": {
+            "estimate": 0.0,
+            "high": 0.003880882929748036,
+            "low": 0.0,
+            "successes": 0,
+            "trials": 986
+          }
+        },
+        "single_click_events": 986
+      },
+      "pair_mixing": {
+        "assumption": "equal transmission of both inputs; bunched pairs give one click",
+        "ideal_lossless_equal_transmission": [
+          0.25000000000000006,
+          0.25000000000000006,
+          0.24999999999999994,
+          0.24999999999999994
+        ],
+        "max_abs_deviation": 0.035279187817258806,
+        "observed": {
+          "0": {
+            "estimate": 0.22741116751269036,
+            "high": 0.2546170906565051,
+            "low": 0.20232315470857742,
+            "successes": 224,
+            "trials": 985
+          },
+          "1": {
+            "estimate": 0.28527918781725886,
+            "high": 0.31426983781468637,
+            "low": 0.25795683590864676,
+            "successes": 281,
+            "trials": 985
+          },
+          "2": {
+            "estimate": 0.2467005076142132,
+            "high": 0.27457167084302414,
+            "low": 0.22079738397480858,
+            "successes": 243,
+            "trials": 985
+          },
+          "3": {
+            "estimate": 0.24060913705583756,
+            "high": 0.26827827991408437,
+            "low": 0.21495536139235352,
+            "successes": 237,
+            "trials": 985
+          }
+        },
+        "single_click_events": 985
+      }
+    }
+  },
+  "date": "2026-11-30",
+  "limits": [
+    "shots are provider nonempty detections, not emission attempts",
+    "no unconditional/physical TV or per-attempt rate is computed",
+    "events with photons on omitted modes are discarded by the provider",
+    "Wilson intervals assume iid Bernoulli; no drift correction",
+    "calibrations may change between acquisitions (declared values recorded)"
+  ],
+  "physical_attempts": null,
+  "pnr": false,
+  "schema": "pbp.lucy-pilot-summary.v1",
+  "summaries": {
+    "hom": {
+      "circuit_id": "hom",
+      "clicks_histogram": {
+        "1": 999,
+        "2": 1
+      },
+      "coincidence_fraction": {
+        "estimate": 0.001,
+        "high": 0.0056425585979579355,
+        "low": 0.00017654637062607809,
+        "successes": 1,
+        "trials": 1000
+      },
+      "declared_at_submission": {
+        "performances": {
+          "Clock (MHz)": 5,
+          "HOM (%)": 90.35,
+          "Transmittance (%)": 2.25,
+          "g2 (%)": 1.98
+        },
+        "queried_utc": "2026-11-30T14:29:38.903202+00:00"
+      },
+      "evidence_kind": "hardware_threshold_capture",
+      "mode_click_fraction": {
+        "0": {
+          "estimate": 0.467,
+          "high": 0.4979895010865009,
+          "low": 0.4362630649735458,
+          "successes": 467,
+          "trials": 1000
+        },
+        "1": {
+          "estimate": 0.532,
+          "high": 0.5627447758077727,
+          "low": 0.5010103116491519,
+          "successes": 532,
+          "trials": 1000
+        },
+        "2": {
+          "estimate": 0.002,
+          "high": 0.007262807863492177,
+          "low": 0.000548643588120728,
+          "successes": 2,
+          "trials": 1000
+        },
+        "3": {
+          "estimate": 0.0,
+          "high": 0.0038267584855551234,
+          "low": 2.168404344971009e-19,
+          "successes": 0,
+          "trials": 1000
+        }
+      },
+      "more_than_two_clicks": 0,
+      "nonempty_events": 1000,
+      "patterns": {
+        "0010": 2,
+        "0100": 531,
+        "1000": 466,
+        "1100": 1
+      }
+    },
+    "identity": {
+      "circuit_id": "identity",
+      "clicks_histogram": {
+        "1": 986,
+        "2": 14
+      },
+      "coincidence_fraction": {
+        "estimate": 0.014,
+        "high": 0.02336203411753566,
+        "low": 0.00835757513042392,
+        "successes": 14,
+        "trials": 1000
+      },
+      "declared_at_submission": {
+        "performances": {
+          "Clock (MHz)": 5,
+          "HOM (%)": 91.56,
+          "Transmittance (%)": 2.82,
+          "g2 (%)": 1.94
+        },
+        "queried_utc": "2026-11-30T12:20:08.843005+00:00"
+      },
+      "evidence_kind": "hardware_threshold_capture",
+      "mode_click_fraction": {
+        "0": {
+          "estimate": 0.477,
+          "high": 0.5079857987454065,
+          "low": 0.44619023214492903,
+          "successes": 477,
+          "trials": 1000
+        },
+        "1": {
+          "estimate": 0.537,
+          "high": 0.5677043308457475,
+          "low": 0.5060124890263216,
+          "successes": 537,
+          "trials": 1000
+        },
+        "2": {
+          "estimate": 0.0,
+          "high": 0.0038267584855551234,
+          "low": 2.168404344971009e-19,
+          "successes": 0,
+          "trials": 1000
+        },
+        "3": {
+          "estimate": 0.0,
+          "high": 0.0038267584855551234,
+          "low": 2.168404344971009e-19,
+          "successes": 0,
+          "trials": 1000
+        }
+      },
+      "more_than_two_clicks": 0,
+      "nonempty_events": 1000,
+      "patterns": {
+        "0100": 523,
+        "1000": 463,
+        "1100": 14
+      }
+    },
+    "pair_mixing": {
+      "circuit_id": "pair_mixing",
+      "clicks_histogram": {
+        "1": 985,
+        "2": 15
+      },
+      "coincidence_fraction": {
+        "estimate": 0.015,
+        "high": 0.024600976926906798,
+        "low": 0.009110978804081668,
+        "successes": 15,
+        "trials": 1000
+      },
+      "declared_at_submission": {
+        "performances": {
+          "Clock (MHz)": 5,
+          "HOM (%)": 90.07,
+          "Transmittance (%)": 2.45,
+          "g2 (%)": 2.04
+        },
+        "queried_utc": "2026-11-30T15:01:53.570118+00:00"
+      },
+      "evidence_kind": "hardware_threshold_capture",
+      "mode_click_fraction": {
+        "0": {
+          "estimate": 0.232,
+          "high": 0.2591577031496683,
+          "low": 0.20689343939858929,
+          "successes": 232,
+          "trials": 1000
+        },
+        "1": {
+          "estimate": 0.292,
+          "high": 0.3209342369231311,
+          "low": 0.2646576946068598,
+          "successes": 292,
+          "trials": 1000
+        },
+        "2": {
+          "estimate": 0.25,
+          "high": 0.27776028025908617,
+          "low": 0.2241530989836914,
+          "successes": 250,
+          "trials": 1000
+        },
+        "3": {
+          "estimate": 0.241,
+          "high": 0.26846695290870853,
+          "low": 0.215515307986809,
+          "successes": 241,
+          "trials": 1000
+        }
+      },
+      "more_than_two_clicks": 0,
+      "nonempty_events": 1000,
+      "patterns": {
+        "0001": 237,
+        "0010": 243,
+        "0011": 1,
+        "0100": 281,
+        "0110": 6,
+        "1000": 224,
+        "1001": 3,
+        "1100": 5
+      }
+    }
+  }
+}

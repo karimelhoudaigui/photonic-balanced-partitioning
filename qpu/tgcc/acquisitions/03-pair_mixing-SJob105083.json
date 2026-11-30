@@ -1,0 +1,164 @@
+{
+  "acquisition": 3,
+  "analysis_file": "results/qpu/lucy-pilot-analysis-02/analysis.json",
+  "analysis_sha256": "e85a56edb06f561f35a2b0b4ec565e0bd2c4b5b44a35bbd409c2bace7ac06876",
+  "authorization_sha256": "df19e34be304abd2f043898631254a753bf489fc81a20e173ed45f1cdaae1254",
+  "budget": {
+    "ledger_entry": "entry-03",
+    "max_samples": 1000,
+    "max_shots": 1000,
+    "pilot_cumulative_shots_reserved": 3000,
+    "wall_seconds": 3600
+  },
+  "circuit_id": "pair_mixing",
+  "command": "python3 -m photonic_balanced_partitioning.hardware.lucy_threshold run --execute-qpu --plan results/qpu/lucy-pair_mixing-plan-01/plan.json --authorization qpu/lucy-tgcc-pair_mixing.local.json --output results/qpu/lucy-pair_mixing-capture-01",
+  "evidence_kind": "hardware_threshold_capture",
+  "job_id": "SJob105083",
+  "jobs_listed_before_submit": [
+    "SJob104356",
+    "SJob105058",
+    "SJob105078"
+  ],
+  "limits": [
+    "shots are provider nonempty detections, not emission attempts",
+    "no unconditional/physical TV or per-attempt rate is computed",
+    "events with photons on omitted modes are discarded by the provider",
+    "Wilson intervals assume iid Bernoulli; no drift correction",
+    "calibrations may change between acquisitions (declared values recorded)"
+  ],
+  "native_files_sha256": {
+    "job-identifiers.json": "ca5494311a6d81ed4efb31010cb8b73a51e6e4609f7bdc9036a9b44229feb99e",
+    "jobs-before-submit.json": "b242dc88263982a8ccfbc9b994152f7357567c63efb979283fab9f481c30f6ad",
+    "live-specs.json": "0f9e0f3938245324b2f614be8bf8fa0f09620477f0ba60b2a935167bdb01d8aa",
+    "perceval-result.json": "929b9a6667bc2d1244af5438e8840b95d6bd0ec1dfed9db416dd5099192029ae",
+    "receipt.json": "efe578392b6491b249b08b93658342c2bddb20284da2cb549e339ad10f7a82a8",
+    "request.job": "34c80daedb9daa4d5da1d2c1f25e81f6db8472b3c9b97c7d3f23bfd6130a317f",
+    "request.json": "4b9a9ca0c624369de452d5706de3c0dcfbd75f3dc7b2d555a456bd5b2d81c869",
+    "threshold-counts.json": "13edf88b21e5a696e1824438aabcf96e7da0134d02ea50295399f43c0800614f",
+    "vendor-metadata.json": "b6314f1bfea13b129d6352259e203b4f2bc91c928cad2c911d0a792279fb5972",
+    "vendor-result.res": "5a0b6a6ab00c4c3672f53d2a84ad578e59f56299d5bc5082a5c6b5080ec381ac"
+  },
+  "native_location": "TGCC ~/photonic-balanced-partitioning/results/qpu/lucy-pair_mixing-capture-01 (copy on operator Mac); git-ignored",
+  "parameters": {
+    "final_mode_number": 4,
+    "min_detected_photons": 1,
+    "use_photon_recycling": false
+  },
+  "physical_input": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "plan_sha256": "628aa63085add50e9a0866ed90da4074528c070f747f17477124e1b1c1cf3e4d",
+  "platform": {
+    "detector": "threshold",
+    "provider_name": "qpu:bellatrix",
+    "provider_type": "PHYSICAL",
+    "route": "qlmaas.qpus.QuandelaQPU"
+  },
+  "platform_queue_at_submission": 0,
+  "provider_declared_at_submission": {
+    "Clock (MHz)": 5,
+    "HOM (%)": 90.07,
+    "Transmittance (%)": 2.45,
+    "g2 (%)": 2.04
+  },
+  "provider_extra_fields": {
+    "logical_perf": 1,
+    "physical_perf": 0.001959299453402789,
+    "semantics": "provider-defined, undocumented here; NOT converted to emission attempts"
+  },
+  "schema": "pbp.lucy-acquisition-record.v1",
+  "source": {
+    "adapter_sha256": "7416462a633ddec8340d1e027c0b9bb4a21a327908a05ccd86de3fc290a1b816",
+    "git_commit": "fe236d0c8c0515f4645626dc3add200bdfc029b0",
+    "git_commit_source": "git",
+    "packages": {
+      "myqlm": "1.14.1",
+      "numpy": "2.5.5",
+      "perceval-interop": "1.2.5",
+      "perceval-quandela": "1.2.3",
+      "qlmaas": "1.14.1"
+    },
+    "python": "3.12.3"
+  },
+  "threshold_counts": [
+    {
+      "count": 237,
+      "state": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "count": 243,
+      "state": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "count": 1,
+      "state": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "count": 281,
+      "state": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "count": 6,
+      "state": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "count": 224,
+      "state": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "count": 3,
+      "state": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "count": 5,
+      "state": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "timeline_utc": {
+    "live_specs_checked": "2026-11-30T15:01:53.570118+00:00",
+    "note": "start/end times: see qlmaas JobInfo; not copied here"
+  }
+}

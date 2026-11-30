@@ -3,6 +3,8 @@
 **OFFLINE_PILOT_READY=TRUE. HARDWARE_COMPATIBILITY_VERIFIED=FALSE. QPU_GATE=CLOSED.**
 No real QPU job or hardware credit has been consumed; no QPU service was contacted.
 
+**Update 30 November 2026** — status of this table superseded for the threshold pilot: three authorized acquisitions (3 × 1000 provider shots) ran on the TGCC Quandela QPU (`qpu:bellatrix`, threshold detectors): identity SJob105058, HOM SJob105078, pair_mixing SJob105083. Routing and acquisition chain verified; HOM coincidence dip significant (p ≈ 0.01–0.05), visibility poorly constrained; PNR unavailable, physical attempts unknown, no optimization claim. See [docs/LUCY_TGCC_THRESHOLD.md](../docs/LUCY_TGCC_THRESHOLD.md). The rows below are the 24 November assessment, kept unchanged.
+
 Mise à jour livraison Lucy/TGCC : un [adaptateur distinct](../docs/LUCY_TGCC.md)
 implémente la route officielle CEA et est testé localement avec un transport
 simulé. Il exige un plan scellé, une autorisation opérateur, des confirmations

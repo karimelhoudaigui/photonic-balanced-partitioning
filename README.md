@@ -1,6 +1,6 @@
 # Photonic balanced partitioning
 
-This repository studies collision-aware photonic graph bisection, sufficient classical-replacement certificates and physical resource accounting. The tested generic bosonic optimizer **has not demonstrated the sought benefit** over distinguishable and serious classical controls. No QPU measurement is reported.
+This repository studies collision-aware photonic graph bisection, sufficient classical-replacement certificates and physical resource accounting. The tested generic bosonic optimizer **has not demonstrated the sought benefit** over distinguishable and serious classical controls. A first three-acquisition calibration pilot on the TGCC Quandela QPU (identity, HOM, pair mixing; threshold detection) is reported in [docs/LUCY_TGCC_THRESHOLD.md](docs/LUCY_TGCC_THRESHOLD.md); it tests preparation and two-photon interference, not an optimization benefit.
 
 Start with the [rebuilt article PDF](paper/main.pdf), [scientific overview](docs/SCIENTIFIC_OVERVIEW.md), [integrity audit](reports/SCIENTIFIC_INTEGRITY_AUDIT.md) and [publication assessment](reports/PUBLICATION_READINESS.md). The single primary thesis is the density-qualified certificate, supported by a loss/source theorem and an honest negative benchmark. Originality of the full certificate composition remains unresolved.
 
@@ -17,7 +17,9 @@ Start with the [rebuilt article PDF](paper/main.pdf), [scientific overview](docs
 | Reprendre dans VS Code | Ouvrir ce dossier ; `Terminal → Run Task` : tests, vérification de l'article, pilote local, plan Lucy |
 
 Le PDF livré et ses sources sont préservés. La partie QPU du manuscrit décrit
-une expérience à réaliser ; aucun résultat Lucy n'est revendiqué. Le nouveau
+une expérience à réaliser ; le manuscrit ne revendique aucun résultat Lucy.
+Un premier pilote matériel (30/11/2026, détection seuil) est documenté dans
+[docs/LUCY_TGCC_THRESHOLD.md](docs/LUCY_TGCC_THRESHOLD.md), hors manuscrit. Le nouveau
 lanceur emploie la passerelle officielle CEA et nécessite une autorisation
 explicite pour un plan précis. Sa validation locale utilise un transport simulé ;
 l'accès réel au compte TGCC et les capacités PNR restent à vérifier.

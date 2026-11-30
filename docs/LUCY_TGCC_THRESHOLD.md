@@ -135,8 +135,13 @@ python3 -m $M analyze --capture <dir> [--capture <dir> ...] --output results/qpu
 | --- | --- | --- | --- | --- | --- |
 | — | identity | `8e60461b…3f14` | `0ff247c` | aucun | 12:10 et 12:11 UTC, refusés avant soumission (`calibration`) ; traces `lucy-identity-capture-01--`, `-01` |
 | 1 | identity | `8e60461b…3f14` | `0ff247c` | **SJob105058** | soumis 12:20:08, exécuté 12:48:49–12:49:03 UTC (attente d'une calibration) ; **capturé** |
+| 2 | hom | `0d210db0…9243` | `fe236d0` | **SJob105078** | soumis 14:29:39, relayé 14:42:17, exécuté 14:42:18–14:48:58 UTC ; **capturé** |
+| 3 | pair_mixing | `628aa630…3e4d` | `fe236d0` | **SJob105083** | specs vérifiées 15:01:53 UTC puis soumis ; **capturé** |
 
-Registre : 1 acquisition, 1 000 shots réservés sur 3 000.
+Registre : **3 acquisitions, 3 000 shots réservés sur 3 000 — budget du pilote épuisé.**
+Enregistrements : [02-hom-SJob105078.json](../qpu/tgcc/acquisitions/02-hom-SJob105078.json),
+[03-pair_mixing-SJob105083.json](../qpu/tgcc/acquisitions/03-pair_mixing-SJob105083.json),
+analyse croisée [pilot-analysis-2026-11-30.json](../qpu/tgcc/acquisitions/pilot-analysis-2026-11-30.json).
 Enregistrement versionné : [01-identity-SJob105058.json](../qpu/tgcc/acquisitions/01-identity-SJob105058.json)
 (comptes, empreintes des fichiers natifs, provenance, analyse). Les fichiers
 natifs restent sur TGCC (et copie opérateur), hors Git.
@@ -174,3 +179,74 @@ Comportement client constaté : avec qlmaas 1.14.1, `QuandelaQPU.submit()`
 
 Conclusion : la préparation, le routage et la chaîne de mesure sont validés
 pour ce circuit ; les contrôles permettent de poursuivre avec HOM.
+
+### Résultats 2 et 3 — HOM (SJob105078) et pair_mixing (SJob105083)
+
+Transmittance déclarée à la soumission : identité 2,82 %, HOM 2,25 %,
+pair_mixing 2,45 % (une calibration a eu lieu entre identité et HOM).
+
+| Motif (modes 0123) | identité | HOM | pair_mixing |
+| --- | --- | --- | --- |
+| `1000` | 463 | 466 | 224 |
+| `0100` | 523 | 531 | 281 |
+| `0010` | 0 | 2 | 243 |
+| `0001` | 0 | 0 | 237 |
+| `1100` | 14 | **1** | 5 |
+| `0110` | 0 | 0 | 6 |
+| `1001` | 0 | 0 | 3 |
+| `0011` | 0 | 0 | 1 |
+| **coïncidences / 1000** | **14** | **1** | **15** |
+
+**Interférence HOM.** Test binomial conditionnel exact (coïncidences
+poissoniennes ; sachant le total, C_hom suit une binomiale) contre l'hypothèse
+de photons distinguables (r = ½), intervalle de Clopper-Pearson 95 % sur
+r = c_hom / c_ref, V = 1 − 2r :
+
+| Référence | p (unilatéral) | V estimée [IC 95 %] |
+| --- | --- | --- |
+| identité + pair_mixing | **0,011** | 0,86 [0,17 ; 0,997] |
+| idem, corrigée par η déclarée (sensibilité) | 0,023 | 0,84 [0,02 ; 0,996] |
+| pair_mixing seule | 0,014 | 0,87 [0,13 ; 0,997] |
+| identité seule | 0,019 | 0,86 [0,06 ; 0,997] |
+| identité seule, corrigée par η déclarée | 0,046 | 0,82 [−0,18 ; 0,996] |
+
+Lecture : le creux de coïncidences est **significatif à environ 1–5 %** selon la
+référence et la correction ; l'estimation centrale (0,82–0,87) est compatible
+avec le HOM déclaré par le fournisseur (≈ 90 %), mais **la visibilité est
+très peu contrainte** (une seule coïncidence HOM). Les bornes Wilson/Bonferroni
+de la première passe (`lucy-pilot-analysis-01`) étaient trop conservatrices
+pour conclure ; elles restent conservées.
+
+**pair_mixing.** 15/15 coïncidences sur les quatre motifs idéaux, répartition
+5/6/3/1 (idéal ¼ chacun ; compatible, χ² ≈ 3,9 pour 3 ddl). Rapport de
+coïncidences pair_mixing/identité 1,07 [0,34 ; 3,39] : compatible avec 1, comme
+attendu (pas d'interférence à deux photons utile dans ce circuit). Clics simples
+répartis sur les 4 modes (0,227 / 0,285 / 0,247 / 0,241 ; idéal ¼).
+
+**Asymétrie de détection récurrente.** Le mode logique 1 reçoit plus de clics
+simples que le mode 0 dans les trois circuits (identité 0,530/0,470, HOM
+0,532/0,466, pair_mixing 0,285/0,227). Comme elle ne dépend pas de la lame
+séparatrice, elle suggère une efficacité de sortie (chemin ou détecteur) plus
+élevée sur le mode 1. Elle biaise peu les rapports de coïncidences mais fait
+partie des limites.
+
+**Anomalies conservées.** 2 clics en mode 2 pour HOM (0,2 %, idéalement nul) :
+dark counts ou faible diaphonie, non corrigés.
+
+### Conclusion du pilote
+
+* Chaîne complète validée sur le matériel : soumission QLMaaS, routage
+  `|1,0,1,0>` + PERM, détection seuil, récupération et analyse séparée.
+* Contrôle identité conforme ; pair_mixing conforme ; **signal d'interférence
+  HOM significatif** mais visibilité imprécise.
+* Ce pilote ne teste **aucun avantage d'optimisation** et ne fournit ni
+  rendement physique par tentative, ni TV non conditionnelle (shots = détections
+  non vides, `physical_attempts=null`).
+* Limites : faible statistique (14, 1, 15 coïncidences) ; calibrations entre
+  jobs (η déclarée 2,25–2,82 %) ; transmissions inégales entre modes ;
+  recycling demandé désactivé mais non confirmé ; filtre `final_mode_number` ;
+  g2 (≈ 2 %) et dark counts négligés ; valeurs fournisseur non indépendantes.
+* Suite possible (nouvelle autorisation nécessaire) : HOM avec ~10⁴ shots pour
+  contraindre V à quelques %, identité et HOM entrelacés dans la même fenêtre
+  de calibration, et estimation des efficacités par mode.
+

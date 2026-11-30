@@ -50,6 +50,11 @@ def _now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def metadata():
+    """v1 provenance plus this module's hash (v1's adapter_sha256 hashes lucy_tgcc.py)."""
+    return v1.metadata() | {"threshold_module_sha256": v1.sha(__file__)}
+
+
 def clicks(occupation):
     return tuple(int(n > 0) for n in occupation)
 
@@ -137,7 +142,7 @@ def create_plan(output, circuit_id="identity", max_shots=1000, max_samples=1000,
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     v1.write_json(output / "plan.json", plan)
-    v1.write_json(output / "provenance.json", v1.metadata())
+    v1.write_json(output / "provenance.json", metadata())
     return output / "plan.json"
 
 
@@ -439,7 +444,7 @@ def execute(plan_path, authorization, output, *, runtime_factory=v1.load_runtime
     v1.write_json(output / "request.json", {
         "plan": plan, "plan_sha256": plan_sha, "authorization_sha256": v1.sha(authorization),
         "operator": auth["operator"], "approval_reference": auth["approval_reference"],
-        "capability_evidence": auth["capability_evidence"], "provenance": v1.metadata()})
+        "capability_evidence": auth["capability_evidence"], "provenance": metadata()})
     stage = "before_remote_contact"
     try:
         with v1.bounded_wait(plan["wall_seconds"]):
@@ -527,7 +532,7 @@ def preflight(plan_path, output, *, runtime_factory=None):
               "payload_parameters": (payload or {}).get("payload", {}).get("parameters"),
               "payload_max_shots": (payload or {}).get("payload", {}).get("max_shots"),
               "payload_max_samples": (payload or {}).get("payload", {}).get("max_samples"),
-              "network_used": False, "submit_called": False, "provenance": v1.metadata()}
+              "network_used": False, "submit_called": False, "provenance": metadata()}
     v1.write_json(output / "preflight.json", report)
     return report
 
@@ -568,7 +573,7 @@ def fetch(job_id, plan_path, output, *, connection_factory=None, helper=None,
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     v1.write_json(output / "fetch.json", {"job_id": job_id, "plan_sha256": v1.sha(plan_path),
-                                          "fetched_utc": _now(), "provenance": v1.metadata()})
+                                          "fetched_utc": _now(), "provenance": metadata()})
     if connection_factory is None:
         from qat.qlmaas import QLMaaSConnection as connection_factory
     if helper is None:
@@ -669,6 +674,48 @@ def hom_visibility(hom, reference, extra=()):
                             "same source/calibration state between the two jobs", *extra]}
 
 
+def hom_conditional_test(hom, references, eta=None, r0=0.5):
+    """Exact conditional test of the HOM coincidence rate against references.
+
+    Coincidences are treated as Poisson counts on N nonempty events each. Given
+    the total C = C_hom + C_ref, C_hom ~ Binomial(C, p) with
+    p = r N_hom / (r N_hom + w N_ref), r the HOM/reference rate ratio and w the
+    reference rate scale (1, or the declared-eta factor for the sensitivity
+    variant). One-sided p-value against distinguishable photons (r0 = 1/2) and
+    a 95 % Clopper-Pearson interval for r, mapped to V = 1 - 2r.
+    """
+    from scipy.stats import beta, binom
+    c_hom = hom["coincidence_fraction"]["successes"]
+    n_hom = hom["coincidence_fraction"]["trials"]
+    c_ref = sum(r["coincidence_fraction"]["successes"] for r in references)
+    weight = 0.0
+    for ref in references:
+        scale = 1.0
+        if eta is not None:
+            e_ref, e_hom = eta[ref["circuit_id"]], eta["hom"]
+            scale = (e_ref / (2 - e_ref)) / (e_hom / (2 - e_hom))
+        weight += scale * ref["coincidence_fraction"]["trials"]
+    total = c_hom + c_ref
+    if total == 0:
+        return None
+    to_ratio = lambda q: (q / (1 - q)) * weight / n_hom if q < 1 else None
+    p0 = r0 * n_hom / (r0 * n_hom + weight)
+    lo = beta.ppf(0.025, c_hom, total - c_hom + 1) if c_hom > 0 else 0.0
+    hi = beta.ppf(0.975, c_hom + 1, total - c_hom) if c_hom < total else 1.0
+    r = {"estimate": to_ratio(c_hom / total), "low": to_ratio(lo), "high": to_ratio(hi)}
+    return {"references": [ref["circuit_id"] for ref in references],
+            "hom_coincidences": c_hom, "reference_coincidences": c_ref,
+            "eta_correction": "provider-declared transmittance (sensitivity)" if eta else None,
+            "p_value_vs_distinguishable_r_half": float(binom.cdf(c_hom, total, p0)),
+            "ratio_95_clopper_pearson": r,
+            "visibility_1_minus_2r": {
+                "estimate": None if r["estimate"] is None else 1 - 2 * r["estimate"],
+                "low": None if r["high"] is None else 1 - 2 * r["high"],
+                "high": None if r["low"] is None else 1 - 2 * r["low"]},
+            "assumptions": "Poisson coincidences, equal efficiencies within each job, "
+                           "no drift inside a job, g2/dark counts neglected"}
+
+
 def calibration_sensitivity(summaries):
     """Declared transmittance at each submission; c ~ eta/(2-eta) makes r scale with it.
 
@@ -741,6 +788,15 @@ def analyze(capture_dirs, output):
             hom, mix, extra=["pair_mixing coincidences use all 4 detectors, HOM only modes 0/1"])
     if hom:
         checks["calibration_sensitivity"] = calibration_sensitivity(summaries)
+        eta = checks["calibration_sensitivity"]["declared_transmittance_at_submission"]
+        refs = [summaries[c] for c in ("identity", "pair_mixing") if c in summaries]
+        tests = {}
+        for label, group in [(r["circuit_id"], [r]) for r in refs] + (
+                [("identity+pair_mixing", refs)] if len(refs) == 2 else []):
+            tests[label] = hom_conditional_test(hom, group)
+            if all(g["circuit_id"] in eta for g in group) and "hom" in eta:
+                tests[label + " (declared-eta corrected)"] = hom_conditional_test(hom, group, eta)
+        checks["hom_exact_conditional_tests"] = tests
     report = {"schema": "pbp.lucy-threshold-analysis.v1", "created_utc": _now(),
               "sources": sources, "summaries": summaries, "checks": checks,
               "physical_attempts": None, "pnr": False,
@@ -749,7 +805,7 @@ def analyze(capture_dirs, output):
                          "events with photons on omitted modes are discarded by the provider",
                          "Wilson intervals assume iid Bernoulli; no drift correction",
                          "calibrations may change between acquisitions (declared values recorded)"],
-              "provenance": v1.metadata()}
+              "provenance": metadata()}
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     v1.write_json(output / "analysis.json", report)
