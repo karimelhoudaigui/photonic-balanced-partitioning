@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
+import sys
 
 import numpy as np
 
@@ -238,11 +239,50 @@ def ledger_claim(path, entry):
 
 
 # ---------------------------------------------------------------- checks
+def live_snapshot(qpu, helper):
+    """Specs as exposed by perceval-interop 1.2.5 (probe 2026-11-30).
+
+    That MyQLMHelper has no retrieve_name: the provider identity is the
+    ``processor_name`` field of the platform specs (e.g. ``qpu:bellatrix``).
+    """
+    hardware = qpu.get_specs()
+    specs = helper.retrieve_specs(hardware)
+    optional = {}
+    for name in ("retrieve_status", "retrieve_job_in_queue", "retrieve_progress"):
+        fn = getattr(helper, name, None)
+        optional[name] = fn(hardware) if callable(fn) else None
+    return {"specs": specs, "performances": helper.retrieve_perf(hardware),
+            "provider_type": helper.retrieve_type(hardware),
+            "provider_name": (specs or {}).get("processor_name"),
+            "platform_status": optional["retrieve_status"],
+            "waiting_jobs": optional["retrieve_job_in_queue"],
+            "current_job_progress": optional["retrieve_progress"],
+            "queried_utc": _now()}
+
+
+def serializable_snapshot(snapshot):
+    from perceval.serialization import serialize
+    out = dict(snapshot)
+    specs = dict(out.get("specs") or {})
+    if "specific_circuit" in specs:
+        try:
+            specs["specific_circuit"] = serialize(specs["specific_circuit"])
+        except Exception as exc:  # keep the record, flag the loss
+            specs["specific_circuit"] = f"<not serializable: {type(exc).__name__}>"
+    out["specs"] = specs
+    return json.loads(json.dumps(out, default=repr))
+
+
 def check_live(snapshot, auth):
     if str(snapshot.get("provider_type")).strip('"').lower() not in {"qpu", "physical"}:
         raise ValueError("Live provider does not identify a physical QPU")
     if snapshot.get("provider_name") != auth["expected_provider_name"]:
         raise ValueError("Live provider name differs from the authorized one")
+    status = snapshot.get("platform_status")
+    # Observed values: "available" (2026-11-19), "running" with progress 1.0 and
+    # 0 waiting jobs (2026-11-30). Anything else (maintenance, down...) blocks.
+    if status is not None and str(status).strip('"').lower() not in {"available", "running"}:
+        raise ValueError(f"Live platform status is {status!r}, not available/running")
     specs = snapshot.get("specs") or {}
     if specs.get("detector") != EXPECTED_DETECTOR:
         raise ValueError(f"Live detector {specs.get('detector')!r} is not the reviewed one")
@@ -350,9 +390,8 @@ def execute(plan_path, authorization, output, *, runtime_factory=v1.load_runtime
             job.dump(str(output / "request.job"))
             stage = "querying_live_specs"
             qpu = factory()
-            snapshot = v1.retrieve_specs(qpu, helper)
-            from perceval.serialization import serialize
-            v1.write_json(output / "live-specs.json", serialize(snapshot))
+            snapshot = live_snapshot(qpu, helper)
+            v1.write_json(output / "live-specs.json", serializable_snapshot(snapshot))
             check_live(snapshot, auth)
             ledger_check(ledger, plan_sha, plan["max_shots"])
             entry = {"plan_sha256": plan_sha, "circuit_id": plan["design"]["circuit_id"],
@@ -363,16 +402,12 @@ def execute(plan_path, authorization, output, *, runtime_factory=v1.load_runtime
             entry_path = ledger_claim(ledger, entry)
             stage = "submission_may_have_occurred"
             pending = qpu.submit(job)  # The only hardware submission in this module.
-            identifiers = {}
-            if callable(getattr(pending, "get_info", None)):
-                try:
-                    info = pending.get_info()
-                    identifiers = {n: str(getattr(info, n)) for n in ("id", "job_id", "uid")
-                                   if getattr(info, n, None) is not None}
-                except Exception as exc:
-                    identifiers = {"status": "unavailable", "exception_type": type(exc).__name__}
+            identifiers = job_identifiers(pending)
             v1.write_json(output / "job-identifiers.json",
                           identifiers | {"ledger_entry": entry_path.name})
+            # Visible immediately, so an interrupted wait can still be fetched by id.
+            print("SUBMITTED job identifiers: " + json.dumps(identifiers),
+                  file=sys.stderr, flush=True)
             stage = "waiting_for_existing_job"
             result = pending.join() if callable(getattr(pending, "join", None)) else pending
             stage = "preserving_native_result"
@@ -383,6 +418,60 @@ def execute(plan_path, authorization, output, *, runtime_factory=v1.load_runtime
             "message": str(exc)[:500], "automatic_retry": False, "created_utc": _now(),
             "instruction": "Use `fetch` with the job id; never infer that no job was submitted"})
         raise
+
+
+def job_identifiers(pending):
+    found = {}
+    for source, obj in (("async", pending), ("info", None)):
+        if source == "info":
+            getter = getattr(pending, "get_info", None)
+            if not callable(getter):
+                continue
+            try:
+                obj = getter()
+            except Exception as exc:
+                found["info_error"] = type(exc).__name__
+                continue
+        for name in ("id", "job_id", "uid"):
+            value = getattr(obj, name, None)
+            if value is not None and not callable(value):
+                found[f"{source}.{name}"] = str(value)
+    return found
+
+
+def preflight(plan_path, output, *, runtime_factory=None):
+    """Build the exact job in the TGCC container, offline: no QPU object, no submit."""
+    plan = read_plan(plan_path)
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    if runtime_factory is None:
+        import perceval as pcvl
+        from perceval_interop import MyQLMHelper as helper
+    else:
+        pcvl, helper, _ = runtime_factory()
+    experiment, error = build_experiment(pcvl, plan)
+    job = helper.make_job("sample_count", experiment, params=dict(PARAMETERS),
+                          max_shots=plan["max_shots"], max_samples=plan["max_samples"])
+    job.dump(str(output / "request.job"))
+    payload = None
+    parse = getattr(helper, "parse_meta_data", None)
+    if callable(parse):
+        payload = parse(job, getattr(helper, "PAYLOAD_KEY", "perceval_payload"))
+    report = {"plan_sha256": v1.sha(plan_path), "installed_unitary_error": error,
+              "input_state": [int(n) for n in experiment.input_state],
+              "payload_keys": sorted((payload or {}).get("payload", {}).keys()),
+              "payload_parameters": (payload or {}).get("payload", {}).get("parameters"),
+              "payload_max_shots": (payload or {}).get("payload", {}).get("max_shots"),
+              "payload_max_samples": (payload or {}).get("payload", {}).get("max_samples"),
+              "network_used": False, "submit_called": False, "provenance": v1.metadata()}
+    v1.write_json(output / "preflight.json", report)
+    return report
+
+
+def job_status(job_id, *, connection_factory=None):
+    if connection_factory is None:
+        from qat.qlmaas import QLMaaSConnection as connection_factory
+    return str(connection_factory().get_status(job_id))
 
 
 def fetch(job_id, plan_path, output, *, connection_factory=None, helper=None,
@@ -452,6 +541,31 @@ def ratio_bounds(a, b, z=2.241402727604947):
             "upper_unbounded": wb["low"] == 0, "confidence": ">=0.95 simultaneous (Bonferroni)"}
 
 
+def single_photon_marginal(circuit_id):
+    """Ideal output-mode law of one detected photon, equal input transmissions.
+
+    With Fock inputs there is no first-order interference: the law is the mean
+    of |U_i,a|^2 over the two physical input columns. It probes splitting ratios
+    and routing, not two-photon interference.
+    """
+    u = offline.decode_matrix(physical_design(circuit_id)["physical_unitary"])
+    cols = [i for i, n in enumerate(PHYSICAL_INPUT) if n]
+    return [float(np.mean([abs(u[i, c]) ** 2 for c in cols])) for i in range(4)]
+
+
+def single_click_check(summary):
+    ideal = single_photon_marginal(summary["circuit_id"])
+    singles = {p: c for p, c in summary["patterns"].items() if p.count("1") == 1}
+    n = sum(singles.values())
+    observed = {i: wilson(singles.get("".join("1" if j == i else "0" for j in range(4)), 0), n)
+                for i in range(4)}
+    deviation = (max(abs(observed[i]["estimate"] - ideal[i]) for i in range(4))
+                 if n else None)
+    return {"single_click_events": n, "ideal_lossless_equal_transmission": ideal,
+            "observed": observed, "max_abs_deviation": deviation,
+            "assumption": "equal transmission of both inputs; bunched pairs give one click"}
+
+
 def analyze(capture_dirs, output):
     """Separate analysis of preserved threshold captures; writes a fresh directory."""
     summaries, sources = {}, {}
@@ -462,7 +576,8 @@ def analyze(capture_dirs, output):
         s["evidence_kind"] = counts["evidence_kind"]
         summaries[s["circuit_id"]] = s
         sources[s["circuit_id"]] = {"file": str(path), "sha256": v1.sha(path)}
-    checks = {}
+    checks = {"single_click_mode_distribution": {
+        cid: single_click_check(s) for cid, s in summaries.items()}}
     ident = summaries.get("identity")
     if ident:
         checks["identity_routing"] = {
@@ -533,6 +648,11 @@ def main(argv=None):
     fet.add_argument("--job-id", required=True)
     fet.add_argument("--plan", required=True, type=Path)
     fet.add_argument("--output", required=True, type=Path)
+    pre = sub.add_parser("preflight", help="Build the exact job offline in ccc-quantum")
+    pre.add_argument("--plan", required=True, type=Path)
+    pre.add_argument("--output", required=True, type=Path)
+    sta = sub.add_parser("status", help="Status of an existing job; never submits")
+    sta.add_argument("--job-id", required=True)
     ana = sub.add_parser("analyze", help="Analyze preserved captures (local)")
     ana.add_argument("--capture", required=True, type=Path, action="append")
     ana.add_argument("--output", required=True, type=Path)
@@ -551,6 +671,10 @@ def main(argv=None):
         result = execute(args.plan, args.authorization, args.output)
     elif args.command == "fetch":
         result = fetch(args.job_id, args.plan, args.output)
+    elif args.command == "preflight":
+        result = preflight(args.plan, args.output)
+    elif args.command == "status":
+        result = {"job_id": args.job_id, "status": job_status(args.job_id)}
     else:
         result = analyze(args.capture, args.output)["checks"]
     print(json.dumps(result, indent=2, sort_keys=True, default=str))

@@ -44,7 +44,7 @@ def setup(tmp_path, circuit="identity", ledger=None, **plan_kwargs):
 
 
 def mock_runtime(*, states=None, detector="threshold", connected=(0, 2, 5),
-                 fail_submit=False):
+                 fail_submit=False, status="available"):
     pcvl = offline.local_perceval()
     states = states or {(1, 1, 0, 0): 19, (1, 0, 0, 0): 500, (0, 1, 0, 0): 481}
     data = {"results": pcvl.BSCount({pcvl.BasicState(list(s)): c for s, c in states.items()})}
@@ -68,12 +68,15 @@ def mock_runtime(*, states=None, detector="threshold", connected=(0, 2, 5),
         @staticmethod
         def retrieve_specs(hw):
             return {"detector": detector, "connected_input_modes": list(connected),
+                    "processor_name": PROVIDER,
                     "constraints": {"min_mode_count": 1, "max_mode_count": 24,
                                     "min_photon_count": 1, "max_photon_count": 12,
                                     "support_multi_photon": False}}
         retrieve_perf = staticmethod(lambda hw: {})
         retrieve_type = staticmethod(lambda hw: "PHYSICAL")
-        retrieve_name = staticmethod(lambda hw: PROVIDER)
+        retrieve_status = staticmethod(lambda hw: status)
+        retrieve_job_in_queue = staticmethod(lambda hw: "0")
+        PAYLOAD_KEY = "perceval_payload"
         retrieve_results = staticmethod(lambda result: data)
 
     class QPU:
@@ -223,3 +226,30 @@ def test_analysis_hom_visibility_from_coincidence_ratio(tmp_path):
     assert checks["pair_mixing_two_click_support"]["estimate"] == 1
     assert report["summaries"]["hom"]["evidence_kind"] == "local_mock"
     assert report["pnr"] is False and report["physical_attempts"] is None
+
+
+def test_unavailable_platform_blocks_submission(tmp_path):
+    path, auth, ledger = setup(tmp_path)
+    runtime, calls, _, _ = mock_runtime(status="maintenance")
+    with pytest.raises(ValueError, match="status"):
+        t.execute(path, auth, tmp_path / "c", runtime_factory=runtime, evidence_kind="local_mock")
+    assert not any(c[0] == "submit" for c in calls) and t.ledger_entries(ledger) == []
+
+
+def test_preflight_builds_payload_without_qpu(tmp_path):
+    path, _, _ = setup(tmp_path, "hom")
+    runtime, calls, _, _ = mock_runtime()
+    report = t.preflight(path, tmp_path / "pre", runtime_factory=runtime)
+    assert report["input_state"] == [1, 0, 1, 0] and report["submit_called"] is False
+    assert report["installed_unitary_error"] < 1e-10
+    assert not any(c[0] == "submit" for c in calls)
+
+
+def test_single_click_marginals():
+    assert t.single_photon_marginal("identity") == pytest.approx([.5, .5, 0, 0])
+    assert t.single_photon_marginal("hom") == pytest.approx([.5, .5, 0, 0])
+    assert t.single_photon_marginal("pair_mixing") == pytest.approx([.25] * 4)
+    summary = {"circuit_id": "pair_mixing",
+               "patterns": {"1000": 25, "0100": 25, "0010": 25, "0001": 25, "1100": 3}}
+    check = t.single_click_check(summary)
+    assert check["single_click_events"] == 100 and check["max_abs_deviation"] == pytest.approx(0)
