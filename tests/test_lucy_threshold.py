@@ -280,3 +280,28 @@ def test_extract_job_ids_from_jobinfo_objects():
     infos = [SimpleNamespace(id="SJob105058", status=12), SimpleNamespace(id="SJob104356")]
     assert t.extract_job_ids(infos) == ["SJob104356", "SJob105058"]
     assert t.extract_job_ids(object()) == []
+
+
+def test_hom_reference_pair_mixing_and_calibration_sensitivity(tmp_path):
+    ledger = t.ledger_init(tmp_path / "ledger")
+    data = {"identity": ({(1, 1, 0, 0): 14, (1, 0, 0, 0): 493, (0, 1, 0, 0): 493}, 2.82),
+            "hom": ({(1, 1, 0, 0): 2, (1, 0, 0, 0): 499, (0, 1, 0, 0): 499}, 2.25),
+            "pair_mixing": ({(1, 1, 0, 0): 3, (1, 0, 0, 1): 3, (0, 1, 1, 0): 3, (0, 0, 1, 1): 2,
+                             (1, 0, 0, 0): 494, (0, 0, 0, 1): 495}, 2.25)}
+    captures = []
+    for circuit, (states, eta) in data.items():
+        sub = tmp_path / circuit
+        sub.mkdir()
+        path, auth, _ = setup(sub, circuit, ledger=ledger)
+        runtime, _, _, helper = mock_runtime(states=states)
+        helper.retrieve_perf = staticmethod(lambda hw, eta=eta: {"Transmittance (%)": eta})
+        t.execute(path, auth, sub / "c", runtime_factory=runtime, evidence_kind="local_mock")
+        captures.append(sub / "c")
+    checks = t.analyze(captures, tmp_path / "a")["checks"]
+    assert checks["hom_coincidence_ratio_vs_pair_mixing"]["ratio"]["estimate"] == pytest.approx(2 / 11)
+    assert checks["hom_coincidence_ratio_vs_identity"]["reference"] == "identity"
+    sens = checks["calibration_sensitivity"]
+    assert sens["declared_transmittance_at_submission"]["identity"] == pytest.approx(.0282)
+    corr = sens["corrected_ratios"]["identity"]
+    assert corr["corrected_ratio"] == pytest.approx(corr["raw_ratio"] * corr["declared_eta_correction_factor"])
+    assert sens["corrected_ratios"]["pair_mixing"]["declared_eta_correction_factor"] == pytest.approx(1)

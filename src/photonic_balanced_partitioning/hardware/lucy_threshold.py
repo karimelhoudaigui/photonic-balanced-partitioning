@@ -653,6 +653,50 @@ def single_click_check(summary):
             "assumption": "equal transmission of both inputs; bunched pairs give one click"}
 
 
+def hom_visibility(hom, reference, extra=()):
+    """r = c_hom / c_ref with a reference of ideal coincidence probability 1."""
+    r = ratio_bounds(hom["coincidence_fraction"], reference["coincidence_fraction"])
+    vis = None
+    if r and r["estimate"] is not None:
+        vis = {"estimate": 1 - 2 * r["estimate"],
+               "low": None if r["high"] is None else 1 - 2 * r["high"],
+               "high": None if r["low"] is None else 1 - 2 * r["low"]}
+    return {"reference": reference["circuit_id"], "ratio": r, "visibility_1_minus_2r": vis,
+            "ideal": "ratio 0 (indistinguishable), 1/2 (distinguishable)",
+            "assumptions": ["equal transmission for both photons and detectors used",
+                            "threshold detectors; nonempty-event rate independent of bunching",
+                            "multiphoton (g2) and dark counts neglected",
+                            "same source/calibration state between the two jobs", *extra]}
+
+
+def calibration_sensitivity(summaries):
+    """Declared transmittance at each submission; c ~ eta/(2-eta) makes r scale with it.
+
+    Sensitivity only: provider-declared values, not measured here, and the job may
+    run after a later calibration (identity SJob105058 waited ~29 min).
+    """
+    eta = {}
+    for cid, s in summaries.items():
+        perf = (s.get("declared_at_submission") or {}).get("performances") or {}
+        value = perf.get("Transmittance (%)")
+        if isinstance(value, (int, float)):
+            eta[cid] = value / 100
+    out = {"declared_transmittance_at_submission": eta, "corrected_ratios": {}}
+    hom = summaries.get("hom")
+    for ref in ("identity", "pair_mixing"):
+        if ref in summaries and "hom" in eta and ref in eta:
+            factor = (eta[ref] / (2 - eta[ref])) / (eta["hom"] / (2 - eta["hom"]))
+            raw = hom["coincidence_fraction"]["estimate"] / \
+                summaries[ref]["coincidence_fraction"]["estimate"] \
+                if summaries[ref]["coincidence_fraction"]["estimate"] else None
+            out["corrected_ratios"][ref] = {
+                "raw_ratio": raw, "declared_eta_correction_factor": factor,
+                "corrected_ratio": raw * factor if raw is not None else None,
+                "corrected_visibility": 1 - 2 * raw * factor if raw is not None else None}
+    out["status"] = "sensitivity analysis on provider-declared values; not a measurement"
+    return out
+
+
 def analyze(capture_dirs, output):
     """Separate analysis of preserved threshold captures; writes a fresh directory."""
     summaries, sources = {}, {}
@@ -663,6 +707,11 @@ def analyze(capture_dirs, output):
         s["evidence_kind"] = counts["evidence_kind"]
         summaries[s["circuit_id"]] = s
         sources[s["circuit_id"]] = {"file": str(path), "sha256": v1.sha(path)}
+        live = Path(directory) / "live-specs.json"
+        if live.is_file():
+            snapshot = json.loads(live.read_text())
+            s["declared_at_submission"] = {"queried_utc": snapshot.get("queried_utc"),
+                                           "performances": snapshot.get("performances")}
     checks = {"single_click_mode_distribution": {
         cid: single_click_check(s) for cid, s in summaries.items()}}
     ident = summaries.get("identity")
@@ -675,19 +724,7 @@ def analyze(capture_dirs, output):
     if hom:
         checks["hom_two_click_on_1100"] = _support(hom, ["1100"], k=2)
     if hom and ident:
-        r = ratio_bounds(hom["coincidence_fraction"], ident["coincidence_fraction"])
-        vis = None
-        if r and r["estimate"] is not None:
-            vis = {"estimate": 1 - 2 * r["estimate"],
-                   "low": None if r["high"] is None else 1 - 2 * r["high"],
-                   "high": None if r["low"] is None else 1 - 2 * r["low"]}
-        checks["hom_coincidence_ratio_vs_identity"] = {
-            "ratio": r, "visibility_1_minus_2r": vis,
-            "ideal": "ratio 0 (indistinguishable), 1/2 (distinguishable)",
-            "assumptions": ["equal transmission for both photons and modes 0/1",
-                            "threshold detectors; nonempty-event rate independent of bunching",
-                            "multiphoton (g2) and dark counts neglected",
-                            "same source/calibration state between the two jobs"]}
+        checks["hom_coincidence_ratio_vs_identity"] = hom_visibility(hom, ident)
     mix = summaries.get("pair_mixing")
     if mix:
         checks["pair_mixing_two_click_support"] = _support(
@@ -699,13 +736,19 @@ def analyze(capture_dirs, output):
         if ident:
             checks["pair_mixing_coincidence_ratio_vs_identity"] = ratio_bounds(
                 mix["coincidence_fraction"], ident["coincidence_fraction"])
+    if hom and mix:
+        checks["hom_coincidence_ratio_vs_pair_mixing"] = hom_visibility(
+            hom, mix, extra=["pair_mixing coincidences use all 4 detectors, HOM only modes 0/1"])
+    if hom:
+        checks["calibration_sensitivity"] = calibration_sensitivity(summaries)
     report = {"schema": "pbp.lucy-threshold-analysis.v1", "created_utc": _now(),
               "sources": sources, "summaries": summaries, "checks": checks,
               "physical_attempts": None, "pnr": False,
               "limits": ["shots are provider nonempty detections, not emission attempts",
                          "no unconditional/physical TV or per-attempt rate is computed",
                          "events with photons on omitted modes are discarded by the provider",
-                         "Wilson intervals assume iid Bernoulli; no drift correction"],
+                         "Wilson intervals assume iid Bernoulli; no drift correction",
+                         "calibrations may change between acquisitions (declared values recorded)"],
               "provenance": v1.metadata()}
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
