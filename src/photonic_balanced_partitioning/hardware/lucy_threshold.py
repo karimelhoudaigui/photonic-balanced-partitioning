@@ -367,6 +367,22 @@ def _preserve_result(result, helper, plan, output, evidence_kind):
 JOB_ID = re.compile(r"SJob\d+")
 
 
+def extract_job_ids(listing):
+    items = listing.values() if isinstance(listing, dict) else listing
+    try:
+        items = list(items)
+    except TypeError:
+        items = [listing]
+    found = set()
+    for item in items:
+        for attr in ("id", "job_id"):
+            value = getattr(item, attr, None)
+            if isinstance(value, str):
+                found.add(value)
+        found.update(JOB_ID.findall(f"{item!r} {item!s}"))
+    return sorted(found)
+
+
 def qlmaas_job_ids():
     """Job ids visible to this account (best effort; never raises to the caller).
 
@@ -376,9 +392,19 @@ def qlmaas_job_ids():
     """
     try:
         from qat.qlmaas import QLMaaSConnection
-        with v1.bounded_wait(60):
-            listing = QLMaaSConnection().get_jobs()
-        return sorted(set(JOB_ID.findall(repr(listing))))
+        conn = QLMaaSConnection()
+        # qlmaas 1.14.1: get_jobs() did not expose the ids (qpu_status, 2026-11-30);
+        # get_jobs_info() returns JobInfo objects with an ``id`` attribute.
+        for method in ("get_jobs_info", "get_jobs"):
+            fn = getattr(conn, method, None)
+            if not callable(fn):
+                continue
+            with v1.bounded_wait(60):
+                listing = fn()
+            ids = extract_job_ids(listing)
+            if ids:
+                return ids
+        return []
     except Exception as exc:
         return {"error": type(exc).__name__}
 

@@ -1,5 +1,11 @@
 # Laurent — lancer le pilote sur Lucy via TGCC
 
+> **Mise à jour du 30/11/2026** : la machine exposée par TGCC (`qpu:bellatrix`)
+> a des détecteurs **seuil** et n'a pas le mode d'entrée 1 connecté. Ce guide v1
+> (PNR, `|1,1,0,0>`) ne peut pas s'exécuter tel quel ; voir
+> [LUCY_TGCC_THRESHOLD.md](LUCY_TGCC_THRESHOLD.md) pour le pilote adapté et le
+> journal d'acquisition.
+
 Version du 24 novembre 2026. **L'adaptateur est implémenté et testé localement
 avec un transport simulé. L'accès réel TGCC, la compilation matérielle et
 l'acquisition restent à vérifier sur le compte autorisé. Aucune soumission

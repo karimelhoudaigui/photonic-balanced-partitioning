@@ -274,3 +274,9 @@ def test_job_list_snapshots_identify_blocked_submission(tmp_path):
     after = json.loads((tmp_path / "c/jobs-after-interruption.json").read_text())
     assert after["new_since_before_submit"] == ["SJob2"]
     assert json.loads((tmp_path / "c/jobs-before-submit.json").read_text())["job_ids"] == ["SJob1"]
+
+
+def test_extract_job_ids_from_jobinfo_objects():
+    infos = [SimpleNamespace(id="SJob105058", status=12), SimpleNamespace(id="SJob104356")]
+    assert t.extract_job_ids(infos) == ["SJob104356", "SJob105058"]
+    assert t.extract_job_ids(object()) == []
