@@ -20,6 +20,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 import math
+import re
 from pathlib import Path
 import sys
 
@@ -363,8 +364,41 @@ def _preserve_result(result, helper, plan, output, evidence_kind):
     return receipt
 
 
+JOB_ID = re.compile(r"SJob\d+")
+
+
+def qlmaas_job_ids():
+    """Job ids visible to this account (best effort; never raises to the caller).
+
+    With qlmaas 1.14.1, QuandelaQPU.submit() did not return for minutes after the
+    job was listed (SJob105058, 2026-11-30), so ids are also taken from the
+    account job list before submission and after an interruption.
+    """
+    try:
+        from qat.qlmaas import QLMaaSConnection
+        with v1.bounded_wait(60):
+            listing = QLMaaSConnection().get_jobs()
+        return sorted(set(JOB_ID.findall(repr(listing))))
+    except Exception as exc:
+        return {"error": type(exc).__name__}
+
+
+def _jobs_record(output, name, lister, before=None):
+    if lister is None:
+        return None
+    ids = lister()
+    record = {"listed_utc": _now(), "job_ids": ids}
+    if isinstance(before, list) and isinstance(ids, list):
+        record["new_since_before_submit"] = sorted(set(ids) - set(before))
+    try:
+        v1.write_json(output / name, record)
+    except OSError:
+        pass
+    return ids
+
+
 def execute(plan_path, authorization, output, *, runtime_factory=v1.load_runtime,
-            evidence_kind="hardware_threshold_capture"):
+            evidence_kind="hardware_threshold_capture", job_lister=None):
     plan_path = Path(plan_path).resolve()
     plan = read_plan(plan_path)
     auth = check_authorization(authorization, plan_path, plan)
@@ -400,6 +434,7 @@ def execute(plan_path, authorization, output, *, runtime_factory=v1.load_runtime
                      "status": "submission_may_have_occurred_do_not_retry"}
             v1.write_json(claim_path, entry)
             entry_path = ledger_claim(ledger, entry)
+            before = _jobs_record(output, "jobs-before-submit.json", job_lister)
             stage = "submission_may_have_occurred"
             pending = qpu.submit(job)  # The only hardware submission in this module.
             identifiers = job_identifiers(pending)
@@ -413,6 +448,9 @@ def execute(plan_path, authorization, output, *, runtime_factory=v1.load_runtime
             stage = "preserving_native_result"
             return _preserve_result(result, helper, plan, output, evidence_kind)
     except BaseException as exc:
+        if stage in ("submission_may_have_occurred", "waiting_for_existing_job"):
+            _jobs_record(output, "jobs-after-interruption.json", job_lister,
+                         before=locals().get("before"))
         v1.write_json(output / "interruption.json", {
             "stage": stage, "exception_type": type(exc).__name__,
             "message": str(exc)[:500], "automatic_retry": False, "created_utc": _now(),
@@ -694,7 +732,8 @@ def main(argv=None):
         result = {"entries": entries, "acquisitions": len(entries),
                   "shots_reserved": sum(e["max_shots"] for e in entries)}
     elif args.command == "run":
-        result = execute(args.plan, args.authorization, args.output)
+        result = execute(args.plan, args.authorization, args.output,
+                         job_lister=qlmaas_job_ids)
     elif args.command == "fetch":
         result = fetch(args.job_id, args.plan, args.output)
     elif args.command == "preflight":

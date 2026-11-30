@@ -262,3 +262,15 @@ def test_live_check_reports_without_submitting(tmp_path, status, verdict):
     report = t.live_check(auth, tmp_path / "chk", runtime_factory=runtime)
     assert report["verdict"].startswith(verdict) and report["submit_called"] is False
     assert not any(c[0] == "submit" for c in calls)
+
+
+def test_job_list_snapshots_identify_blocked_submission(tmp_path):
+    path, auth, _ = setup(tmp_path)
+    runtime, calls, _, _ = mock_runtime(fail_submit=True)
+    listings = iter([["SJob1"], ["SJob1", "SJob2"]])
+    with pytest.raises(ConnectionError):
+        t.execute(path, auth, tmp_path / "c", runtime_factory=runtime,
+                  evidence_kind="local_mock", job_lister=lambda: next(listings))
+    after = json.loads((tmp_path / "c/jobs-after-interruption.json").read_text())
+    assert after["new_since_before_submit"] == ["SJob2"]
+    assert json.loads((tmp_path / "c/jobs-before-submit.json").read_text())["job_ids"] == ["SJob1"]
