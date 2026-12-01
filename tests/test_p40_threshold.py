@@ -118,3 +118,17 @@ def test_ratio_interval_and_homogeneity():
              "counts": m.simulate_counts(s, "p40_r1_3", "B1", 5000, rng)} for b in ("B1", "B2")]
     h = m.block_homogeneity(data)["p40_r1_3"]
     assert "coincidence_fraction_homogeneity" in h and len(h["jobs"]) == 2
+
+
+def test_power_summary_scales_and_ranks_circuits():
+    alloc = {"identity": 2000, "hom": 4000, "p40_r0": 2000, "p40_r1_5": 8000, "p40_r1_3": 4000}
+    base = m.scenario(eta=0.0282, x=0.88)
+    small = m.power_summary(base, alloc)
+    big = m.power_summary(base, {k: 4 * v for k, v in alloc.items()})
+    assert big["sigma_x_calibration_stage"] == pytest.approx(
+        small["sigma_x_calibration_stage"] / 2, rel=1e-3)
+    r3, r5 = small["circuits"]["p40_r1_3"], small["circuits"]["p40_r1_5"]
+    assert r3["separation_from_x0_in_sigma"] > r5["separation_from_x0_in_sigma"] > 1
+    low = m.power_summary(m.scenario(eta=0.0125, x=0.88), alloc)
+    assert low["circuits"]["p40_r1_3"]["expected_two_click_events"] < 0.5 * r3[
+        "expected_two_click_events"]

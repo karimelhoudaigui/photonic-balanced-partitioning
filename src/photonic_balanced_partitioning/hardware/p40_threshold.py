@@ -414,7 +414,7 @@ def stage1_use(item):
     return "full" if item["circuit_id"] in CALIBRATION_CIRCUITS else "singles"
 
 
-def analyze_campaign(data, *, bootstrap=200, seed=20261201):
+def analyze_campaign(data, *, bootstrap=200, seed=20261201, global_fit=True):
     """Pre-registered analysis.
 
     Stage 1 (calibration): identity and HOM captures in full, P40 captures by
@@ -479,7 +479,7 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261201):
         fixed = lambda theta_x: _nll(Params(theta_x, cal.d, cal.tau_ratio, cal.dark,
                                             cal.block_scale), p40_data, lambda it: "full")
         x_p40 = _profile_x(fixed)
-    glob, ginfo = fit(data, start=cal)
+    glob, ginfo = fit(data, start=cal) if global_fit else (None, None)
     x_boot = [b[0] for b in boot]
     repetitions = block_homogeneity(data)
     return {
@@ -492,7 +492,7 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261201):
             "p_value": float(chi2.sf(chi2_total, dof)) if dof else None,
             "note": "sum of per-circuit z^2; correlations through shared calibration ignored"},
         "x_from_p40_only_profile": x_p40,
-        "global_fit": {"params": glob.as_dict(), "fit": ginfo},
+        "global_fit": {"params": glob.as_dict(), "fit": ginfo} if glob else None,
         "repetitions": repetitions,
         "p40_circuits_present": p40,
         "bootstrap": {"replicates": bootstrap, "seed": seed, "kind": "parametric, stage 1"},
@@ -595,4 +595,104 @@ def prediction_table(x_values=(0.0, 0.5, 0.85, 0.9, 1.0), scenarios=None):
                     "sealed_P40_collision_eta1": (1 + x) * m / 2,
                     "small_eta_limit_success_fraction": ((1 + x) * m / 2) / (1 - (1 + x) * m / 2),
                     "small_eta_limit_coincidence_ratio": 1 - (1 + x) * m / 2})
+    return out
+
+
+# ---------------------------------------------------------------- power
+THETA = ("x", "ln_d0", "ln_d1", "ln_d2", "ln_d3", "ln_tau_ratio")
+
+
+def _with_theta(base, theta):
+    return Params(theta[0], np.exp(theta[1:5]), math.exp(theta[5]), base.dark)
+
+
+def _theta(base):
+    return np.array([base.x, *np.log(base.d), math.log(base.tau_ratio)])
+
+
+def _law_for(params, cid, mode, x=None):
+    cond = conditional(params.law(cid, x=x))
+    if mode == "singles":
+        cond = cond[SINGLE_IDX] / cond[SINGLE_IDX].sum()
+    return cond
+
+
+def expected_information(base, allocation, use=lambda cid: "full", step=1e-6):
+    """Expected Fisher information (multinomial) on THETA for {circuit: shots}.
+
+    ``use(cid)`` selects "full" nonempty-pattern likelihood or the single-click
+    mode law ("singles"), as in the stage-1 calibration. Dark clicks fixed.
+    """
+    theta0 = _theta(base)
+    info = np.zeros((len(theta0), len(theta0)))
+    for cid, shots in allocation.items():
+        mode = use(cid)
+        if mode is None or not shots:
+            continue
+        p0 = _law_for(base, cid, mode)
+        jac = []
+        for k in range(len(theta0)):
+            h = np.zeros_like(theta0)
+            h[k] = step
+            jac.append((_law_for(_with_theta(base, theta0 + h), cid, mode)
+                        - _law_for(_with_theta(base, theta0 - h), cid, mode)) / (2 * step))
+        jac = np.array(jac)
+        keep = p0 > 1e-15
+        info += shots * (jac[:, keep] / p0[keep]) @ jac[:, keep].T
+    return info
+
+
+def observable_gradient(base, cid, key="success_fraction_given_two_clicks", step=1e-6):
+    theta0 = _theta(base)
+    grad = []
+    for k in range(len(theta0)):
+        h = np.zeros_like(theta0)
+        h[k] = step
+        hi = observables_from_law(conditional(_with_theta(base, theta0 + h).law(cid)))[key]
+        lo = observables_from_law(conditional(_with_theta(base, theta0 - h).law(cid)))[key]
+        grad.append((hi - lo) / (2 * step))
+    return np.array(grad)
+
+
+def power_summary(base, allocation):
+    """Asymptotic precision of the pre-registered analysis for one allocation.
+
+    Returns sigma(x) for the calibration stage, for P40 data alone (nuisances
+    fixed) and for the global fit; per P40 circuit the expected two-click
+    count, sigma of the predicted and measured success fraction, the
+    separation x vs x=0 in measurement sigmas, and the minimal deviation
+    detectable with 80 % power at 5 % two-sided.
+    """
+    stage1 = expected_information(base, allocation, use=lambda c: (
+        "full" if c in CALIBRATION_CIRCUITS else "singles"))
+    p40_only = expected_information(base, allocation, use=lambda c: (
+        "full" if c in P40_CIRCUITS else None))
+    full = expected_information(base, allocation)
+    cov1 = np.linalg.pinv(stage1)
+    sig = lambda info: float(1 / math.sqrt(info[0, 0])) if info[0, 0] > 0 else None
+    out = {"sigma_x_calibration_stage": float(math.sqrt(cov1[0, 0])),
+           "sigma_x_p40_only_nuisances_fixed": sig(p40_only),
+           "sigma_x_global": float(math.sqrt(np.linalg.pinv(full)[0, 0])),
+           "total_shots": int(sum(allocation.values())), "circuits": {}}
+    ref_c = observables_from_law(conditional(base.law(REFERENCE_CIRCUIT)))["coincidence_fraction"]
+    for cid, shots in allocation.items():
+        o = observables_from_law(conditional(base.law(cid)))
+        c2 = shots * o["coincidence_fraction"]
+        row = {"shots": int(shots), "expected_two_click_events": c2}
+        if cid in P40_CIRCUITS:
+            q = o["success_fraction_given_two_clicks"]
+            q0 = observables_from_law(conditional(base.law(cid, x=0.0)))[
+                "success_fraction_given_two_clicks"]
+            g = observable_gradient(base, cid)
+            s_pred = float(math.sqrt(max(g @ cov1 @ g, 0.0)))
+            s_meas = math.sqrt(q * (1 - q) / c2) if c2 else float("inf")
+            ref_shots = allocation.get(REFERENCE_CIRCUIT, 0)
+            row.update({"q_predicted": q, "q_if_x0": q0, "sigma_q_prediction": s_pred,
+                        "sigma_q_measurement": s_meas,
+                        "separation_from_x0_in_sigma": (q - q0) / s_meas if s_meas else None,
+                        "min_detectable_deviation_80pct": 2.8016 * math.sqrt(
+                            s_meas ** 2 + s_pred ** 2),
+                        "relative_sigma_coincidence_ratio_to_r0": math.sqrt(
+                            1 / c2 + 1 / (ref_shots * ref_c)) if c2 and ref_shots else None})
+        out["circuits"][cid] = row
     return out

@@ -60,6 +60,7 @@ results/qpu/
 !results/qpu/README.md
 qpu/authorization.local.json
 qpu/lucy-tgcc-*.local.json
+qpu/lucy-p40-*.local.json
 
 .local/
 .qwen/worktrees/

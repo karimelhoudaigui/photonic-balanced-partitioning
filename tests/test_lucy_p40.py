@@ -213,3 +213,14 @@ def test_predictions_cover_sealed_cells(tmp_path):
     assert q[("p40_r1_3", 0.9)] > 2 * q[("p40_r1_3", 0.0)]
     assert np.isfinite(rows[0]["coincidence_ratio_to_r0"])
     assert Path(tmp_path / "pred/predictions.json").is_file()
+
+
+def test_authorization_example_lists_every_required_field_and_is_inert(tmp_path, manifest):
+    root = Path(c.__file__).resolve().parents[3]
+    example = json.loads((root / "qpu/configs/lucy_p40_authorization.example.json").read_text())
+    assert example["authorized"] is False
+    assert set(c.AUTH_TEXT) | set(c.CONFIRMATIONS) <= set(example)
+    path = tmp_path / "example.json"
+    path.write_text(json.dumps(example))
+    with pytest.raises(ValueError):
+        c.check_authorization(path, manifest)
