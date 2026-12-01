@@ -1,0 +1,3 @@
+# Dossiers où naissent les résultats au TGCC (tgcc-sync pull ne rapporte que ceux-là)
+results/
+qpu/tgcc/

@@ -4,3 +4,4 @@ __pycache__
 offline_packages
 .ruff_cache
 .pytest_cache
+tgcc-local

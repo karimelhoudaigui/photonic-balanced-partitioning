@@ -75,3 +75,6 @@ paper/*.out
 paper/*.toc
 paper/*.synctex.gz
 .source-commit
+
+# Fichiers déposés à la main au TGCC, jamais synchronisés ni versionnés
+tgcc-local/
