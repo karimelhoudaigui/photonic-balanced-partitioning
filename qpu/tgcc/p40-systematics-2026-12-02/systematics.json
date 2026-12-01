@@ -1,0 +1,1275 @@
+{
+  "assumptions": {
+    "asymmetry": [
+      1.0,
+      1.13,
+      1.0,
+      1.0
+    ],
+    "dark": 1e-05,
+    "dead_time": "d_i (1 - D n_i), n_i mean photon number in mode i",
+    "dead_values": [
+      0.01,
+      0.03,
+      0.1
+    ],
+    "eps_values": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "eta": 0.0282,
+    "noise_photon": "fully distinguishable from both signal photons",
+    "x_true": 0.88
+  },
+  "asymptotic": {
+    "minimal": {
+      "dead_time_D=0.01": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 3.3911562199255e-06,
+            "bias_in_sigma": 0.0007107322814001091,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 29.40631694970395,
+            "q_predicted": 0.0006732991796841411,
+            "q_true": 0.0006699080234642156,
+            "sigma_q_measurement": 0.004771355274935707
+          },
+          "p40_r1_10": {
+            "bias": 2.4738810964070046e-06,
+            "bias_in_sigma": 3.4346463847759586e-05,
+            "coincidence_ratio_predicted": 0.9293216218775935,
+            "coincidence_ratio_true": 0.9293206536509958,
+            "expected_two_click_events": 13.663948844583615,
+            "q_predicted": 0.07678565526006956,
+            "q_true": 0.07678318137897315,
+            "sigma_q_measurement": 0.07202724296080266
+          },
+          "p40_r1_20": {
+            "bias": 3.179014733581398e-06,
+            "bias_in_sigma": 8.730838864340336e-05,
+            "coincidence_ratio_predicted": 0.9815188642731091,
+            "coincidence_ratio_true": 0.9815186113411488,
+            "expected_two_click_events": 14.431423688565548,
+            "q_predicted": 0.019516932145329496,
+            "q_true": 0.019513753130595914,
+            "sigma_q_measurement": 0.036411332095081454
+          },
+          "p40_r1_3": {
+            "bias": -1.303216499204396e-05,
+            "bias_in_sigma": -0.00021676532669813803,
+            "coincidence_ratio_predicted": 0.5677517133470988,
+            "coincidence_ratio_true": 0.5677457482697681,
+            "expected_two_click_events": 50.085934261402905,
+            "q_predicted": 0.762593497126923,
+            "q_true": 0.7626065292919151,
+            "sigma_q_measurement": 0.060121077436855144
+          },
+          "p40_r1_5": {
+            "bias": -1.3484794680329593e-06,
+            "bias_in_sigma": -2.7616169540909565e-05,
+            "coincidence_ratio_predicted": 0.763530592599885,
+            "coincidence_ratio_true": 0.7635273432038672,
+            "expected_two_click_events": 89.8101082160732,
+            "q_predicted": 0.31061724644240285,
+            "q_true": 0.3106185949218709,
+            "sigma_q_measurement": 0.048829344925456514
+          }
+        },
+        "fit_converged": false,
+        "x_hom_fitted": 0.8799926033262081,
+        "x_true": 0.88
+      },
+      "dead_time_D=0.03": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 1.0751987098700662e-05,
+            "bias_in_sigma": 0.0022303417625136237,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 29.106888679215515,
+            "q_predicted": 0.0006876519566588213,
+            "q_true": 0.0006768999695601207,
+            "sigma_q_measurement": 0.004820780061340481
+          },
+          "p40_r1_10": {
+            "bias": 8.91024224548842e-06,
+            "bias_in_sigma": 0.0001230709604423766,
+            "coincidence_ratio_predicted": 0.9293242306340339,
+            "coincidence_ratio_true": 0.9293221001873078,
+            "expected_two_click_events": 13.524837458643368,
+            "q_predicted": 0.07679789392950408,
+            "q_true": 0.07678898368725859,
+            "sigma_q_measurement": 0.07239922572685463
+          },
+          "p40_r1_20": {
+            "bias": 1.0328963213439984e-05,
+            "bias_in_sigma": 0.0002821789042620626,
+            "coincidence_ratio_predicted": 0.9815195454037302,
+            "coincidence_ratio_true": 0.9815189890104353,
+            "expected_two_click_events": 14.284481974831447,
+            "q_predicted": 0.01953080217949924,
+            "q_true": 0.0195204732162858,
+            "sigma_q_measurement": 0.03660430690398941
+          },
+          "p40_r1_3": {
+            "bias": -2.3638010979265545e-05,
+            "bias_in_sigma": -0.00039116064963490613,
+            "coincidence_ratio_predicted": 0.5677678441642431,
+            "coincidence_ratio_true": 0.567754687885379,
+            "expected_two_click_events": 49.576717492147424,
+            "q_predicted": 0.762566999341612,
+            "q_true": 0.7625906373525912,
+            "sigma_q_measurement": 0.0604304420736808
+          },
+          "p40_r1_5": {
+            "bias": 1.0392762911370923e-06,
+            "bias_in_sigma": 2.1175264328490404e-05,
+            "coincidence_ratio_predicted": 0.7635393623242931,
+            "coincidence_ratio_true": 0.7635322062304293,
+            "expected_two_click_events": 88.89618771897972,
+            "q_predicted": 0.3106202594850549,
+            "q_true": 0.31061922020876376,
+            "sigma_q_measurement": 0.04907973166307969
+          }
+        },
+        "fit_converged": true,
+        "x_hom_fitted": 0.8800013802828469,
+        "x_true": 0.88
+      },
+      "dead_time_D=0.1": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 4.001147886138854e-05,
+            "bias_in_sigma": 0.00799918502850832,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 28.059585209215843,
+            "q_predicted": 0.0007425403562059282,
+            "q_true": 0.0007025288773445397,
+            "sigma_q_measurement": 0.005001944412936006
+          },
+          "p40_r1_10": {
+            "bias": 3.287225277386063e-05,
+            "bias_in_sigma": 0.0004457428498566803,
+            "coincidence_ratio_predicted": 0.9293356569065643,
+            "coincidence_ratio_true": 0.9293274090110862,
+            "expected_two_click_events": 13.038270810203176,
+            "q_predicted": 0.07684312408381469,
+            "q_true": 0.07681025183104083,
+            "sigma_q_measurement": 0.07374712299800221
+          },
+          "p40_r1_20": {
+            "bias": 3.837128858932143e-05,
+            "bias_in_sigma": 0.0010286055172746182,
+            "coincidence_ratio_predicted": 0.9815225295716585,
+            "coincidence_ratio_true": 0.9815203751651393,
+            "expected_two_click_events": 13.770527300763863,
+            "q_predicted": 0.019583476865603605,
+            "q_true": 0.019545105577014284,
+            "sigma_q_measurement": 0.037304183134258866
+          },
+          "p40_r1_3": {
+            "bias": -9.3087947414916e-05,
+            "bias_in_sigma": -0.0015123637963407653,
+            "coincidence_ratio_predicted": 0.567838345153085,
+            "coincidence_ratio_true": 0.5677874804302667,
+            "expected_two_click_events": 47.79564356357713,
+            "q_predicted": 0.762439302011001,
+            "q_true": 0.7625323899584159,
+            "sigma_q_measurement": 0.061551293174397996
+          },
+          "p40_r1_5": {
+            "bias": 2.3896291392877522e-06,
+            "bias_in_sigma": 4.780521228194177e-05,
+            "coincidence_ratio_predicted": 0.7635777388887528,
+            "coincidence_ratio_true": 0.7635500496277505,
+            "expected_two_click_events": 85.69959071612341,
+            "q_predicted": 0.3106239017510831,
+            "q_true": 0.31062151212194383,
+            "sigma_q_measurement": 0.049986790670322474
+          }
+        },
+        "fit_converged": true,
+        "x_hom_fitted": 0.8799978096233262,
+        "x_true": 0.88
+      },
+      "g2_eps=0.005": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": -0.0047723022322034205,
+            "bias_in_sigma": -0.3545606802058358,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 29.839683477522634,
+            "q_predicted": 0.0006631536551736998,
+            "q_true": 0.00543545588737712,
+            "sigma_q_measurement": 0.013459761610996797
+          },
+          "p40_r1_10": {
+            "bias": -0.004758506289775408,
+            "bias_in_sigma": -0.06507587914796574,
+            "coincidence_ratio_predicted": 0.9300093886177588,
+            "coincidence_ratio_true": 0.9303491828510901,
+            "expected_two_click_events": 13.880662569924182,
+            "q_predicted": 0.07597829319472231,
+            "q_true": 0.08073679948449772,
+            "sigma_q_measurement": 0.07312242803444566
+          },
+          "p40_r1_20": {
+            "bias": -0.004774011480784299,
+            "bias_in_sigma": -0.11915645621775496,
+            "coincidence_ratio_predicted": 0.9816987033080097,
+            "coincidence_ratio_true": 0.9817875533747602,
+            "expected_two_click_events": 14.6481149174371,
+            "q_predicted": 0.01931979542322138,
+            "q_true": 0.024093806904005678,
+            "sigma_q_measurement": 0.04006506766246835
+          },
+          "p40_r1_3": {
+            "bias": -0.0021968451332875505,
+            "bias_in_sigma": -0.03645692911611713,
+            "coincidence_ratio_predicted": 0.5719578483597235,
+            "coincidence_ratio_true": 0.5740359343657189,
+            "expected_two_click_events": 51.387151758591024,
+            "q_predicted": 0.7496123984687545,
+            "q_true": 0.751809243602042,
+            "sigma_q_measurement": 0.06025864455808907
+          },
+          "p40_r1_5": {
+            "bias": -0.004374362248835473,
+            "bias_in_sigma": -0.09041188968428246,
+            "coincidence_ratio_predicted": 0.7658316492694847,
+            "coincidence_ratio_true": 0.7669685049531285,
+            "expected_two_click_events": 91.54438970012043,
+            "q_predicted": 0.3066654800356653,
+            "q_true": 0.31103984228450077,
+            "sigma_q_measurement": 0.04838259950224144
+          }
+        },
+        "fit_converged": false,
+        "x_hom_fitted": 0.8616416993889804,
+        "x_true": 0.88
+      },
+      "g2_eps=0.005_sensitivity_analysis": {
+        "analysis_noise_fixed": [
+          0.005,
+          0.005
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 5.377072318651921e-09,
+            "bias_in_sigma": 3.9949238879972316e-07,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 29.839683477522634,
+            "q_predicted": 0.005435461264449439,
+            "q_true": 0.00543545588737712,
+            "sigma_q_measurement": 0.013459761610996797
+          },
+          "p40_r1_10": {
+            "bias": -9.514892683470944e-08,
+            "bias_in_sigma": -1.3012276724439155e-06,
+            "coincidence_ratio_predicted": 0.9303492705062187,
+            "coincidence_ratio_true": 0.9303491828510901,
+            "expected_two_click_events": 13.880662569924182,
+            "q_predicted": 0.08073670433557088,
+            "q_true": 0.08073679948449772,
+            "sigma_q_measurement": 0.07312242803444566
+          },
+          "p40_r1_20": {
+            "bias": -1.8207336041631272e-08,
+            "bias_in_sigma": -4.5444416055953185e-07,
+            "coincidence_ratio_predicted": 0.9817875762938258,
+            "coincidence_ratio_true": 0.9817875533747602,
+            "expected_two_click_events": 14.6481149174371,
+            "q_predicted": 0.024093788696669637,
+            "q_true": 0.024093806904005678,
+            "sigma_q_measurement": 0.04006506766246835
+          },
+          "p40_r1_3": {
+            "bias": -1.6185745937979945e-06,
+            "bias_in_sigma": -2.6860454722603257e-05,
+            "coincidence_ratio_predicted": 0.5740364705939647,
+            "coincidence_ratio_true": 0.5740359343657189,
+            "expected_two_click_events": 51.387151758591024,
+            "q_predicted": 0.7518076250274482,
+            "q_true": 0.751809243602042,
+            "sigma_q_measurement": 0.06025864455808907
+          },
+          "p40_r1_5": {
+            "bias": -4.907823962230218e-07,
+            "bias_in_sigma": -1.014377898815224e-05,
+            "coincidence_ratio_predicted": 0.766968798268844,
+            "coincidence_ratio_true": 0.7669685049531285,
+            "expected_two_click_events": 91.54438970012043,
+            "q_predicted": 0.31103935150210454,
+            "q_true": 0.31103984228450077,
+            "sigma_q_measurement": 0.04838259950224144
+          }
+        },
+        "fit_converged": false,
+        "x_hom_fitted": 0.8799976724731945,
+        "x_true": 0.88
+      },
+      "g2_eps=0.01": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": -0.009409104046585426,
+            "bias_in_sigma": -0.5172434530322633,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 30.121933167188182,
+            "q_predicted": 0.0006598517450071017,
+            "q_true": 0.010068955791592529,
+            "sigma_q_measurement": 0.018190861559341052
+          },
+          "p40_r1_10": {
+            "bias": -0.009379700256530399,
+            "bias_in_sigma": -0.12625531793862652,
+            "coincidence_ratio_predicted": 0.9306871304566161,
+            "coincidence_ratio_true": 0.9313508213733568,
+            "expected_two_click_events": 14.02704359830704,
+            "q_predicted": 0.07519099397444105,
+            "q_true": 0.08457069423097145,
+            "sigma_q_measurement": 0.07429152616834665
+          },
+          "p40_r1_20": {
+            "bias": -0.009411719057227388,
+            "bias_in_sigma": -0.2173662692007151,
+            "coincidence_ratio_predicted": 0.9818759204831958,
+            "coincidence_ratio_true": 0.9820494636753159,
+            "expected_two_click_events": 14.790614155850434,
+            "q_predicted": 0.019132406019546994,
+            "q_true": 0.028544125076774382,
+            "sigma_q_measurement": 0.04329889403648294
+          },
+          "p40_r1_3": {
+            "bias": -0.004490013653383751,
+            "bias_in_sigma": -0.07425779507599461,
+            "coincidence_ratio_predicted": 0.5761027636871073,
+            "coincidence_ratio_true": 0.5801617135840799,
+            "expected_two_click_events": 52.42677708822308,
+            "q_predicted": 0.7370166735530567,
+            "q_true": 0.7415066872064404,
+            "sigma_q_measurement": 0.06046521646365503
+          },
+          "p40_r1_5": {
+            "bias": -0.008634032814249293,
+            "bias_in_sigma": -0.1796237258922021,
+            "coincidence_ratio_predicted": 0.7680991870881608,
+            "coincidence_ratio_true": 0.770319710475491,
+            "expected_two_click_events": 92.81407534524196,
+            "q_predicted": 0.30280289063921445,
+            "q_true": 0.31143692345346374,
+            "sigma_q_measurement": 0.04806732947645708
+          }
+        },
+        "fit_converged": false,
+        "x_hom_fitted": 0.8435952564913173,
+        "x_true": 0.88
+      },
+      "g2_eps=0.01_sensitivity_analysis": {
+        "analysis_noise_fixed": [
+          0.01,
+          0.01
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 2.1103312103018523e-08,
+            "bias_in_sigma": 1.160105145881995e-06,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 30.121933167188182,
+            "q_predicted": 0.010068976894904632,
+            "q_true": 0.010068955791592529,
+            "sigma_q_measurement": 0.018190861559341052
+          },
+          "p40_r1_10": {
+            "bias": 6.404877334054149e-08,
+            "bias_in_sigma": 8.621275755650139e-07,
+            "coincidence_ratio_predicted": 0.9313507853451171,
+            "coincidence_ratio_true": 0.9313508213733568,
+            "expected_two_click_events": 14.02704359830704,
+            "q_predicted": 0.08457075827974479,
+            "q_true": 0.08457069423097145,
+            "sigma_q_measurement": 0.07429152616834665
+          },
+          "p40_r1_20": {
+            "bias": 3.121229075198073e-08,
+            "bias_in_sigma": 7.20856535635339e-07,
+            "coincidence_ratio_predicted": 0.9820494542560855,
+            "coincidence_ratio_true": 0.9820494636753159,
+            "expected_two_click_events": 14.790614155850434,
+            "q_predicted": 0.028544156289065134,
+            "q_true": 0.028544125076774382,
+            "sigma_q_measurement": 0.04329889403648294
+          },
+          "p40_r1_3": {
+            "bias": 6.937837652154499e-07,
+            "bias_in_sigma": 1.147409710560576e-05,
+            "coincidence_ratio_predicted": 0.580161493112992,
+            "coincidence_ratio_true": 0.5801617135840799,
+            "expected_two_click_events": 52.42677708822308,
+            "q_predicted": 0.7415073809902056,
+            "q_true": 0.7415066872064404,
+            "sigma_q_measurement": 0.06046521646365503
+          },
+          "p40_r1_5": {
+            "bias": 2.3054247377807258e-07,
+            "bias_in_sigma": 4.796240529463783e-06,
+            "coincidence_ratio_predicted": 0.7703195898777129,
+            "coincidence_ratio_true": 0.770319710475491,
+            "expected_two_click_events": 92.81407534524196,
+            "q_predicted": 0.3114371539959375,
+            "q_true": 0.31143692345346374,
+            "sigma_q_measurement": 0.04806732947645708
+          }
+        },
+        "fit_converged": true,
+        "x_hom_fitted": 0.8800011066342203,
+        "x_true": 0.88
+      },
+      "g2_eps=0.02": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": -0.018295984151942158,
+            "bias_in_sigma": -0.7432874378109277,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 30.682403226134884,
+            "q_predicted": 0.000653436627199844,
+            "q_true": 0.018949420779142002,
+            "sigma_q_measurement": 0.0246149513919219
+          },
+          "p40_r1_10": {
+            "bias": -0.01823073929138669,
+            "bias_in_sigma": -0.2388002100086891,
+            "coincidence_ratio_predicted": 0.932008246322713,
+            "coincidence_ratio_true": 0.9332753232787996,
+            "expected_two_click_events": 14.317564894920759,
+            "q_predicted": 0.0736596380179453,
+            "q_true": 0.09189037730933199,
+            "sigma_q_measurement": 0.07634306222227918
+          },
+          "p40_r1_20": {
+            "bias": -0.018298289452648747,
+            "bias_in_sigma": -0.37603999043840114,
+            "coincidence_ratio_predicted": 0.9822213682827644,
+            "coincidence_ratio_true": 0.982552685944785,
+            "expected_two_click_events": 15.073538850539883,
+            "q_predicted": 0.018767346825905952,
+            "q_true": 0.0370656362785547,
+            "sigma_q_measurement": 0.048660488027658794
+          },
+          "p40_r1_3": {
+            "bias": -0.0092972246637395,
+            "bias_in_sigma": -0.15322711030815167,
+            "coincidence_ratio_predicted": 0.5841824083401681,
+            "coincidence_ratio_true": 0.5919315123474266,
+            "expected_two_click_events": 54.48564403229876,
+            "q_predicted": 0.7129778180326597,
+            "q_true": 0.7222750426963992,
+            "sigma_q_measurement": 0.06067610780521839
+          },
+          "p40_r1_5": {
+            "bias": -0.016823835587509328,
+            "bias_in_sigma": -0.3544943993008691,
+            "coincidence_ratio_predicted": 0.7725192772447118,
+            "coincidence_ratio_true": 0.7767585642078241,
+            "expected_two_click_events": 95.33127790551217,
+            "q_predicted": 0.2953388092863884,
+            "q_true": 0.3121626448738977,
+            "sigma_q_measurement": 0.04745867810800158
+          }
+        },
+        "fit_converged": true,
+        "x_hom_fitted": 0.808418701564231,
+        "x_true": 0.88
+      },
+      "g2_eps=0.02_sensitivity_analysis": {
+        "analysis_noise_fixed": [
+          0.02,
+          0.02
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 2.2918736075627777e-08,
+            "bias_in_sigma": 9.310900399807092e-07,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 30.682403226134884,
+            "q_predicted": 0.018949443697878078,
+            "q_true": 0.018949420779142002,
+            "sigma_q_measurement": 0.0246149513919219
+          },
+          "p40_r1_10": {
+            "bias": 8.903934808901504e-08,
+            "bias_in_sigma": 1.1663056929753428e-06,
+            "coincidence_ratio_predicted": 0.9332752694908605,
+            "coincidence_ratio_true": 0.9332753232787996,
+            "expected_two_click_events": 14.317564894920759,
+            "q_predicted": 0.09189046634868007,
+            "q_true": 0.09189037730933199,
+            "sigma_q_measurement": 0.07634306222227918
+          },
+          "p40_r1_20": {
+            "bias": 3.8557723590348925e-08,
+            "bias_in_sigma": 7.923825911575852e-07,
+            "coincidence_ratio_predicted": 0.9825526718798092,
+            "coincidence_ratio_true": 0.982552685944785,
+            "expected_two_click_events": 15.073538850539883,
+            "q_predicted": 0.03706567483627829,
+            "q_true": 0.0370656362785547,
+            "sigma_q_measurement": 0.048660488027658794
+          },
+          "p40_r1_3": {
+            "bias": 1.0101009889629253e-06,
+            "bias_in_sigma": 1.664742557656364e-05,
+            "coincidence_ratio_predicted": 0.5919311833865794,
+            "coincidence_ratio_true": 0.5919315123474266,
+            "expected_two_click_events": 54.48564403229876,
+            "q_predicted": 0.7222760527973882,
+            "q_true": 0.7222750426963992,
+            "sigma_q_measurement": 0.06067610780521839
+          },
+          "p40_r1_5": {
+            "bias": 3.3964793072494004e-07,
+            "bias_in_sigma": 7.156708620328704e-06,
+            "coincidence_ratio_predicted": 0.7767583842623854,
+            "coincidence_ratio_true": 0.7767585642078241,
+            "expected_two_click_events": 95.33127790551217,
+            "q_predicted": 0.31216298452182845,
+            "q_true": 0.3121626448738977,
+            "sigma_q_measurement": 0.04745867810800158
+          }
+        },
+        "fit_converged": false,
+        "x_hom_fitted": 0.8800016755542667,
+        "x_true": 0.88
+      },
+      "reference_no_systematic": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 5.277483358797578e-08,
+            "bias_in_sigma": 1.111748275648019e-05,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 29.556064227353055,
+            "q_predicted": 0.0006665171748192093,
+            "q_true": 0.0006664643999856213,
+            "sigma_q_measurement": 0.004747012857493684
+          },
+          "p40_r1_10": {
+            "bias": 1.2599585658135126e-07,
+            "bias_in_sigma": 1.7537581383964258e-06,
+            "coincidence_ratio_predicted": 0.9293198831481975,
+            "coincidence_ratio_true": 0.929319941510223,
+            "expected_two_click_events": 13.733519939518064,
+            "q_predicted": 0.07678044965647185,
+            "q_true": 0.07678032366061527,
+            "sigma_q_measurement": 0.07184334819199037
+          },
+          "p40_r1_20": {
+            "bias": 7.001465298500653e-08,
+            "bias_in_sigma": 1.9279306873985322e-06,
+            "coincidence_ratio_predicted": 0.9815184101550385,
+            "coincidence_ratio_true": 0.9815184254161895,
+            "expected_two_click_events": 14.504910810965667,
+            "q_predicted": 0.01951051341456559,
+            "q_true": 0.019510443399912605,
+            "sigma_q_measurement": 0.036315959615478365
+          },
+          "p40_r1_3": {
+            "bias": 1.2157338505902615e-06,
+            "bias_in_sigma": 2.027299837509796e-05,
+            "coincidence_ratio_predicted": 0.5677409895370765,
+            "coincidence_ratio_true": 0.5677413465020594,
+            "expected_two_click_events": 50.34059910521631,
+            "q_predicted": 0.7626155721974501,
+            "q_true": 0.7626143564635995,
+            "sigma_q_measurement": 0.05996813239444592
+          },
+          "p40_r1_5": {
+            "bias": 4.105818426913821e-07,
+            "bias_in_sigma": 8.429877481939276e-06,
+            "coincidence_ratio_predicted": 0.7635247536711428,
+            "coincidence_ratio_true": 0.7635249489166531,
+            "expected_two_click_events": 90.26716971746824,
+            "q_predicted": 0.31061869753887555,
+            "q_true": 0.31061828695703286,
+            "sigma_q_measurement": 0.04870555278781211
+          }
+        },
+        "fit_converged": true,
+        "x_hom_fitted": 0.880001869763262,
+        "x_true": 0.88
+      }
+    },
+    "recommended": {
+      "dead_time_D=0.01": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 3.655323295556211e-06,
+            "bias_in_sigma": 0.0010282544520015065,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 55.83725175963105,
+            "q_predicted": 0.0007097796933838257,
+            "q_true": 0.0007061243700882695,
+            "sigma_q_measurement": 0.003554882051267652
+          },
+          "p40_r1_10": {
+            "bias": 3.0434530869649645e-06,
+            "bias_in_sigma": 8.232853068730975e-05,
+            "coincidence_ratio_predicted": 0.9293288892869522,
+            "coincidence_ratio_true": 0.9293281649164603,
+            "expected_two_click_events": 51.89113071175632,
+            "q_predicted": 0.07681627897647897,
+            "q_true": 0.076813235523392,
+            "sigma_q_measurement": 0.036967173609890346
+          },
+          "p40_r1_20": {
+            "bias": 3.5150545615904305e-06,
+            "bias_in_sigma": 0.000132910211703265,
+            "coincidence_ratio_predicted": 0.981520761887904,
+            "coincidence_ratio_true": 0.9815205727029892,
+            "expected_two_click_events": 27.402705662637025,
+            "q_predicted": 0.019552076310496828,
+            "q_true": 0.019548561255935237,
+            "sigma_q_measurement": 0.026446835924376768
+          },
+          "p40_r1_3": {
+            "bias": -7.89974427395368e-06,
+            "bias_in_sigma": -0.00016527351076154565,
+            "coincidence_ratio_predicted": 0.5677965933021174,
+            "coincidence_ratio_true": 0.5677921224317991,
+            "expected_two_click_events": 79.25987921839906,
+            "q_predicted": 0.7625163193144002,
+            "q_true": 0.7625242190586742,
+            "sigma_q_measurement": 0.04779800609034875
+          },
+          "p40_r1_5": {
+            "bias": 4.1046531562560773e-07,
+            "bias_in_sigma": 1.2950848059951768e-05,
+            "coincidence_ratio_predicted": 0.7635550162915298,
+            "coincidence_ratio_true": 0.7635525834610687,
+            "expected_two_click_events": 213.17338917216193,
+            "q_predicted": 0.3106222441098123,
+            "q_true": 0.3106218336444967,
+            "sigma_q_measurement": 0.03169408780996357
+          }
+        },
+        "fit_converged": true,
+        "x_hom_fitted": 0.8800006332309991,
+        "x_true": 0.88
+      },
+      "dead_time_D=0.03": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 1.134482489822692e-05,
+            "bias_in_sigma": 0.003158655557341121,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 55.269123669041505,
+            "q_predicted": 0.0007248277850019191,
+            "q_true": 0.0007134829601036922,
+            "sigma_q_measurement": 0.0035916625577803478
+          },
+          "p40_r1_10": {
+            "bias": 9.34029002265524e-06,
+            "bias_in_sigma": 0.0002513668005719211,
+            "coincidence_ratio_predicted": 0.9293320359827129,
+            "coincidence_ratio_true": 0.9293296912532595,
+            "expected_two_click_events": 51.363237635188554,
+            "q_predicted": 0.0768286822817113,
+            "q_true": 0.07681934199168865,
+            "sigma_q_measurement": 0.0371580097347931
+          },
+          "p40_r1_20": {
+            "bias": 1.0884815721031588e-05,
+            "bias_in_sigma": 0.00040940179204308476,
+            "coincidence_ratio_predicted": 0.9815215836952906,
+            "coincidence_ratio_true": 0.9815209712666656,
+            "expected_two_click_events": 27.12390197234753,
+            "q_predicted": 0.019566518516296306,
+            "q_true": 0.019555633700575274,
+            "sigma_q_measurement": 0.026587122803522285
+          },
+          "p40_r1_3": {
+            "bias": -2.627830859125435e-05,
+            "bias_in_sigma": -0.0005469655523328219,
+            "coincidence_ratio_predicted": 0.5678160078178394,
+            "coincidence_ratio_true": 0.567801545549708,
+            "expected_two_click_events": 78.45473460114928,
+            "q_predicted": 0.7624812182550718,
+            "q_true": 0.762507496563663,
+            "sigma_q_measurement": 0.04804380911956283
+          },
+          "p40_r1_5": {
+            "bias": 7.465480019175352e-07,
+            "bias_in_sigma": 2.3434730226814274e-05,
+            "coincidence_ratio_predicted": 0.7635655850590091,
+            "coincidence_ratio_true": 0.7635577123396178,
+            "expected_two_click_events": 211.00582815874378,
+            "q_predicted": 0.3106232382236066,
+            "q_true": 0.3106224916756047,
+            "sigma_q_measurement": 0.031856479451311405
+          }
+        },
+        "fit_converged": false,
+        "x_hom_fitted": 0.8799994888751523,
+        "x_true": 0.88
+      },
+      "dead_time_D=0.1": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 4.212186593932209e-05,
+            "bias_in_sigma": 0.011303394769683348,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 53.28193173314189,
+            "q_predicted": 0.0007825775456420386,
+            "q_true": 0.0007404556797027165,
+            "sigma_q_measurement": 0.0037264792389890217
+          },
+          "p40_r1_10": {
+            "bias": 3.490498257949226e-05,
+            "bias_in_sigma": 0.000922203965673232,
+            "coincidence_ratio_predicted": 0.929343846938812,
+            "coincidence_ratio_true": 0.9293352922378362,
+            "expected_two_click_events": 49.516779598215855,
+            "q_predicted": 0.07687662989870285,
+            "q_true": 0.07684172491612336,
+            "sigma_q_measurement": 0.03784952556998684
+          },
+          "p40_r1_20": {
+            "bias": 4.046724496204607e-05,
+            "bias_in_sigma": 0.0014934799077417104,
+            "coincidence_ratio_predicted": 0.9815246685772268,
+            "coincidence_ratio_true": 0.9815224339140491,
+            "expected_two_click_events": 26.148705659177814,
+            "q_predicted": 0.019622024756354422,
+            "q_true": 0.019581557511392376,
+            "sigma_q_measurement": 0.027095942002485024
+          },
+          "p40_r1_3": {
+            "bias": -9.406551516288886e-05,
+            "bias_in_sigma": -0.0019222786257116996,
+            "coincidence_ratio_predicted": 0.5678888336808587,
+            "coincidence_ratio_true": 0.5678361090126731,
+            "expected_two_click_events": 75.63851199006541,
+            "q_predicted": 0.7623521399952715,
+            "q_true": 0.7624462055104344,
+            "sigma_q_measurement": 0.04893438126227007
+          },
+          "p40_r1_5": {
+            "bias": 3.862346831640107e-06,
+            "bias_in_sigma": 0.00011904375229117366,
+            "coincidence_ratio_predicted": 0.7636052432871574,
+            "coincidence_ratio_true": 0.7635765292461099,
+            "expected_two_click_events": 203.4241625216032,
+            "q_predicted": 0.3106287659411911,
+            "q_true": 0.31062490359435946,
+            "sigma_q_measurement": 0.03244476721628402
+          }
+        },
+        "fit_converged": true,
+        "x_hom_fitted": 0.8800029245933388,
+        "x_true": 0.88
+      },
+      "g2_eps=0.005": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": -0.004778318777688442,
+            "bias_in_sigma": -0.4873335166533813,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 56.66083160175967,
+            "q_predicted": 0.0006989735131402775,
+            "q_true": 0.0054772922908287195,
+            "sigma_q_measurement": 0.009805028003208422
+          },
+          "p40_r1_10": {
+            "bias": -0.004763846264344215,
+            "bias_in_sigma": -0.12693572729270136,
+            "coincidence_ratio_predicted": 0.9300173324967689,
+            "coincidence_ratio_true": 0.9303571694408269,
+            "expected_two_click_events": 52.714810907176485,
+            "q_predicted": 0.07600739847253,
+            "q_true": 0.08077124473687422,
+            "sigma_q_measurement": 0.037529593645130754
+          },
+          "p40_r1_20": {
+            "bias": -0.004779860540330354,
+            "bias_in_sigma": -0.16426375389086428,
+            "coincidence_ratio_predicted": 0.9817007778218083,
+            "coincidence_ratio_true": 0.9817896390658063,
+            "expected_two_click_events": 27.814508703730027,
+            "q_predicted": 0.01935407462066243,
+            "q_true": 0.024133935160992784,
+            "sigma_q_measurement": 0.02909869296854168
+          },
+          "p40_r1_3": {
+            "bias": -0.0021964953187402214,
+            "bias_in_sigma": -0.045849085045849176,
+            "coincidence_ratio_predicted": 0.5720068636787784,
+            "coincidence_ratio_true": 0.5740852089294143,
+            "expected_two_click_events": 81.3203633705264,
+            "q_predicted": 0.7495229191124178,
+            "q_true": 0.751719414431158,
+            "sigma_q_measurement": 0.04790706982579307
+          },
+          "p40_r1_5": {
+            "bias": -0.004377645436054456,
+            "bias_in_sigma": -0.1393981346231841,
+            "coincidence_ratio_predicted": 0.7658583356741782,
+            "coincidence_ratio_true": 0.7669953338666498,
+            "expected_two_click_events": 217.2929672577684,
+            "q_predicted": 0.3066658293149256,
+            "q_true": 0.31104347475098004,
+            "sigma_q_measurement": 0.03140390255499434
+          }
+        },
+        "fit_converged": false,
+        "x_hom_fitted": 0.8616259018943657,
+        "x_true": 0.88
+      },
+      "g2_eps=0.005_sensitivity_analysis": {
+        "analysis_noise_fixed": [
+          0.005,
+          0.005
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": -3.7487948836324725e-08,
+            "bias_in_sigma": -3.823339293274618e-06,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 56.66083160175967,
+            "q_predicted": 0.005477254802879883,
+            "q_true": 0.0054772922908287195,
+            "sigma_q_measurement": 0.009805028003208422
+          },
+          "p40_r1_10": {
+            "bias": -2.8393009880722797e-07,
+            "bias_in_sigma": -7.5654988831478124e-06,
+            "coincidence_ratio_predicted": 0.9303573787552083,
+            "coincidence_ratio_true": 0.9303571694408269,
+            "expected_two_click_events": 52.714810907176485,
+            "q_predicted": 0.08077096080677541,
+            "q_true": 0.08077124473687422,
+            "sigma_q_measurement": 0.037529593645130754
+          },
+          "p40_r1_20": {
+            "bias": -9.539279278297785e-08,
+            "bias_in_sigma": -3.2782500879371487e-06,
+            "coincidence_ratio_predicted": 0.9817896937958566,
+            "coincidence_ratio_true": 0.9817896390658063,
+            "expected_two_click_events": 27.814508703730027,
+            "q_predicted": 0.0241338397682,
+            "q_true": 0.024133935160992784,
+            "sigma_q_measurement": 0.02909869296854168
+          },
+          "p40_r1_3": {
+            "bias": -3.9771332056570685e-06,
+            "bias_in_sigma": -8.301766774965202e-05,
+            "coincidence_ratio_predicted": 0.5740864893334092,
+            "coincidence_ratio_true": 0.5740852089294143,
+            "expected_two_click_events": 81.3203633705264,
+            "q_predicted": 0.7517154372979523,
+            "q_true": 0.751719414431158,
+            "sigma_q_measurement": 0.04790706982579307
+          },
+          "p40_r1_5": {
+            "bias": -1.2480248631763224e-06,
+            "bias_in_sigma": -3.974107552368016e-05,
+            "coincidence_ratio_predicted": 0.7669960342499345,
+            "coincidence_ratio_true": 0.7669953338666498,
+            "expected_two_click_events": 217.2929672577684,
+            "q_predicted": 0.31104222672611687,
+            "q_true": 0.31104347475098004,
+            "sigma_q_measurement": 0.03140390255499434
+          }
+        },
+        "fit_converged": true,
+        "x_hom_fitted": 0.8799941216622572,
+        "x_true": 0.88
+      },
+      "g2_eps=0.01": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": -0.009420700312999419,
+            "bias_in_sigma": -0.711984508277202,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 57.197680109121265,
+            "q_predicted": 0.0006955486236582005,
+            "q_true": 0.010116248936657619,
+            "sigma_q_measurement": 0.01323160855816204
+          },
+          "p40_r1_10": {
+            "bias": -0.009389756299441485,
+            "bias_in_sigma": -0.2462576031999898,
+            "coincidence_ratio_predicted": 0.9306953373514084,
+            "coincidence_ratio_true": 0.9313592676994035,
+            "expected_two_click_events": 53.271589460535914,
+            "q_predicted": 0.0752196300539178,
+            "q_true": 0.08460938635335928,
+            "sigma_q_measurement": 0.03812981275471893
+          },
+          "p40_r1_20": {
+            "bias": -0.009422935976863347,
+            "bias_in_sigma": -0.29965641253566033,
+            "coincidence_ratio_predicted": 0.9818780638285268,
+            "coincidence_ratio_true": 0.9820516696342398,
+            "expected_two_click_events": 28.08553862518384,
+            "q_predicted": 0.01916647806354975,
+            "q_true": 0.028589414040413097,
+            "sigma_q_measurement": 0.03144580119987247
+          },
+          "p40_r1_3": {
+            "bias": -0.004486086543833645,
+            "bias_in_sigma": -0.09332235385670327,
+            "coincidence_ratio_predicted": 0.5761533799807066,
+            "coincidence_ratio_true": 0.5802137908450797,
+            "expected_two_click_events": 82.96720700914365,
+            "q_predicted": 0.7369237021708813,
+            "q_true": 0.741409788714715,
+            "sigma_q_measurement": 0.04807086789433154
+          },
+          "p40_r1_5": {
+            "bias": -0.008639272081603422,
+            "bias_in_sigma": -0.27690858443474947,
+            "coincidence_ratio_predicted": 0.768126751191621,
+            "coincidence_ratio_true": 0.7703480752972823,
+            "expected_two_click_events": 220.3106139176561,
+            "q_predicted": 0.3028016502533401,
+            "q_true": 0.3114409223349435,
+            "sigma_q_measurement": 0.03119900417402615
+          }
+        },
+        "fit_converged": true,
+        "x_hom_fitted": 0.8435696533310374,
+        "x_true": 0.88
+      },
+      "g2_eps=0.01_sensitivity_analysis": {
+        "analysis_noise_fixed": [
+          0.01,
+          0.01
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": 1.976360915027786e-08,
+            "bias_in_sigma": 1.493666402191629e-06,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 57.197680109121265,
+            "q_predicted": 0.01011626870026677,
+            "q_true": 0.010116248936657619,
+            "sigma_q_measurement": 0.01323160855816204
+          },
+          "p40_r1_10": {
+            "bias": 1.728013285240415e-08,
+            "bias_in_sigma": 4.5319217703909566e-07,
+            "coincidence_ratio_predicted": 0.9313592711353,
+            "coincidence_ratio_true": 0.9313592676994035,
+            "expected_two_click_events": 53.271589460535914,
+            "q_predicted": 0.08460940363349213,
+            "q_true": 0.08460938635335928,
+            "sigma_q_measurement": 0.03812981275471893
+          },
+          "p40_r1_20": {
+            "bias": 1.919908353478772e-08,
+            "bias_in_sigma": 6.105452175556457e-07,
+            "coincidence_ratio_predicted": 0.9820516705327743,
+            "coincidence_ratio_true": 0.9820516696342398,
+            "expected_two_click_events": 28.08553862518384,
+            "q_predicted": 0.028589433239496632,
+            "q_true": 0.028589414040413097,
+            "sigma_q_measurement": 0.03144580119987247
+          },
+          "p40_r1_3": {
+            "bias": -2.844727131634528e-08,
+            "bias_in_sigma": -5.917777764877789e-07,
+            "coincidence_ratio_predicted": 0.5802138118270194,
+            "coincidence_ratio_true": 0.5802137908450797,
+            "expected_two_click_events": 82.96720700914365,
+            "q_predicted": 0.7414097602674437,
+            "q_true": 0.741409788714715,
+            "sigma_q_measurement": 0.04807086789433154
+          },
+          "p40_r1_5": {
+            "bias": 6.32700875025094e-09,
+            "bias_in_sigma": 2.02795214711318e-07,
+            "coincidence_ratio_predicted": 0.7703480867879196,
+            "coincidence_ratio_true": 0.7703480752972823,
+            "expected_two_click_events": 220.3106139176561,
+            "q_predicted": 0.3114409286619523,
+            "q_true": 0.3114409223349435,
+            "sigma_q_measurement": 0.03119900417402615
+          }
+        },
+        "fit_converged": false,
+        "x_hom_fitted": 0.8800000238348943,
+        "x_true": 0.88
+      },
+      "g2_eps=0.02": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": -0.018318000526220783,
+            "bias_in_sigma": -1.0239789155502401,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 58.263706057275556,
+            "q_predicted": 0.0006886749494063323,
+            "q_true": 0.019006675475627115,
+            "sigma_q_measurement": 0.017889040729298138
+          },
+          "p40_r1_10": {
+            "bias": -0.018250074787378945,
+            "bias_in_sigma": -0.46576634282671164,
+            "coincidence_ratio_predicted": 0.9320173642556938,
+            "coincidence_ratio_true": 0.9332845382748742,
+            "expected_two_click_events": 54.37661600584741,
+            "q_predicted": 0.07368668041421735,
+            "q_true": 0.09193675520159629,
+            "sigma_q_measurement": 0.0391828973227653
+          },
+          "p40_r1_20": {
+            "bias": -0.018319639247685763,
+            "bias_in_sigma": -0.5184268952820855,
+            "coincidence_ratio_predicted": 0.9822237499462227,
+            "coincidence_ratio_true": 0.9825550930091045,
+            "expected_two_click_events": 28.62365056208076,
+            "q_predicted": 0.01880068738268956,
+            "q_true": 0.037120326630375323,
+            "sigma_q_measurement": 0.03533697694776756
+          },
+          "p40_r1_3": {
+            "bias": -0.009295315025681594,
+            "bias_in_sigma": -0.19269862561395074,
+            "coincidence_ratio_predicted": 0.5842385831085675,
+            "coincidence_ratio_true": 0.5919882724420176,
+            "expected_two_click_events": 86.22857673729018,
+            "q_predicted": 0.7128709135580318,
+            "q_true": 0.7221662285837134,
+            "sigma_q_measurement": 0.0482375782186619
+          },
+          "p40_r1_5": {
+            "bias": -0.016835215372194734,
+            "bias_in_sigma": -0.5465366687145443,
+            "coincidence_ratio_predicted": 0.7725498855456627,
+            "coincidence_ratio_true": 0.7767894962299375,
+            "expected_two_click_events": 226.29317438360124,
+            "q_predicted": 0.29533204597127566,
+            "q_true": 0.3121672613434704,
+            "sigma_q_measurement": 0.030803450776306016
+          }
+        },
+        "fit_converged": false,
+        "x_hom_fitted": 0.8083623515067302,
+        "x_true": 0.88
+      },
+      "g2_eps=0.02_sensitivity_analysis": {
+        "analysis_noise_fixed": [
+          0.02,
+          0.02
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": -1.902635896056104e-09,
+            "bias_in_sigma": -1.06357625590288e-07,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 58.263706057275556,
+            "q_predicted": 0.01900667357299122,
+            "q_true": 0.019006675475627115,
+            "sigma_q_measurement": 0.017889040729298138
+          },
+          "p40_r1_10": {
+            "bias": -1.7397802185015188e-08,
+            "bias_in_sigma": -4.440152049426689e-07,
+            "coincidence_ratio_predicted": 0.9332845509075547,
+            "coincidence_ratio_true": 0.9332845382748742,
+            "expected_two_click_events": 54.37661600584741,
+            "q_predicted": 0.0919367378037941,
+            "q_true": 0.09193675520159629,
+            "sigma_q_measurement": 0.0391828973227653
+          },
+          "p40_r1_20": {
+            "bias": -5.567011351903517e-09,
+            "bias_in_sigma": -1.5754067927576973e-07,
+            "coincidence_ratio_predicted": 0.9825550963122536,
+            "coincidence_ratio_true": 0.9825550930091045,
+            "expected_two_click_events": 28.62365056208076,
+            "q_predicted": 0.03712032106336397,
+            "q_true": 0.037120326630375323,
+            "sigma_q_measurement": 0.03533697694776756
+          },
+          "p40_r1_3": {
+            "bias": -2.3348728006578057e-07,
+            "bias_in_sigma": -4.840360745462347e-06,
+            "coincidence_ratio_predicted": 0.5919883497249823,
+            "coincidence_ratio_true": 0.5919882724420176,
+            "expected_two_click_events": 86.22857673729018,
+            "q_predicted": 0.7221659950964333,
+            "q_true": 0.7221662285837134,
+            "sigma_q_measurement": 0.0482375782186619
+          },
+          "p40_r1_5": {
+            "bias": -7.616362940332522e-08,
+            "bias_in_sigma": -2.472568088439955e-06,
+            "coincidence_ratio_predicted": 0.7767895384985992,
+            "coincidence_ratio_true": 0.7767894962299375,
+            "expected_two_click_events": 226.29317438360124,
+            "q_predicted": 0.312167185179841,
+            "q_true": 0.3121672613434704,
+            "sigma_q_measurement": 0.030803450776306016
+          }
+        },
+        "fit_converged": false,
+        "x_hom_fitted": 0.8799996229487361,
+        "x_true": 0.88
+      },
+      "reference_no_systematic": {
+        "analysis_noise_fixed": [
+          0.0,
+          0.0
+        ],
+        "circuits": {
+          "p40_r0": {
+            "bias": -2.6715707020534205e-08,
+            "bias_in_sigma": -7.553708313790657e-06,
+            "coincidence_ratio_predicted": 1.0,
+            "coincidence_ratio_true": 1.0,
+            "expected_two_click_events": 56.12137567481016,
+            "q_predicted": 0.000702473448987827,
+            "q_true": 0.0007025001646948475,
+            "sigma_q_measurement": 0.003536767096468348
+          },
+          "p40_r1_10": {
+            "bias": -1.9042618971953917e-07,
+            "bias_in_sigma": -5.1644037346197e-06,
+            "coincidence_ratio_predicted": 0.9293275530100298,
+            "coincidence_ratio_true": 0.929327413457255,
+            "expected_two_click_events": 52.15513289553424,
+            "q_predicted": 0.07681003757118687,
+            "q_true": 0.07681022799737659,
+            "sigma_q_measurement": 0.03687283169652535
+          },
+          "p40_r1_20": {
+            "bias": -6.511708118203674e-08,
+            "bias_in_sigma": -2.468659671638167e-06,
+            "coincidence_ratio_predicted": 0.9815204129726128,
+            "coincidence_ratio_true": 0.9815203764829632,
+            "expected_two_click_events": 27.542136890540743,
+            "q_predicted": 0.01954501286177375,
+            "q_true": 0.019545077978854932,
+            "sigma_q_measurement": 0.026377504331662686
+          },
+          "p40_r1_3": {
+            "bias": -2.6965188011374153e-06,
+            "bias_in_sigma": -5.655867419659082e-05,
+            "coincidence_ratio_predicted": 0.5677883360989686,
+            "coincidence_ratio_true": 0.5677874824719643,
+            "expected_two_click_events": 79.66253651815947,
+            "q_predicted": 0.7625297588025044,
+            "q_true": 0.7625324553213055,
+            "sigma_q_measurement": 0.04767648533918345
+          },
+          "p40_r1_5": {
+            "bias": -8.363837643576844e-07,
+            "bias_in_sigma": -2.645628619804616e-05,
+            "coincidence_ratio_predicted": 0.7635505251354743,
+            "coincidence_ratio_true": 0.7635500581946414,
+            "expected_two_click_events": 214.25739831232312,
+            "q_predicted": 0.3106206731681723,
+            "q_true": 0.3106215095519367,
+            "sigma_q_measurement": 0.031613800897703194
+          }
+        },
+        "fit_converged": true,
+        "x_hom_fitted": 0.8799961355781968,
+        "x_true": 0.88
+      }
+    }
+  },
+  "created_utc": "2026-12-01T23:04:30.352354+00:00",
+  "evidence_kind": "local_synthetic",
+  "monte_carlo": null,
+  "network_used": false,
+  "provenance": {
+    "adapter_sha256": "7416462a633ddec8340d1e027c0b9bb4a21a327908a05ccd86de3fc290a1b816",
+    "created_utc": "2026-12-01T23:05:07.547229+00:00",
+    "credential_values_recorded": false,
+    "git_commit": "bea0042419ca5f96442383cbae316a0021390d2e",
+    "git_commit_source": "git",
+    "p40_campaign_module_sha256": "ddfc0603f1cbf90353ade1f138d046c3cdf94c21da7ed4b315d013b589f97196",
+    "p40_threshold_module_sha256": "720db3c9c5b395e41e8dcc23d28fa290facff267838c7dc76a1e4b467ee97d82",
+    "packages": {
+      "myqlm": null,
+      "numpy": "2.4.6",
+      "perceval-interop": null,
+      "perceval-quandela": "1.3.0",
+      "qlmaas": null
+    },
+    "python": "3.11.12",
+    "threshold_module_sha256": "b1cc81ee07e8e0ebbb3f19fdabae4afe20780f53942e6c429256b7939dee3dac"
+  },
+  "schema": "pbp.lucy-p40-systematics.v1",
+  "seed": 20261202
+}

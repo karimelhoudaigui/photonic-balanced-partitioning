@@ -4,6 +4,12 @@ Version du 1er décembre 2026, branche `laurent/lucy-qpu-pilot`. Ce document
 suit [LUCY_TGCC_THRESHOLD.md](LUCY_TGCC_THRESHOLD.md) (pilote du 30/11,
 3 × 1000 tirs, budget épuisé) et répond à l'étape 1 demandée par le collègue.
 
+> Mise à jour du 1er décembre 2026 au soir : voir
+> [LUCY_P40_READINESS.md](LUCY_P40_READINESS.md) (commandes de reprise,
+> autorisation par étapes, `checkpoint` entre jobs) et
+> [LUCY_P40_SYSTEMATICS.md](LUCY_P40_SYSTEMATICS.md) (g2, temps mort, filtre,
+> ajustement corrigé). TGCC ne facture plus ; on ne consomme que le nécessaire.
+
 **Statut : préparation hors ligne uniquement.** Aucun job n'a été soumis,
 aucune requête distante n'a été faite, aucune heure TGCC consommée. La
 campagne exige une **autorisation explicite** (projet TGCC, nombre de tirs,
@@ -74,10 +80,13 @@ dépôt pour des pertes de sortie inégales, et reproduit **exactement les 45
 lois scellées** de P40 (η uniforme, τ = 1, δ = 0) projetées en clics (écart
 max. 5,6 × 10⁻¹⁷).
 
-Non modélisé : émission multiphotonique (g2 ≈ 2 % déclaré), temps mort,
-dérive à l'intérieur d'un job, photon recycling (demandé désactivé, non
-confirmé), filtre fournisseur des événements ayant un photon sur des modes non
-utilisés.
+Émission multiphotonique (g2 ≈ 2 % déclaré) : photon parasite discernable
+optionnel, fixé à 0 dans l'analyse pré-enregistrée et utilisé en analyse de
+sensibilité ([LUCY_P40_SYSTEMATICS.md](LUCY_P40_SYSTEMATICS.md)). Non
+modélisé : temps mort (négligeable à 5 MHz), dérive à l'intérieur d'un job,
+photon recycling (demandé désactivé, non confirmé), filtre fournisseur des
+événements ayant un photon sur des modes non utilisés (borné dans le même
+document).
 
 ### 2.2 Observables mesurables
 
@@ -283,9 +292,10 @@ recommandé (20 jobs) :
 * attentes cumulées : 4 h à 10 h ;
 * à répartir sur plusieurs sessions (le registre permet de reprendre).
 
-Ces chiffres reposent sur deux jobs seulement. **L'unité de facturation TGCC
-(tirs, temps QPU, heures) et le coût ne sont pas connus ici.** Ils doivent
-être fournis par TGCC et recopiés dans `cost_estimate` de l'autorisation.
+Ces chiffres reposent sur deux jobs seulement. **Coût : TGCC ne facture plus
+(consigne de Laurent du 01/12/2026).** Ce n'est pas une raison pour consommer
+davantage : le niveau recommandé reste un plafond, autorisé par étapes (bloc 1
+d'abord, [LUCY_P40_READINESS.md](LUCY_P40_READINESS.md) §3).
 
 ## 6. Garde-fous
 
@@ -311,7 +321,11 @@ Ces chiffres reposent sur deux jobs seulement. **L'unité de facturation TGCC
   * contraintes de 4 modes et 2 photons.
 * Plafonds en dur dans le code, au-dessus des niveaux : 10 000 tirs par job,
   150 000 au total, 60 jobs. Le plafond effectif est le plus bas des trois :
-  autorisation, manifeste, code.
+  autorisation, manifeste, code. Depuis le 01/12, une autorisation peut couvrir
+  seulement un préfixe du manifeste (par exemple le bloc 1) ; `run` refuse les
+  jobs suivants tant qu'une nouvelle autorisation ne relève pas les plafonds.
+* Entre deux jobs : `checkpoint` (GO / CHECK / STOP, critères techniques
+  seulement, jamais la fraction q des P40).
 * `submit` peut ne pas rendre la main : les ids sont relevés avant et après
   interruption ; on récupère ensuite avec `fetch --job-id`.
 
@@ -403,8 +417,9 @@ des données QPU.
 
 * Valeurs fournisseur (transmittance, HOM, g2) déclarées, non mesurées
   indépendamment ; enregistrées à chaque job.
-* Modèle seuil sans g2, temps mort, recycling ni filtre fournisseur. Le
-  bootstrap paramétrique suppose le modèle correct. Le χ² global ignore les
+* Modèle seuil sans temps mort, recycling ni filtre fournisseur ; g2 traité
+  en analyse de sensibilité seulement. Le bootstrap paramétrique suppose le
+  modèle correct. Le χ² global ignore les
   corrélations dues à la calibration partagée.
 * Convention τ₀ = 1 : produits τ·d seulement identifiables. La séparation
   pertes d'entrée / pertes de sortie est fixée par convention, à O(d) près.
@@ -413,5 +428,4 @@ des données QPU.
 * La campagne teste la loi à deux photons d'un petit interféromètre. Elle ne
   teste **aucun avantage d'optimisation**. Les contrôles du contrat P40
   (uniforme η²/3, identité η²) sont dans d'autres unités de ressource.
-* Le temps et le coût reposent sur deux jobs observés ; le coût TGCC reste à
-  obtenir.
+* Le temps repose sur deux jobs observés.
