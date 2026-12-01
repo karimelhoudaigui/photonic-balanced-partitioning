@@ -132,3 +132,81 @@ def test_power_summary_scales_and_ranks_circuits():
     low = m.power_summary(m.scenario(eta=0.0125, x=0.88), alloc)
     assert low["circuits"]["p40_r1_3"]["expected_two_click_events"] < 0.5 * r3[
         "expected_two_click_events"]
+
+
+def _brute_force_click_law(u, x, tau, d, dark, noise):
+    """Independent reference: enumerate every photon's fate, then OR the clicks.
+
+    Signal pair: input survival per photon, then the partially distinguishable
+    two-photon law (or a single photon if one is lost). Each noise photon is
+    distinguishable, so it propagates alone. Detection per photon, stray clicks
+    per mode, all by explicit enumeration.
+    """
+    import itertools
+    pairs, bunched = m.two_photon_fock(u, x)
+    # photon-number outcomes before detection: dict {occupation tuple: prob}
+    occ = {}
+    def add(o, w):
+        occ[o] = occ.get(o, 0.0) + w
+    t0, t1 = tau
+    for (i, j), q in pairs.items():
+        o = [0] * 4
+        o[i] += 1
+        o[j] += 1
+        add(tuple(o), t0 * t1 * q)
+    for i, q in bunched.items():
+        o = [0] * 4
+        o[i] = 2
+        add(tuple(o), t0 * t1 * q)
+    for col, w in ((0, t0 * (1 - t1)), (1, t1 * (1 - t0))):
+        for i in range(4):
+            o = [0] * 4
+            o[i] = 1
+            add(tuple(o), w * abs(u[i, col]) ** 2)
+    add((0, 0, 0, 0), (1 - t0) * (1 - t1))
+    for k, eps in enumerate(noise):
+        new = {}
+        for o, w in occ.items():
+            new[o] = new.get(o, 0.0) + w * (1 - eps * tau[k])
+            for j in range(4):
+                o2 = list(o)
+                o2[j] += 1
+                o2 = tuple(o2)
+                new[o2] = new.get(o2, 0.0) + w * eps * tau[k] * abs(u[j, k]) ** 2
+        occ = new
+    law = np.zeros(16)
+    for o, w in occ.items():
+        for clicks in itertools.product((0, 1), repeat=4):
+            pr = 1.0
+            for mode, c in enumerate(clicks):
+                miss = (1 - d[mode]) ** o[mode] * (1 - dark)
+                pr *= (1 - miss) if c else miss
+            law[int("".join(map(str, clicks)), 2)] += w * pr
+    return law
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_click_law_matches_brute_force_with_noise_photons_and_dark(seed):
+    rng = np.random.default_rng(seed)
+    z = rng.normal(size=(4, 4)) + 1j * rng.normal(size=(4, 4))
+    u, _ = np.linalg.qr(z)
+    x = rng.uniform()
+    tau = tuple(rng.uniform(0.3, 1.0, size=2))
+    d = rng.uniform(0.01, 0.9, size=4)
+    dark = rng.uniform(0, 0.05)
+    noise = tuple(rng.uniform(0, 0.2, size=2))
+    fast = m.click_law(u, x, tau, d, dark, noise)
+    ref = _brute_force_click_law(u, x, tau, d, dark, noise)
+    assert np.max(np.abs(fast - ref)) < 1e-13
+    assert abs(fast.sum() - 1) < 1e-13 and fast.min() >= -1e-15
+
+
+def test_noise_photon_reduces_hom_dip_like_g2():
+    """Small-efficiency HOM: coincidence ratio to identity rises by ~2*eps (= g2)."""
+    p = m.scenario(eta=1e-3, x=1.0, asymmetry=(1, 1, 1, 1))
+    q = m.scenario(eta=1e-3, x=1.0, asymmetry=(1, 1, 1, 1), noise=(0.01, 0.01))
+    ratio = lambda s: (m.observables_from_law(m.conditional(s.law("hom")))["coincidence_fraction"]
+                       / m.observables_from_law(m.conditional(s.law("identity")))
+                       ["coincidence_fraction"])
+    assert ratio(p) < 1e-6
+    assert 0.005 < ratio(q) < 0.03

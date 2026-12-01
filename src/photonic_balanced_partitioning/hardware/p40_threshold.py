@@ -14,9 +14,12 @@ Physical model (assumptions, all reported with every result)
 * Convention tau_0 = 1: only products tau*d are identifiable (exactly for the
   single-click sector, up to O(d) for the others).
 * A shot is a provider nonempty event (>=1 click). Vacuum is never recorded.
-* Not modelled: multiphoton emission (g2 ~ 2 %), detector dead time, drift
-  inside a job, photon recycling (requested off, not confirmed), provider
-  filtering of events with photons on unused modes.
+* Multiphoton emission: optional fully distinguishable noise photon per input
+  (``noise``), fixed, 0 in the pre-registered analysis; used for the g2
+  sensitivity run (docs/LUCY_P40_SYSTEMATICS.md).
+* Not modelled: detector dead time, drift inside a job, photon recycling
+  (requested off, not confirmed), provider filtering of events with photons on
+  unused modes (bounds in docs/LUCY_P40_SYSTEMATICS.md).
 
 With uniform output efficiency eta, tau = (1, 1) and dark = 0, the model is the
 sealed P40 uniform-loss law mapped to clicks: this identity is tested against
@@ -24,6 +27,7 @@ all 45 archived P40 cells.
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import itertools
 import json
@@ -58,7 +62,8 @@ MODEL_ASSUMPTIONS = (
     "independent input survival (tau_0 = 1 convention) and output efficiencies d_i",
     "threshold detectors; independent dark/stray clicks per mode",
     "shots are provider nonempty events; vacuum unrecorded",
-    "g2, dead time, intra-job drift, photon recycling and provider filtering not modelled",
+    ("multiphoton noise photon fixed (0 unless stated); dead time, intra-job drift, "
+    "photon recycling and provider filtering not modelled"),
 )
 UNMEASURABLE = {
     "collision_probability": "a bunched pair (2 photons in one mode) gives one click, "
@@ -143,10 +148,15 @@ def calibration_unitary(circuit_id):
     raise ValueError(circuit_id)
 
 
+@functools.cache
 def logical_unitary(circuit_id):
+    """Logical unitary of a campaign circuit (cached, returned read-only)."""
     if circuit_id in P40_R:
-        return gates_unitary(p40_logical_gates(P40_R[circuit_id]))
-    return calibration_unitary(circuit_id)
+        u = gates_unitary(p40_logical_gates(P40_R[circuit_id]))
+    else:
+        u = calibration_unitary(circuit_id)
+    u.setflags(write=False)
+    return u
 
 
 def m_ideal(r):
@@ -172,45 +182,80 @@ def _idx(bits):
     return int("".join(map(str, bits)), 2)
 
 
-def click_law(u, x, tau=(1.0, 1.0), d=(1.0, 1.0, 1.0, 1.0), dark=0.0):
-    """Unconditioned probability of the 16 click patterns (index = bits mode0..3)."""
+SINGLE_PATTERN = np.array([8, 4, 2, 1])            # index of "1000", "0100", ...
+PAIR_INDEX = np.array([[SINGLE_PATTERN[i] | SINGLE_PATTERN[j] for j in range(4)]
+                       for i in range(4)])
+_UPPER = np.triu_indices(4, 1)
+_POP = np.array([(n).bit_count() for n in range(16)])
+_SUBSET = np.array([[float(m & n == m) for m in range(16)] for n in range(16)])
+_ADDED = np.subtract.outer(_POP, _POP).clip(min=0)
+_ZEROS = np.repeat((4 - _POP)[:, None], 16, axis=1)
+
+
+def _unitary_terms(u):
+    """x-independent pieces of the two-photon law (cached per unitary by callers)."""
+    a, b = u[:, 0], u[:, 1]
+    d1 = np.outer(a, b)                      # a_i b_j
+    d2 = d1.T                                # a_j b_i
+    direct = np.abs(d1) ** 2 + np.abs(d2) ** 2
+    interference = 2 * (d1 * np.conj(d2)).real
+    bunched = np.abs(a * b) ** 2
+    return direct, interference, bunched, np.abs(u[:, :2]) ** 2
+
+
+_TERMS_CACHE = {}
+
+
+def _terms(u):
+    key = u.tobytes()
+    if key not in _TERMS_CACHE:
+        _TERMS_CACHE[key] = _unitary_terms(u)
+    return _TERMS_CACHE[key]
+
+
+def _or_single(p, s):
+    """OR-combine pattern law p with an independent click in mode i w.p. s[i]."""
+    cube = p.reshape(2, 2, 2, 2)
+    out = (1 - s.sum()) * cube
+    for i in range(4):
+        moved = np.zeros_like(cube)
+        idx_on = [slice(None)] * 4
+        idx_on[i] = 1
+        on = tuple(idx_on)
+        moved[on] = cube.sum(axis=i)
+        out = out + s[i] * moved
+    return out.reshape(16)
+
+
+def click_law(u, x, tau=(1.0, 1.0), d=(1.0, 1.0, 1.0, 1.0), dark=0.0, noise=(0.0, 0.0)):
+    """Unconditioned probability of the 16 click patterns (index = bits mode0..3).
+
+    ``noise[k]`` is the probability that input k carries one additional photon,
+    fully distinguishable from both signal photons (multiphoton emission,
+    g2 ~ 2 noise[k] at unit brightness). It shares the input survival tau_k and
+    the output efficiencies d_i; being distinguishable it propagates
+    independently, so its click is OR-combined with the two-photon pattern.
+    """
     d = np.asarray(d, float)
     t0, t1 = tau
-    p = np.zeros(16)
-    pairs, bunched = two_photon_fock(u, x)
+    direct, interference, bunched, cols = _terms(np.asarray(u, complex))
     both = t0 * t1
-    for (i, j), q in pairs.items():
-        e_i, e_j = [0] * 4, [0] * 4
-        e_i[i] = e_j[j] = 1
-        e_ij = list(e_i)
-        e_ij[j] = 1
-        w = both * q
-        p[_idx(e_ij)] += w * d[i] * d[j]
-        p[_idx(e_i)] += w * d[i] * (1 - d[j])
-        p[_idx(e_j)] += w * d[j] * (1 - d[i])
-        p[0] += w * (1 - d[i]) * (1 - d[j])
-    for i, q in bunched.items():
-        e = [0] * 4
-        e[i] = 1
-        hit = 1 - (1 - d[i]) ** 2
-        p[_idx(e)] += both * q * hit
-        p[0] += both * q * (1 - hit)
-    for col, w in ((0, t0 * (1 - t1)), (1, t1 * (1 - t0))):
-        for i in range(4):
-            e = [0] * 4
-            e[i] = 1
-            q = abs(u[i, col]) ** 2
-            p[_idx(e)] += w * q * d[i]
-            p[0] += w * q * (1 - d[i])
-    p[0] += (1 - t0) * (1 - t1)
-    if dark:
-        cube = p.reshape(2, 2, 2, 2)
-        for axis in range(4):
-            cube = np.moveaxis(cube, axis, 0)
-            off, on = cube[0].copy(), cube[1].copy()
-            cube = np.stack([(1 - dark) * off, on + dark * off])
-            cube = np.moveaxis(cube, 0, axis)
-        p = cube.reshape(16)
+    q = both * (direct + x * interference)   # symmetric, pair (i, j) probability
+    np.fill_diagonal(q, 0.0)
+    p = np.zeros(16)
+    iu, ju = _UPPER
+    p[PAIR_INDEX[iu, ju]] = q[iu, ju] * d[iu] * d[ju]
+    one = (q @ (1 - d)) * d                                  # pair, one photon lost
+    one += both * (1 + x) * bunched * (1 - (1 - d) ** 2)     # bunched pair, one click
+    one += (t0 * (1 - t1) * cols[:, 0] + t1 * (1 - t0) * cols[:, 1]) * d
+    p[SINGLE_PATTERN] = one
+    p[0] = 1.0 - p[1:].sum()
+    for k, eps in enumerate(noise):
+        if eps:
+            s = tau[k] * cols[:, k] * d
+            p = (1 - eps) * p + eps * _or_single(p, s)
+    if dark:   # independent stray click per mode: pattern m -> n for every m subset of n
+        p = (_SUBSET * dark ** _ADDED * (1 - dark) ** _ZEROS) @ p
     return p
 
 
@@ -249,14 +294,19 @@ def fock_to_clicks(rows):
 
 # ---------------------------------------------------------------- parameters
 class Params:
-    """x, relative input survival, block efficiencies d_i, dark click probability."""
+    """x, relative input survival, block efficiencies d_i, dark clicks, noise photons.
 
-    def __init__(self, x, d, tau_ratio=1.0, dark=1e-7, block_scale=None):
+    ``noise`` (per input, see ``click_law``) is never fitted: it is fixed by
+    the caller (0 in the pre-registered analysis, g2/2 in the sensitivity run).
+    """
+
+    def __init__(self, x, d, tau_ratio=1.0, dark=1e-7, block_scale=None, noise=(0.0, 0.0)):
         self.x = float(x)
         self.d = np.asarray(d, float)
         self.tau_ratio = float(tau_ratio)
         self.dark = float(dark)
         self.block_scale = dict(block_scale or {})
+        self.noise = tuple(float(v) for v in noise)
 
     @property
     def tau(self):
@@ -267,18 +317,18 @@ class Params:
 
     def law(self, circuit_id, block=None, x=None):
         return click_law(logical_unitary(circuit_id), self.x if x is None else x,
-                         self.tau, self.efficiencies(block), self.dark)
+                         self.tau, self.efficiencies(block), self.dark, self.noise)
 
     def as_dict(self):
         return {"x": self.x, "d": self.d.tolist(), "tau": list(self.tau),
                 "tau_ratio_input1_over_input0": self.tau_ratio, "dark": self.dark,
-                "block_scale": self.block_scale}
+                "block_scale": self.block_scale, "noise_photon_per_input": list(self.noise)}
 
 
 def scenario(eta=0.0282, x=0.9, asymmetry=(1.0, 1.13, 1.0, 1.0), tau_ratio=1.0,
-             dark=0.0, block_scale=None):
+             dark=0.0, block_scale=None, noise=(0.0, 0.0)):
     """Planning scenario: provider-declared end-to-end transmittance on output modes."""
-    return Params(x, eta * np.asarray(asymmetry, float), tau_ratio, dark, block_scale)
+    return Params(x, eta * np.asarray(asymmetry, float), tau_ratio, dark, block_scale, noise)
 
 
 # ---------------------------------------------------------------- data
@@ -305,7 +355,38 @@ def _nll(params, data, use):
     return total
 
 
-def _unpack(theta, blocks, fixed_x):
+def _merge_repeats(data, use):
+    """Sum counts of repeated jobs with the same circuit, block and likelihood mode.
+
+    The multinomial likelihood of the merged item equals the product of the
+    originals up to a constant, so the fit is unchanged and faster.
+    """
+    merged = {}
+    for item in data:
+        key = (item["circuit_id"], item["block"], use(item))
+        if key in merged:
+            merged[key]["counts"] = merged[key]["counts"] + item["counts"]
+        else:
+            merged[key] = {"circuit_id": item["circuit_id"], "block": item["block"],
+                           "counts": np.asarray(item["counts"], float), "_use": key[2]}
+    return list(merged.values())
+
+
+def _saturated_nll(data, use):
+    """NLL of the saturated model (observed frequencies): a constant offset."""
+    total = 0.0
+    for item in data:
+        n = item["counts"]
+        if use(item) == "singles":
+            n = n[SINGLE_IDX]
+        tot = n.sum()
+        pos = n > 0
+        if tot:
+            total -= float(np.dot(n[pos], np.log(n[pos] / tot)))
+    return total
+
+
+def _unpack(theta, blocks, fixed_x, noise=(0.0, 0.0)):
     k = 0
     x = fixed_x
     if fixed_x is None:
@@ -313,17 +394,18 @@ def _unpack(theta, blocks, fixed_x):
     d = np.exp(theta[k:k + 4])
     tau_ratio, dark = math.exp(theta[k + 4]), math.exp(theta[k + 5])
     scale = {b: math.exp(v) for b, v in zip(blocks[1:], theta[k + 6:])}
-    return Params(x, d, tau_ratio, dark, scale)
+    return Params(x, d, tau_ratio, dark, scale, noise)
 
 
-def fit(data, *, use=lambda item: "full", fixed_x=None, start=None):
+def fit(data, *, use=lambda item: "full", fixed_x=None, start=None, noise=(0.0, 0.0)):
     """Maximum likelihood over captures; returns (Params, info).
 
     ``data`` items: {"circuit_id", "block", "counts" (dense NONEMPTY)}. ``use``
     maps an item to "full" (all nonempty patterns) or "singles" (single-click
     mode law only, used to calibrate efficiencies without using two-photon
     information). The first block's efficiencies are absolute; later blocks get
-    one common scale factor each (calibration drift between windows).
+    one common scale factor each (calibration drift between windows). ``noise``
+    (noise photon probability per input) is held fixed, never fitted.
     """
     from scipy.optimize import minimize
     blocks = sorted({item["block"] for item in data})
@@ -333,10 +415,20 @@ def fit(data, *, use=lambda item: "full", fixed_x=None, start=None):
     bounds = ([] if fixed_x is not None else [(0.0, 1.0)]) + [(math.log(1e-5), 0.0)] * 4 + [
         (math.log(0.05), math.log(20.0)), (math.log(1e-8), math.log(1e-2))] + [
         (math.log(0.2), math.log(5.0))] * (len(blocks) - 1)
+    # Subtract the saturated NLL so the objective is O(dof), not O(shots): with
+    # the raw NLL (~7e4) L-BFGS-B's relative stopping rule left x up to ~0.3 sigma
+    # from the optimum. Then polish once from the first solution.
+    data = _merge_repeats(data, use)
+    offset = _saturated_nll(data, use)
+    use = lambda item: item["_use"]
     def objective(theta):
-        return _nll(_unpack(theta, blocks, fixed_x), data, use)
-    res = minimize(objective, np.array(theta0, float), method="L-BFGS-B", bounds=bounds)
-    params = _unpack(res.x, blocks, fixed_x)
+        return _nll(_unpack(theta, blocks, fixed_x, noise), data, use) - offset
+    options = {"ftol": 1e-13, "gtol": 1e-8, "maxiter": 5000}
+    res = minimize(objective, np.array(theta0, float), method="L-BFGS-B", bounds=bounds,
+                   options=options)
+    res = minimize(objective, res.x, method="L-BFGS-B", bounds=bounds, options=options)
+    res.fun = float(res.fun) + offset
+    params = _unpack(res.x, blocks, fixed_x, noise)
     params.block_scale = {blocks[0]: 1.0, **params.block_scale}
     return params, {"converged": bool(res.success), "nll": float(res.fun),
                     "iterations": int(res.nit), "message": str(res.message),
@@ -414,7 +506,8 @@ def stage1_use(item):
     return "full" if item["circuit_id"] in CALIBRATION_CIRCUITS else "singles"
 
 
-def analyze_campaign(data, *, bootstrap=200, seed=20261201, global_fit=True):
+def analyze_campaign(data, *, bootstrap=200, seed=20261201, global_fit=True,
+                     noise=(0.0, 0.0)):
     """Pre-registered analysis.
 
     Stage 1 (calibration): identity and HOM captures in full, P40 captures by
@@ -423,17 +516,18 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261201, global_fit=True):
     parameter; uncertainty by parametric bootstrap of stage 1.
     Stage 3 (comparison): binomial z/p for the two-click success fraction, G
     statistic of the 6-pattern law, coincidence ratio to r=0, x fitted on P40
-    data alone with stage-1 nuisances fixed, and a global fit.
+    data alone with stage-1 nuisances fixed, and a global fit. ``noise`` fixes
+    the multiphoton noise-photon probability per input (0 = pre-registered).
     """
     from scipy.stats import binom, chi2
     rng = np.random.default_rng(seed)
-    cal, info = fit(data, use=stage1_use)
+    cal, info = fit(data, use=stage1_use, noise=noise)
     pred = predict_campaign(cal, data)
     boot = []
     for _ in range(bootstrap):
         fake = [{**it, "counts": simulate_counts(cal, it["circuit_id"], it["block"],
                                                  it["counts"].sum(), rng)} for it in data]
-        params_b, _ = fit(fake, use=stage1_use, start=cal)
+        params_b, _ = fit(fake, use=stage1_use, start=cal, noise=noise)
         boot.append((params_b.x, predict_campaign(params_b, data)))
     p40 = [c for c in P40_CIRCUITS if any(it["circuit_id"] == c for it in data)]
     rows, chi2_total, dof = {}, 0.0, 0
@@ -467,7 +561,8 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261201, global_fit=True):
                 "g_statistic_pair_law": _g_stat(meas["pair_patterns"],
                                                 p["pair_pattern_law_given_two_clicks"]),
                 "distinguishable_x0_success_fraction": predicted_observables(
-                    Params(0.0, cal.d, cal.tau_ratio, cal.dark, cal.block_scale), cid, data)
+                    Params(0.0, cal.d, cal.tau_ratio, cal.dark, cal.block_scale, noise),
+                    cid, data)
                 ["success_fraction_given_two_clicks"]}
             if z is not None:
                 chi2_total += z * z
@@ -477,9 +572,10 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261201, global_fit=True):
     x_p40 = None
     if p40_data:
         fixed = lambda theta_x: _nll(Params(theta_x, cal.d, cal.tau_ratio, cal.dark,
-                                            cal.block_scale), p40_data, lambda it: "full")
+                                            cal.block_scale, noise), p40_data,
+                                     lambda it: "full")
         x_p40 = _profile_x(fixed)
-    glob, ginfo = fit(data, start=cal) if global_fit else (None, None)
+    glob, ginfo = fit(data, start=cal, noise=noise) if global_fit else (None, None)
     x_boot = [b[0] for b in boot]
     repetitions = block_homogeneity(data)
     return {
@@ -496,6 +592,7 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261201, global_fit=True):
         "repetitions": repetitions,
         "p40_circuits_present": p40,
         "bootstrap": {"replicates": bootstrap, "seed": seed, "kind": "parametric, stage 1"},
+        "noise_photon_per_input_fixed": list(noise),
         "model_assumptions": list(MODEL_ASSUMPTIONS),
         "not_measurable_with_threshold_detection": UNMEASURABLE,
     }
