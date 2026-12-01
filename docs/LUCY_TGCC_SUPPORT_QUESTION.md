@@ -1,0 +1,52 @@
+# Question au support TGCC — politique de recalibration de la QPU photonique
+
+Brouillon du 1er décembre 2026, à envoyer par Laurent. Contexte : la machine est
+en panne ; on prépare une campagne d'environ 20 jobs de 1 000 à 5 000 tirs, en
+blocs entrelacés (calibrations identité et HOM autour de cinq circuits de
+4 modes).
+
+## Message (prêt à copier)
+
+> Bonjour,
+>
+> Nous préparons une série d'environ 20 jobs courts (4 modes, 2 photons,
+> détection seuil) sur la QPU photonique (`qpu:bellatrix`) pour le moment où
+> elle sera de retour. Notre analyse dépend de la stabilité de la machine entre
+> jobs. Pourriez-vous nous indiquer la politique de recalibration ?
+>
+> 1. **Déclenchement** : les calibrations sont-elles périodiques (à quelle
+>    fréquence), déclenchées par une dérive mesurée, ou manuelles ?
+> 2. **Durée et effet sur la file** : combien de temps dure une calibration, et
+>    un job déjà en file attend-il simplement la fin (sans être relancé ni
+>    modifié) ?
+> 3. **Contenu** : qu'est-ce qui est recalé (source, déphaseurs de la puce,
+>    mesure des pertes) ? Les valeurs affichées par `retrieve_perf`
+>    (transmittance, HOM, g2) sont-elles mesurées à chaque calibration, et
+>    sur quels modes ?
+> 4. **Horodatage** : peut-on connaître l'heure de la dernière calibration
+>    (champ des specs ou autre), pour rattacher chaque job à sa fenêtre ?
+>
+> Facultatif, si vous avez l'information :
+>
+> 5. Peut-on regrouper plusieurs circuits indépendants de 4 modes dans un même
+>    job (par exemple 3 × 4 modes sur les 12 entrées connectées), pour qu'ils
+>    partagent la même fenêtre de calibration ?
+> 6. Le paramètre `use_photon_recycling=false` est-il bien respecté par la
+>    plateforme ?
+> 7. Une fois la machine réparée, les entrées connectées
+>    (0, 2, 5, 7, 8, 10, 13, 15, 16, 18, 20, 23) et le type de détecteur
+>    (seuil) resteront-ils les mêmes ?
+>
+> Merci d'avance,
+> Laurent Facq
+
+## Pourquoi ces questions
+
+| Question | Ce que la réponse change |
+| --- | --- |
+| 1–2 | Combien de jobs tiennent dans une fenêtre. Au pilote, les jobs ont attendu 13 à 29 min, dont une calibration. Si les calibrations sont rares et prévisibles, on peut placer un bloc entier (10 jobs) dans une même fenêtre. |
+| 3 | L'analyse prend une échelle d'efficacité libre par bloc. Si la calibration modifie aussi les déphaseurs (donc l'unitaire), il faudra peut-être une calibration identity/HOM par fenêtre plutôt que par bloc. |
+| 4 | Sans horodatage, la dérive se mesure seulement après coup, par les tests d'homogénéité entre jobs répétés. |
+| 5 | Le multiplexage mettrait identity, HOM et un circuit P40 dans le même tir. Il supprimerait la dérive entre calibration et mesure, mais il demande de revoir le plan (6 photons, motifs sur 12 modes) : à ne lancer que si la réponse est positive. |
+| 6 | Le recyclage de photons modifierait la loi des motifs. Il est demandé désactivé, mais ce n'est pas confirmé. |
+| 7 | Les contrôles `live-check` le vérifient de toute façon avant chaque job ; savoir à l'avance évite un plan inutilisable. |

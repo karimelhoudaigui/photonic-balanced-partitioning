@@ -1,6 +1,8 @@
 # Article de référence — 24 novembre 2026
 
-Le dernier article est **[main.pdf](main.pdf)** (16 pages). Sa source principale
+> **01/12/2026 : `main.pdf` n'est plus à jour.** La section 6, le résumé, l'introduction, la discussion et l'annexe de reproductibilité ont été modifiés (pilote matériel du 30/11) et le PDF n'a pas été recompilé, faute de LaTeX sur ce poste. Recompiler avec Tectonic avant toute diffusion.
+
+Le dernier article compilé est **[main.pdf](main.pdf)** (16 pages). Sa source principale
 est **[main.tex](main.tex)** ; elle inclut `sections/`, `appendices/`,
 `tables/`, `figures/` et `references.bib`. Ces éléments sont tous versionnés.
 
@@ -12,7 +14,7 @@ Graph Bisection*.
 | Une borne de remplacement classique sous une hypothèse précise de densité | [P33](../theory/phase3_density_certificate.md), preuve dans l'article, famille de saturation et contre-exemple |
 | L'optimum du nombre de photons dépend du coût par tentative ou par photon | [P37](../theory/phase3_loss_source_selection.md), calculs exacts archivés |
 | Aucun bénéfice d'optimisation démontré sur les instances et budgets testés | [756 trajectoires E05b réconciliées](../results/validated/recovery_2026-11-24/), tous les contrôles conservés |
-| Un protocole optique pour une future mesure | Section 6 ; [dossier Lucy/TGCC](../docs/LUCY_TGCC.md), sans résultat matériel inventé |
+| Un premier pilote matériel (3 × 1000 événements) et une campagne P40 pré-enregistrée | Section 6 ; [pilote](../docs/LUCY_TGCC_THRESHOLD.md), [campagne P40](../docs/LUCY_P40_CAMPAIGN.md) ; tableau généré par `scripts/build_pilot_table.py` |
 
 Le résultat négatif porte sur les expériences rapportées. L'article ne démontre
 pas un avantage quantique. L'originalité de la composition complète de la borne
