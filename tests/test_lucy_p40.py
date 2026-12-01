@@ -102,7 +102,7 @@ def test_tampered_plan_and_manifest_rejected(manifest):
 
 
 @pytest.mark.parametrize("override", [
-    {"authorized": False}, {"manifest_sha256": "0" * 64}, {"max_total_shots": 1000},
+    {"authorized": False}, {"manifest_sha256": "0" * 64}, {"max_total_shots": 500},
     {"tgcc_project": "REPLACE_ME"}, {"cost_estimate": ""}, {"cost_reviewed": False},
     {"interleaving_order_reviewed": False}, {"expected_detector": "pnr"}])
 def test_authorization_required_fields(tmp_path, manifest, override):
@@ -224,3 +224,69 @@ def test_authorization_example_lists_every_required_field_and_is_inert(tmp_path,
     path.write_text(json.dumps(example))
     with pytest.raises(ValueError):
         c.check_authorization(path, manifest)
+
+
+def _set_counts(folder, patterns, eta=None):
+    path = folder / "threshold-counts.json"
+    record = json.loads(path.read_text())
+    record["rows"] = [{"state": [int(ch) for ch in k], "count": v} for k, v in patterns.items()]
+    record["total"] = sum(patterns.values())
+    path.write_text(json.dumps(record))
+    if eta is not None:
+        (folder / "live-specs.json").write_text(json.dumps(
+            {"performances": {"Transmittance (%)": eta, "HOM (%)": 90.0, "g2 (%)": 2.0}}))
+
+
+def test_checkpoint_go_on_pilot_like_captures(tmp_path, manifest):
+    syn = c.synthesize(manifest, tmp_path / "syn", seed=7)
+    slots = sorted(p for p in syn.iterdir() if p.is_dir())
+    ident = next(p for p in slots if p.name.endswith("identity"))
+    hom = next(p for p in slots if p.name.endswith("-hom"))
+    _set_counts(ident, {"1000": 463, "0100": 523, "1100": 14}, eta=2.82)
+    _set_counts(hom, {"1000": 466, "0100": 531, "0010": 2, "1100": 1}, eta=2.25)
+    report = c.checkpoint(manifest, [ident, hom])
+    assert report["verdict"] == "GO", report
+    assert report["inspects_p40_success_fraction"] is False
+
+
+def test_checkpoint_stops_on_low_transmittance_crosstalk_and_routing(tmp_path, manifest):
+    syn = c.synthesize(manifest, tmp_path / "syn", seed=8)
+    slots = sorted(p for p in syn.iterdir() if p.is_dir())
+    ident = next(p for p in slots if p.name.endswith("identity"))
+    _set_counts(ident, {"1000": 460, "0100": 500, "0010": 30, "1100": 10}, eta=1.25)
+    reasons = c.checkpoint(manifest, [ident])["jobs"][0]["reasons"]
+    assert c.checkpoint(manifest, [ident])["verdict"] == "STOP"
+    assert any("transmittance" in r for r in reasons)
+    assert any("modes 2/3" in r for r in reasons)
+    p40 = next(p for p in slots if "p40_r1_3" in p.name)
+    _set_counts(p40, {"1000": 500, "0100": 480, "0010": 10, "1100": 10})
+    assert "P40 routing" in c.checkpoint(manifest, [p40])["jobs"][0]["reasons"][0]
+
+
+def test_checkpoint_flags_missing_hom_dip(tmp_path, manifest):
+    syn = c.synthesize(manifest, tmp_path / "syn", seed=9)
+    slots = sorted(p for p in syn.iterdir() if p.is_dir())
+    ident = next(p for p in slots if p.name.endswith("identity"))
+    hom = next(p for p in slots if p.name.endswith("-hom"))
+    _set_counts(ident, {"1000": 490, "0100": 490, "1100": 20})
+    _set_counts(hom, {"1000": 495, "0100": 495, "1100": 10})
+    job = c.checkpoint(manifest, [ident, hom])["jobs"][1]
+    assert job["verdict"] == "CHECK" and "HOM dip" in job["reasons"][0]
+
+
+def test_staged_authorization_covers_a_prefix_only(tmp_path, manifest):
+    entries = json.loads(manifest.read_text())["entries"]
+    first_two = entries[0]["max_shots"] + entries[1]["max_shots"]
+    auth, _ = authorize(tmp_path, manifest, max_total_shots=first_two)
+    _, man = c.check_authorization(auth, manifest)
+    prefix = c.authorized_prefix(json.loads(auth.read_text()), man)
+    assert prefix["through_position"] == 2 and not prefix["complete"]
+    assert not prefix["ends_on_block_boundary"]
+    factory, calls, *_ = mock_runtime()
+    for pos in (1, 2):
+        c.execute(plan_path(manifest, pos), auth, manifest, tmp_path / f"out-{pos}",
+                  runtime_factory=factory, evidence_kind="local_mock")
+    with pytest.raises(ValueError, match="beyond the authorized prefix"):
+        c.execute(plan_path(manifest, 3), auth, manifest, tmp_path / "out-3",
+                  runtime_factory=factory, evidence_kind="local_mock")
+    assert sum(call[0] == "submit" for call in calls) == 2

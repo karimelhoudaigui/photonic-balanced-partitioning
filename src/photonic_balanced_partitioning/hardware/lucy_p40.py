@@ -15,7 +15,7 @@ Threshold detection, connected inputs |1,0,1,0> + PERM(0,2,1,3), exactly as the
   with LaTeX table and figure; ``synthesize`` makes labelled synthetic captures.
 
 Only ``run`` submits. ``plan``, ``preflight``, ``ledger-*``, ``next``,
-``synthesize``, ``predict`` and ``analyze`` open no connection; ``live-check``,
+``synthesize``, ``predict``, ``checkpoint`` and ``analyze`` open no connection; ``live-check``,
 ``status`` and ``fetch`` read without submitting. See docs/LUCY_P40_CAMPAIGN.md.
 """
 from __future__ import annotations
@@ -239,12 +239,10 @@ def check_authorization(path, manifest_path):
             or auth.get("target") != t.TARGET
             or auth.get("manifest_sha256") != v1.sha(manifest_path)):
         raise ValueError("An explicit authorization for this exact campaign manifest is required")
-    totals = manifest["totals"]
-    for key, have in (("max_total_shots", totals["shots"]), ("max_jobs", totals["jobs"]),
-                      ("max_shots_each", totals["max_shots_each"])):
+    for key in ("max_total_shots", "max_jobs", "max_shots_each"):
         v1.positive(auth.get(key), key, HARD_LIMITS[key])
-        if have > auth[key]:
-            raise ValueError(f"Manifest exceeds authorized {key}")
+    if authorized_prefix(auth, manifest)["through_position"] == 0:
+        raise ValueError("Authorization ceilings cover no manifest job")
     if auth.get("expected_detector") != t.EXPECTED_DETECTOR:
         raise ValueError("Authorization must name the reviewed detector type")
     for key in CONFIRMATIONS:
@@ -254,6 +252,28 @@ def check_authorization(path, manifest_path):
         if not isinstance(auth.get(key), str) or not auth[key].strip() or "REPLACE" in auth[key]:
             raise ValueError("Specify " + key)
     return auth, manifest
+
+
+def authorized_prefix(auth, manifest):
+    """Longest manifest prefix within the authorization ceilings (staged campaigns).
+
+    An authorization may cover only the first block(s): jobs are strictly
+    ordered, so the authorized jobs are positions 1..k. Extending the campaign
+    needs a new authorization file with higher ceilings (its SHA is recorded
+    with every submission).
+    """
+    shots = jobs = 0
+    blocks = []
+    for e in manifest["entries"]:
+        if (jobs + 1 > auth["max_jobs"] or e["max_shots"] > auth["max_shots_each"]
+                or shots + e["max_shots"] > auth["max_total_shots"]):
+            break
+        shots, jobs = shots + e["max_shots"], jobs + 1
+        blocks.append(e["block"])
+    entries = manifest["entries"]
+    on_boundary = jobs in (0, len(entries)) or entries[jobs]["block"] != entries[jobs - 1]["block"]
+    return {"through_position": jobs, "shots": shots, "complete": jobs == len(entries),
+            "ends_on_block_boundary": on_boundary, "blocks": sorted(set(blocks))}
 
 
 # ---------------------------------------------------------------- ledger
@@ -321,6 +341,10 @@ def execute(plan_path, authorization, manifest_path, output, *,
     plan_sha, manifest_sha = v1.sha(plan_path), v1.sha(manifest_path)
     if plan_sha not in {e["plan_sha256"] for e in manifest["entries"]}:
         raise ValueError("Plan is not in the authorized manifest")
+    prefix = authorized_prefix(auth, manifest)
+    if plan["campaign"]["position"] > prefix["through_position"]:
+        raise ValueError("Job beyond the authorized prefix (positions 1.."
+                         f"{prefix['through_position']}); a new authorization is required")
     ledger = Path(auth["campaign_ledger"])
     ledger_check(ledger, manifest, manifest_sha, plan_sha, plan["max_shots"])
     claim_path = plan_path.parent / "submission-claim.json"
@@ -457,6 +481,93 @@ def synthesize(manifest_path, output, *, seed=20261201, x=0.88, eta=0.0282,
         "evidence_kind": "local_synthetic", "seed": seed, "params": truth.as_dict(),
         "manifest_sha256": v1.sha(manifest_path), "warning": "synthetic; not QPU data"})
     return output
+
+
+# ---------------------------------------------------------------- checkpoint
+# Technical go/no-go between jobs, fixed before the campaign (docs/LUCY_P40_READINESS.md).
+# It never looks at the P40 two-click success fraction q, so stopping on it cannot
+# bias the pre-registered test (no optional stopping on the outcome).
+CHECKPOINT_RULES = {
+    "min_declared_transmittance_percent": 2.0,     # below: shots needed x 2.82/eta, stop
+    "max_crosstalk_fraction_calibration": 0.01,    # clicks on modes 2/3 for identity/HOM
+    "min_identity_two_click_on_1100": 0.8,         # when >= 10 two-click events
+    "min_single_share_p40_mode": 0.05,             # every mode must receive singles
+    "coincidence_ratio_to_declared": (0.4, 2.5),   # c / (eta/(2-eta)): outside -> CHECK
+    "hom_dip_p_value": 0.05,                       # one-sided, HOM vs identity
+}
+
+
+def _declared_transmittance(directory):
+    path = Path(directory) / "live-specs.json"
+    if not path.is_file():
+        return None
+    perf = json.loads(path.read_text()).get("performances") or {}
+    value = perf.get("Transmittance (%)")
+    return float(value) if isinstance(value, (int, float)) else None
+
+
+def checkpoint(manifest_path, capture_dirs, *, rules=CHECKPOINT_RULES):
+    """Per-job technical checks on the captures so far: GO, CHECK or STOP (local).
+
+    STOP: declared transmittance below the floor, calibration crosstalk, broken
+    identity routing, a P40 mode receiving no singles. CHECK (human look, may
+    continue): coincidence rate far from the declared transmittance, HOM dip not
+    yet significant. The P40 success fraction q is deliberately not inspected.
+    """
+    from scipy.stats import binom
+    _, data, sources = load_captures(manifest_path, capture_dirs)
+    jobs = []
+    identity = [it["counts"] for it in data if it["circuit_id"] == "identity"]
+    identity_n = float(sum(c.sum() for c in identity))
+    identity_c2 = float(sum(c[[m.NONEMPTY.index(k) for k in m.PAIRS]].sum() for c in identity))
+    for item, src in zip(data, sources):
+        law = m.law_dict(item["counts"])
+        n = float(item["counts"].sum())
+        c2 = sum(law[k] for k in m.PAIRS)
+        singles = [law[k] for k in ("1000", "0100", "0010", "0001")]
+        eta = _declared_transmittance(src["directory"])
+        stop, check = [], []
+        if eta is not None and eta < rules["min_declared_transmittance_percent"]:
+            stop.append(f"declared transmittance {eta} % < "
+                        f"{rules['min_declared_transmittance_percent']} %")
+        cid = item["circuit_id"]
+        if cid in m.CALIBRATION_CIRCUITS:
+            stray = sum(v for k, v in law.items() if k[2] == "1" or k[3] == "1") / n
+            if stray > rules["max_crosstalk_fraction_calibration"]:
+                stop.append(f"{stray:.3%} of events click modes 2/3 (calibration circuit)")
+        if (cid == "identity" and c2 >= 10
+                and law["1100"] / c2 < rules["min_identity_two_click_on_1100"]):
+            stop.append(f"identity: only {law['1100']:.0f}/{c2:.0f} two-click events on 1100")
+        if cid in m.P40_CIRCUITS and sum(singles):
+            low = [i for i, s in enumerate(singles) if s / sum(singles)
+                   < rules["min_single_share_p40_mode"]]
+            if low:
+                stop.append(f"P40 routing: modes {low} receive < "
+                            f"{rules['min_single_share_p40_mode']:.0%} of singles")
+        if eta is not None and n:
+            e = eta / 100
+            ratio = (c2 / n) / (e / (2 - e))
+            lo, hi = rules["coincidence_ratio_to_declared"]
+            if cid in ("identity", "p40_r0") and not lo <= ratio <= hi:
+                check.append(f"coincidence fraction {c2 / n:.4f} is {ratio:.2f} x eta/(2-eta)")
+        if cid == "hom" and identity_c2:
+            # Distinguishable photons: HOM coincidence rate = identity rate / 2.
+            # Given the total, C_hom ~ Binomial(total, (n/2) / (n/2 + n_identity)).
+            share = (n / 2) / (n / 2 + identity_n)
+            p_dip = float(binom.cdf(int(c2), int(c2 + identity_c2), share))
+            if p_dip > rules["hom_dip_p_value"]:
+                check.append(f"HOM dip not significant yet (p = {p_dip:.3f})")
+        jobs.append({"slot": item["slot"], "circuit_id": cid, "nonempty_events": int(n),
+                     "two_click_events": int(c2),
+                     "single_click_shares": [round(s / sum(singles), 4) if sum(singles) else None
+                                             for s in singles],
+                     "declared_transmittance_percent": eta,
+                     "verdict": "STOP" if stop else "CHECK" if check else "GO",
+                     "reasons": stop + check})
+    worst = ("STOP" if any(j["verdict"] == "STOP" for j in jobs) else
+             "CHECK" if any(j["verdict"] == "CHECK" for j in jobs) else "GO")
+    return {"verdict": worst, "jobs": jobs, "rules": rules,
+            "inspects_p40_success_fraction": False, "network_used": False}
 
 
 # ---------------------------------------------------------------- analysis
@@ -738,6 +849,9 @@ def main(argv=None):
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--seed", type=int, default=20261201)
     p.add_argument("--x", type=float, default=0.88)
+    p = sub.add_parser("checkpoint", help="Technical GO/CHECK/STOP on captures so far (local)")
+    p.add_argument("--manifest", required=True, type=Path)
+    p.add_argument("--capture", required=True, type=Path, action="append")
     p = sub.add_parser("analyze", help="Analyze captures: JSON, LaTeX table, figure (local)")
     p.add_argument("--manifest", required=True, type=Path)
     p.add_argument("--capture", required=True, type=Path, action="append")
@@ -765,6 +879,7 @@ def main(argv=None):
     elif args.command == "check-authorization":
         auth, manifest = check_authorization(args.authorization, args.manifest)
         result = {"verdict": "PASS", "totals": manifest["totals"],
+                  "authorized_prefix": authorized_prefix(auth, manifest),
                   "tgcc_project": auth["tgcc_project"], "cost_estimate": auth["cost_estimate"]}
     elif args.command == "live-check":
         result = t.live_check(args.authorization, args.output)
@@ -778,6 +893,8 @@ def main(argv=None):
     elif args.command == "synthesize":
         result = {"synthetic_captures": str(synthesize(args.manifest, args.output,
                                                        seed=args.seed, x=args.x))}
+    elif args.command == "checkpoint":
+        result = checkpoint(args.manifest, args.capture)
     else:
         report = analyze(args.manifest, args.capture, args.output, bootstrap=args.bootstrap,
                          figure=not args.no_figure)
