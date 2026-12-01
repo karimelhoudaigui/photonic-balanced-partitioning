@@ -1,0 +1,927 @@
+{
+  "analysis": {
+    "bootstrap": {
+      "kind": "parametric, stage 1",
+      "replicates": 200,
+      "seed": 20261201
+    },
+    "global_fit": {
+      "fit": {
+        "blocks": [
+          "B1",
+          "B2"
+        ],
+        "converged": true,
+        "iterations": 20,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nll": 69643.33886456737,
+        "x_fixed": null
+      },
+      "params": {
+        "block_scale": {
+          "B1": 1.0,
+          "B2": 1.0777095023205523
+        },
+        "d": [
+          0.025104512267166708,
+          0.027810996362744266,
+          0.02413577720018723,
+          0.024134518894768836
+        ],
+        "dark": 7.813458034834195e-05,
+        "tau": [
+          0.9750076674245904,
+          1.0
+        ],
+        "tau_ratio_input1_over_input0": 1.0256329600375604,
+        "x": 0.8323260667211042
+      }
+    },
+    "global_success_fraction_test": {
+      "chi2": 3.594305893930756,
+      "dof": 5,
+      "note": "sum of per-circuit z^2; correlations through shared calibration ignored",
+      "p_value": 0.609168439163598
+    },
+    "model_assumptions": [
+      "pure internal states, pair overlap x = |S12|^2",
+      "independent input survival (tau_0 = 1 convention) and output efficiencies d_i",
+      "threshold detectors; independent dark/stray clicks per mode",
+      "shots are provider nonempty events; vacuum unrecorded",
+      "g2, dead time, intra-job drift, photon recycling and provider filtering not modelled"
+    ],
+    "not_measurable_with_threshold_detection": {
+      "collision_probability": "a bunched pair (2 photons in one mode) gives one click, indistinguishable from a pair with one photon lost; at eta ~ 2-3 % lost-photon singles outnumber bunched pairs ~70:1",
+      "loss_sectors": "vacuum is not recorded; one-photon and bunched events merge into single clicks",
+      "path_success_probability_per_attempt": "needs the number of emission attempts (physical_attempts = null); only the conditional two-click fraction is measured",
+      "tv_to_same_unitary_distinguishable": "requires the complete law including vacuum, one-photon and bunched sectors"
+    },
+    "p40_circuits_present": [
+      "p40_r0",
+      "p40_r1_20",
+      "p40_r1_10",
+      "p40_r1_5",
+      "p40_r1_3"
+    ],
+    "per_circuit": {
+      "hom": {
+        "measured": {
+          "coincidence_fraction": {
+            "estimate": 0.0013,
+            "high": 0.0022220136212590122,
+            "low": 0.0006923710885752354
+          },
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.08965517241379309,
+            "high": 0.16555418849498618,
+            "low": 0.045065320941367164
+          },
+          "more_than_two_clicks": 0,
+          "nonempty_events": 10000,
+          "pair_patterns": {
+            "0011": 0,
+            "0101": 0,
+            "0110": 0,
+            "1001": 0,
+            "1010": 1,
+            "1100": 12
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.9230769230769231,
+            "high": 0.9980543715026533,
+            "low": 0.6397025647321225
+          },
+          "success_two_click_events": 12,
+          "two_click_events": 13
+        },
+        "predicted": {
+          "coincidence_fraction": 0.0013547762917144892,
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.10302468180034474,
+            "high": 0.18180107337089832,
+            "low": 0.051569256730167504,
+            "sd": 0.034252230407049535
+          },
+          "pair_pattern_law_given_two_clicks": {
+            "0011": 7.736344923904006e-05,
+            "0101": 0.029680882653077605,
+            "0110": 0.029680882653077605,
+            "1001": 0.026817444271794662,
+            "1010": 0.026817444271794662,
+            "1100": 0.8869259827010164
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.8870033461502554,
+            "high": 0.9387175852365913,
+            "low": 0.7764758825180487,
+            "sd": 0.04309415611005325
+          }
+        }
+      },
+      "identity": {
+        "measured": {
+          "coincidence_fraction": {
+            "estimate": 0.013833333333333333,
+            "high": 0.01712000884087612,
+            "low": 0.011032828850047647
+          },
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.9540229885057471,
+            "high": 1.3582256395623544,
+            "low": 0.6740013674085387
+          },
+          "more_than_two_clicks": 0,
+          "nonempty_events": 6000,
+          "pair_patterns": {
+            "0011": 0,
+            "0101": 0,
+            "0110": 0,
+            "1001": 0,
+            "1010": 0,
+            "1100": 83
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 1.0,
+            "high": 1.0,
+            "low": 0.9565288478335582
+          },
+          "success_two_click_events": 83,
+          "two_click_events": 83
+        },
+        "predicted": {
+          "coincidence_fraction": 0.013734193581503618,
+          "coincidence_ratio_to_r0": {
+            "estimate": 1.0444240367744357,
+            "high": 1.0639959393081242,
+            "low": 1.0239666733369663,
+            "sd": 0.009853835828815698
+          },
+          "pair_pattern_law_given_two_clicks": {
+            "0011": 7.625467301622858e-06,
+            "0101": 0.0029326951465988003,
+            "0110": 0.0029326951465988,
+            "1001": 0.002571171630389139,
+            "1010": 0.002571171630389139,
+            "1100": 0.9889846409787225
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.9889922664460241,
+            "high": 0.9917140544274663,
+            "low": 0.985936209126348,
+            "sd": 0.0015434809180418314
+          }
+        }
+      },
+      "p40_r0": {
+        "comparison": {
+          "binomial_two_sided_p_ignoring_prediction_uncertainty": 0.568638282729817,
+          "distinguishable_x0_success_fraction": 0.005751001718019365,
+          "g_statistic_pair_law": {
+            "G": 10.098225930847736,
+            "dof": 5,
+            "note": "asymptotic; prediction uncertainty ignored; small counts make it rough",
+            "p_value": 0.07249942132345205
+          },
+          "z_success_fraction": 1.1534229946013987
+        },
+        "measured": {
+          "coincidence_fraction": {
+            "estimate": 0.0145,
+            "high": 0.018704747681700863,
+            "low": 0.011028379048465339
+          },
+          "coincidence_ratio_to_r0": {
+            "estimate": 1.0,
+            "high": 1.4645735081451134,
+            "low": 0.6827926317378927
+          },
+          "more_than_two_clicks": 0,
+          "nonempty_events": 4000,
+          "pair_patterns": {
+            "0011": 1,
+            "0101": 22,
+            "0110": 8,
+            "1001": 16,
+            "1010": 11,
+            "1100": 0
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.017241379310344827,
+            "high": 0.0923610521423752,
+            "low": 0.0004364186724187793
+          },
+          "success_two_click_events": 1,
+          "two_click_events": 58
+        },
+        "predicted": {
+          "coincidence_fraction": 0.013150016753654811,
+          "coincidence_ratio_to_r0": {
+            "estimate": 1.0,
+            "high": 1.0,
+            "low": 1.0,
+            "sd": 0.0
+          },
+          "pair_pattern_law_given_two_clicks": {
+            "0011": 0.0027772677642525037,
+            "0101": 0.2609352585667632,
+            "0110": 0.2615712030585277,
+            "1001": 0.23558418856032987,
+            "1010": 0.2361583480963599,
+            "1100": 0.002973733953766861
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.005751001718019365,
+            "high": 0.007342264704457217,
+            "low": 0.004344919816843483,
+            "sd": 0.0008099992866328473
+          }
+        }
+      },
+      "p40_r1_10": {
+        "comparison": {
+          "binomial_two_sided_p_ignoring_prediction_uncertainty": 0.3073824703823651,
+          "distinguishable_x0_success_fraction": 0.04452643201138216,
+          "g_statistic_pair_law": {
+            "G": 6.011564100091619,
+            "dof": 5,
+            "note": "asymptotic; prediction uncertainty ignored; small counts make it rough",
+            "p_value": 0.3050953072289957
+          },
+          "z_success_fraction": -1.2965281813920337
+        },
+        "measured": {
+          "coincidence_fraction": {
+            "estimate": 0.01025,
+            "high": 0.0138798371354831,
+            "low": 0.007365337198050928
+          },
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.7068965517241379,
+            "high": 1.0727791357054781,
+            "low": 0.4619964187979731
+          },
+          "more_than_two_clicks": 0,
+          "nonempty_events": 4000,
+          "pair_patterns": {
+            "0011": 1,
+            "0101": 12,
+            "0110": 7,
+            "1001": 9,
+            "1010": 12,
+            "1100": 0
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.024390243902439025,
+            "high": 0.12855402038414626,
+            "low": 0.0006173168932865193
+          },
+          "success_two_click_events": 1,
+          "two_click_events": 41
+        },
+        "predicted": {
+          "coincidence_fraction": 0.012259585889243531,
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.9322867125500961,
+            "high": 0.9379678378002256,
+            "low": 0.9285648790346552,
+            "sd": 0.002462957897724869
+          },
+          "pair_pattern_law_given_two_clicks": {
+            "0011": 0.03617279634744698,
+            "0101": 0.2416508003147298,
+            "0110": 0.24223917841358503,
+            "1001": 0.21819308569212426,
+            "1010": 0.21872434930548967,
+            "1100": 0.04301978992662431
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.07919258627407129,
+            "high": 0.0837246433467138,
+            "low": 0.07270493979227134,
+            "sd": 0.002839867158959013
+          }
+        }
+      },
+      "p40_r1_20": {
+        "comparison": {
+          "binomial_two_sided_p_ignoring_prediction_uncertainty": 1.0,
+          "distinguishable_x0_success_fraction": 0.015611038568255794,
+          "g_statistic_pair_law": {
+            "G": 3.07948144608245,
+            "dof": 5,
+            "note": "asymptotic; prediction uncertainty ignored; small counts make it rough",
+            "p_value": 0.6877334823593385
+          },
+          "z_success_fraction": -0.7513372738714846
+        },
+        "measured": {
+          "coincidence_fraction": {
+            "estimate": 0.0115,
+            "high": 0.01720594810634058,
+            "low": 0.007303594042175887
+          },
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.793103448275862,
+            "high": 1.3058582612584317,
+            "low": 0.4668880976153916
+          },
+          "more_than_two_clicks": 0,
+          "nonempty_events": 2000,
+          "pair_patterns": {
+            "0011": 0,
+            "0101": 8,
+            "0110": 6,
+            "1001": 6,
+            "1010": 3,
+            "1100": 0
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.0,
+            "high": 0.14818512891522437,
+            "low": 0.0
+          },
+          "success_two_click_events": 0,
+          "two_click_events": 23
+        },
+        "predicted": {
+          "coincidence_fraction": 0.012917182113629713,
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.9822939662825612,
+            "high": 0.9837796386976774,
+            "low": 0.9813211010357307,
+            "sd": 0.0006440138979344415
+          },
+          "pair_pattern_law_given_two_clicks": {
+            "0011": 0.01106534109178515,
+            "0101": 0.2561492712255957,
+            "0110": 0.25677341079407995,
+            "1001": 0.23126809234395979,
+            "1010": 0.23183160606646297,
+            "1100": 0.012912278478116386
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.023977619569901538,
+            "high": 0.025704147886079578,
+            "low": 0.022001461388472927,
+            "sd": 0.0009734327899452942
+          }
+        }
+      },
+      "p40_r1_3": {
+        "comparison": {
+          "binomial_two_sided_p_ignoring_prediction_uncertainty": 0.981998800555518,
+          "distinguishable_x0_success_fraction": 0.3007142539358601,
+          "g_statistic_pair_law": {
+            "G": 4.662339696460158,
+            "dof": 5,
+            "note": "asymptotic; prediction uncertainty ignored; small counts make it rough",
+            "p_value": 0.4584609530069168
+          },
+          "z_success_fraction": 0.12425020426908809
+        },
+        "measured": {
+          "coincidence_fraction": {
+            "estimate": 0.0081,
+            "high": 0.010057643213497808,
+            "low": 0.006437623702931372
+          },
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.5586206896551723,
+            "high": 0.7966430356383513,
+            "low": 0.3938610561820637
+          },
+          "more_than_two_clicks": 0,
+          "nonempty_events": 10000,
+          "pair_patterns": {
+            "0011": 31,
+            "0101": 7,
+            "0110": 3,
+            "1001": 8,
+            "1010": 4,
+            "1100": 28
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.7283950617283951,
+            "high": 0.8213165814649144,
+            "low": 0.6181472449245061
+          },
+          "success_two_click_events": 59,
+          "two_click_events": 81
+        },
+        "predicted": {
+          "coincidence_fraction": 0.00770453486284482,
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.5858954408330683,
+            "high": 0.6206306504530906,
+            "low": 0.5631147942003618,
+            "sd": 0.015058868318782606
+          },
+          "pair_pattern_law_given_two_clicks": {
+            "0011": 0.3276301108280842,
+            "0101": 0.07333843902640111,
+            "0110": 0.0735116427183436,
+            "1001": 0.06640497577927794,
+            "1010": 0.06656182854058283,
+            "1100": 0.39255300310731034
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.7201831139353945,
+            "high": 0.7888987554531418,
+            "low": 0.6240226760158747,
+            "sd": 0.04336199009196425
+          }
+        }
+      },
+      "p40_r1_5": {
+        "comparison": {
+          "binomial_two_sided_p_ignoring_prediction_uncertainty": 1.0,
+          "distinguishable_x0_success_fraction": 0.14829570859214594,
+          "g_statistic_pair_law": {
+            "G": 2.8016397228582908,
+            "dof": 5,
+            "note": "asymptotic; prediction uncertainty ignored; small counts make it rough",
+            "p_value": 0.7305345468273805
+          },
+          "z_success_fraction": -0.05468228179418808
+        },
+        "measured": {
+          "coincidence_fraction": {
+            "estimate": 0.0105,
+            "high": 0.012011100331984893,
+            "low": 0.009133858627359475
+          },
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.7241379310344828,
+            "high": 0.9860213041480931,
+            "low": 0.5391104390826302
+          },
+          "more_than_two_clicks": 0,
+          "nonempty_events": 20000,
+          "pair_patterns": {
+            "0011": 25,
+            "0101": 37,
+            "0110": 37,
+            "1001": 31,
+            "1010": 42,
+            "1100": 38
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.3,
+            "high": 0.3668817377734121,
+            "low": 0.23886565556484715
+          },
+          "success_two_click_events": 63,
+          "two_click_events": 210
+        },
+        "predicted": {
+          "coincidence_fraction": 0.010170996183546218,
+          "coincidence_ratio_to_r0": {
+            "estimate": 0.7734588004018605,
+            "high": 0.7924602993913193,
+            "low": 0.7609945117891913,
+            "sd": 0.008240317769876871
+          },
+          "pair_pattern_law_given_two_clicks": {
+            "0011": 0.13743502503807023,
+            "0101": 0.18317539190231258,
+            "0110": 0.18361953433784456,
+            "1001": 0.16545873898783334,
+            "1010": 0.1658599290263187,
+            "1100": 0.16445138070762058
+          },
+          "success_fraction_given_two_clicks": {
+            "estimate": 0.30188640574569087,
+            "high": 0.32284562074518547,
+            "low": 0.271214335243158,
+            "sd": 0.013656720085164113
+          }
+        }
+      }
+    },
+    "repetitions": {
+      "hom": {
+        "coincidence_fraction_homogeneity": {
+          "chi2": 3.928183561707143,
+          "dof": 3,
+          "p_value": 0.2693241609936857
+        },
+        "jobs": [
+          {
+            "block": "B1",
+            "nonempty_events": 2500,
+            "slot": "02-B1-hom",
+            "success_two_click_events": 3,
+            "two_click_events": 3
+          },
+          {
+            "block": "B1",
+            "nonempty_events": 2500,
+            "slot": "09-B1-hom",
+            "success_two_click_events": 1,
+            "two_click_events": 1
+          },
+          {
+            "block": "B2",
+            "nonempty_events": 2500,
+            "slot": "12-B2-hom",
+            "success_two_click_events": 5,
+            "two_click_events": 6
+          },
+          {
+            "block": "B2",
+            "nonempty_events": 2500,
+            "slot": "19-B2-hom",
+            "success_two_click_events": 3,
+            "two_click_events": 3
+          }
+        ],
+        "success_fraction_homogeneity": {
+          "chi2": 1.2638888888888886,
+          "dof": 3,
+          "p_value": 0.7377253464760064
+        }
+      },
+      "identity": {
+        "coincidence_fraction_homogeneity": {
+          "chi2": 1.7959280081285087,
+          "dof": 3,
+          "p_value": 0.6158214475609871
+        },
+        "jobs": [
+          {
+            "block": "B1",
+            "nonempty_events": 1500,
+            "slot": "01-B1-identity",
+            "success_two_click_events": 19,
+            "two_click_events": 19
+          },
+          {
+            "block": "B1",
+            "nonempty_events": 1500,
+            "slot": "10-B1-identity",
+            "success_two_click_events": 26,
+            "two_click_events": 26
+          },
+          {
+            "block": "B2",
+            "nonempty_events": 1500,
+            "slot": "11-B2-identity",
+            "success_two_click_events": 19,
+            "two_click_events": 19
+          },
+          {
+            "block": "B2",
+            "nonempty_events": 1500,
+            "slot": "20-B2-identity",
+            "success_two_click_events": 19,
+            "two_click_events": 19
+          }
+        ]
+      },
+      "p40_r0": {
+        "coincidence_fraction_homogeneity": {
+          "chi2": 0.2799209223394391,
+          "dof": 1,
+          "p_value": 0.5967530517037019
+        },
+        "jobs": [
+          {
+            "block": "B1",
+            "nonempty_events": 2000,
+            "slot": "05-B1-p40_r0",
+            "success_two_click_events": 1,
+            "two_click_events": 31
+          },
+          {
+            "block": "B2",
+            "nonempty_events": 2000,
+            "slot": "15-B2-p40_r0",
+            "success_two_click_events": 0,
+            "two_click_events": 27
+          }
+        ],
+        "success_fraction_homogeneity": {
+          "chi2": 0.8862478777589134,
+          "dof": 1,
+          "p_value": 0.34649612692184206
+        }
+      },
+      "p40_r1_10": {
+        "coincidence_fraction_homogeneity": {
+          "chi2": 1.2074988140636649,
+          "dof": 1,
+          "p_value": 0.2718280416849613
+        },
+        "jobs": [
+          {
+            "block": "B1",
+            "nonempty_events": 2000,
+            "slot": "06-B1-p40_r1_10",
+            "success_two_click_events": 1,
+            "two_click_events": 24
+          },
+          {
+            "block": "B2",
+            "nonempty_events": 2000,
+            "slot": "16-B2-p40_r1_10",
+            "success_two_click_events": 0,
+            "two_click_events": 17
+          }
+        ],
+        "success_fraction_homogeneity": {
+          "chi2": 0.7260416666666667,
+          "dof": 1,
+          "p_value": 0.3941692551438195
+        }
+      },
+      "p40_r1_20": {
+        "coincidence_fraction_homogeneity": {
+          "chi2": 0.04398407776384949,
+          "dof": 1,
+          "p_value": 0.8338832387047631
+        },
+        "jobs": [
+          {
+            "block": "B1",
+            "nonempty_events": 1000,
+            "slot": "07-B1-p40_r1_20",
+            "success_two_click_events": 0,
+            "two_click_events": 12
+          },
+          {
+            "block": "B2",
+            "nonempty_events": 1000,
+            "slot": "17-B2-p40_r1_20",
+            "success_two_click_events": 0,
+            "two_click_events": 11
+          }
+        ]
+      },
+      "p40_r1_3": {
+        "coincidence_fraction_homogeneity": {
+          "chi2": 5.488904571473379,
+          "dof": 1,
+          "p_value": 0.01913753003016342
+        },
+        "jobs": [
+          {
+            "block": "B1",
+            "nonempty_events": 5000,
+            "slot": "03-B1-p40_r1_3",
+            "success_two_click_events": 24,
+            "two_click_events": 30
+          },
+          {
+            "block": "B2",
+            "nonempty_events": 5000,
+            "slot": "13-B2-p40_r1_3",
+            "success_two_click_events": 35,
+            "two_click_events": 51
+          }
+        ],
+        "success_fraction_homogeneity": {
+          "chi2": 1.2348590591860784,
+          "dof": 1,
+          "p_value": 0.2664641437368386
+        }
+      },
+      "p40_r1_5": {
+        "coincidence_fraction_homogeneity": {
+          "chi2": 0.8662383599220385,
+          "dof": 3,
+          "p_value": 0.8335666625595569
+        },
+        "jobs": [
+          {
+            "block": "B1",
+            "nonempty_events": 5000,
+            "slot": "04-B1-p40_r1_5",
+            "success_two_click_events": 14,
+            "two_click_events": 49
+          },
+          {
+            "block": "B1",
+            "nonempty_events": 5000,
+            "slot": "08-B1-p40_r1_5",
+            "success_two_click_events": 14,
+            "two_click_events": 51
+          },
+          {
+            "block": "B2",
+            "nonempty_events": 5000,
+            "slot": "14-B2-p40_r1_5",
+            "success_two_click_events": 19,
+            "two_click_events": 52
+          },
+          {
+            "block": "B2",
+            "nonempty_events": 5000,
+            "slot": "18-B2-p40_r1_5",
+            "success_two_click_events": 16,
+            "two_click_events": 58
+          }
+        ],
+        "success_fraction_homogeneity": {
+          "chi2": 1.4249430983710896,
+          "dof": 3,
+          "p_value": 0.6996984872332748
+        }
+      }
+    },
+    "schema": "pbp.lucy-p40-analysis.v1",
+    "stage1_calibration": {
+      "fit": {
+        "blocks": [
+          "B1",
+          "B2"
+        ],
+        "converged": true,
+        "iterations": 49,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "nll": 66674.57185337383,
+        "x_fixed": null
+      },
+      "params": {
+        "block_scale": {
+          "B1": 1.0,
+          "B2": 1.0228143811502748
+        },
+        "d": [
+          0.025550002094930014,
+          0.028315753817570396,
+          0.024586120218402875,
+          0.024525984966692442
+        ],
+        "dark": 7.685044553971601e-05,
+        "tau": [
+          0.9747249319516113,
+          1.0
+        ],
+        "tau_ratio_input1_over_input0": 1.0259304622461873,
+        "x": 0.8335240661976088
+      },
+      "x_hom_bootstrap": {
+        "high": 0.9309592678280776,
+        "low": 0.6804415346504924,
+        "sd": 0.06595304883007441
+      }
+    },
+    "x_from_p40_only_profile": {
+      "estimate": 0.8248003500876417,
+      "high": 0.9400000000000001,
+      "llr_x0": 49.20451377466088,
+      "low": 0.6900000000000001,
+      "method": "profile likelihood on P40 captures, stage-1 nuisances fixed"
+    }
+  },
+  "created_utc": "2026-12-01T11:10:27.289058+00:00",
+  "evidence_kinds": [
+    "local_synthetic"
+  ],
+  "label": "SYNTHETIC OR MIXED: NOT QPU EVIDENCE",
+  "manifest_sha256": "8b9e5854b3eeaa0ae47c32ce61fb98dbac2cac148cb2d96655e2c6c0a49419a2",
+  "missing_manifest_jobs": [],
+  "physical_attempts": null,
+  "pnr": false,
+  "provenance": {
+    "adapter_sha256": "7416462a633ddec8340d1e027c0b9bb4a21a327908a05ccd86de3fc290a1b816",
+    "created_utc": "2026-12-01T11:10:27.307159+00:00",
+    "credential_values_recorded": false,
+    "git_commit": "efda483da692c7396c7ce50942c06ba28546e27d",
+    "git_commit_source": "git",
+    "p40_campaign_module_sha256": "37edbbb29d0a8de18122d4e4d7a7d29be6328c293078b532d9e8f136160e18f2",
+    "p40_threshold_module_sha256": "df3025b0b70358341fdb8aef306ed70ef3e8ec427832838f727d2a4991441d7b",
+    "packages": {
+      "myqlm": null,
+      "numpy": "2.4.6",
+      "perceval-interop": null,
+      "perceval-quandela": "1.3.0",
+      "qlmaas": null
+    },
+    "python": "3.12.3",
+    "threshold_module_sha256": "b1cc81ee07e8e0ebbb3f19fdabae4afe20780f53942e6c429256b7939dee3dac"
+  },
+  "schema": "pbp.lucy-p40-campaign-analysis.v1",
+  "sources": [
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/01-B1-identity",
+      "evidence_kind": "local_synthetic",
+      "slot": "01-B1-identity",
+      "threshold_counts_sha256": "10950a2f565b054a1f9fb7754f22156bc14ffed53a3ca77505a8fdc2118832f0"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/02-B1-hom",
+      "evidence_kind": "local_synthetic",
+      "slot": "02-B1-hom",
+      "threshold_counts_sha256": "86aaa913a2b8874ffef0f931b99f24a843b86dc360e1589f69bf13c6aba34153"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/03-B1-p40_r1_3",
+      "evidence_kind": "local_synthetic",
+      "slot": "03-B1-p40_r1_3",
+      "threshold_counts_sha256": "d4f8fa5602f435b368b985c1e4a81fb645dedb4d8e335d73b3a1c7f97b595c5e"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/04-B1-p40_r1_5",
+      "evidence_kind": "local_synthetic",
+      "slot": "04-B1-p40_r1_5",
+      "threshold_counts_sha256": "4a75bc366a400633068e7b979c8bdbca06c7f76438b169de1c7469cde880928c"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/05-B1-p40_r0",
+      "evidence_kind": "local_synthetic",
+      "slot": "05-B1-p40_r0",
+      "threshold_counts_sha256": "36fa1a69a87e14f16321fbe3f7a142a98ff063cb4bfa75236eb338f9c6c54ec1"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/06-B1-p40_r1_10",
+      "evidence_kind": "local_synthetic",
+      "slot": "06-B1-p40_r1_10",
+      "threshold_counts_sha256": "9b31a2d10c09a127ec6657bb1d07970b168b7e34867507d6b91e1403350f924e"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/07-B1-p40_r1_20",
+      "evidence_kind": "local_synthetic",
+      "slot": "07-B1-p40_r1_20",
+      "threshold_counts_sha256": "c02d526b143b4485e8d0da8c335c3e647fca9c65068f95c9cd33b65eccd7e33a"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/08-B1-p40_r1_5",
+      "evidence_kind": "local_synthetic",
+      "slot": "08-B1-p40_r1_5",
+      "threshold_counts_sha256": "17063654ed3794bc287c56fd3c01a1a7de6caf7f9753f791072b79fe233737cb"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/09-B1-hom",
+      "evidence_kind": "local_synthetic",
+      "slot": "09-B1-hom",
+      "threshold_counts_sha256": "584ac412ed147ad5dba8d13280c02619582bf0b78b680e0c4c5827d50d91fe11"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/10-B1-identity",
+      "evidence_kind": "local_synthetic",
+      "slot": "10-B1-identity",
+      "threshold_counts_sha256": "ae18ec63cb7f68cea9b3408038a4803222c7110274a3a70f9fa4d679d76aff5f"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/11-B2-identity",
+      "evidence_kind": "local_synthetic",
+      "slot": "11-B2-identity",
+      "threshold_counts_sha256": "1766b8d86d6209b925492ad064a18f5656412ee0eb7adc8ae2fd35bacaf3fafa"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/12-B2-hom",
+      "evidence_kind": "local_synthetic",
+      "slot": "12-B2-hom",
+      "threshold_counts_sha256": "1bb02bbef4f1717788c87452fe9992402ac3f519e93390671f53fb035fdb51b0"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/13-B2-p40_r1_3",
+      "evidence_kind": "local_synthetic",
+      "slot": "13-B2-p40_r1_3",
+      "threshold_counts_sha256": "52492c5a267059b3ec274e04ee80223821c61e4d5877f9750928d83c0bf87ef9"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/14-B2-p40_r1_5",
+      "evidence_kind": "local_synthetic",
+      "slot": "14-B2-p40_r1_5",
+      "threshold_counts_sha256": "d4e8a191c084533982711aba99ba22d067cf699558113cf16079fe33bb031cbb"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/15-B2-p40_r0",
+      "evidence_kind": "local_synthetic",
+      "slot": "15-B2-p40_r0",
+      "threshold_counts_sha256": "d260befe765424f2cf12ed8d63d59a2b9a6b24d5ef2203aacd15e88daa096965"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/16-B2-p40_r1_10",
+      "evidence_kind": "local_synthetic",
+      "slot": "16-B2-p40_r1_10",
+      "threshold_counts_sha256": "b9e65f100429483de5fd2b9f7635cb56a6f101fb84aa8a7ea10986b998c461d5"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/17-B2-p40_r1_20",
+      "evidence_kind": "local_synthetic",
+      "slot": "17-B2-p40_r1_20",
+      "threshold_counts_sha256": "da0a11cfa6360acf4ca848b82360ad09482edace4fa65112b693f435568af638"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/18-B2-p40_r1_5",
+      "evidence_kind": "local_synthetic",
+      "slot": "18-B2-p40_r1_5",
+      "threshold_counts_sha256": "99663e28974536c2ef92bab91c6cb02fb3cfd26d1e4614563ddb6752c61b7da3"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/19-B2-hom",
+      "evidence_kind": "local_synthetic",
+      "slot": "19-B2-hom",
+      "threshold_counts_sha256": "4ea752cca754919ec03cfcd3dfe368f0e68489d03c0989932292134aea5f7044"
+    },
+    {
+      "directory": "qpu/tgcc/p40-campaign-prep-2026-12-01/synthetic-demo/captures/20-B2-identity",
+      "evidence_kind": "local_synthetic",
+      "slot": "20-B2-identity",
+      "threshold_counts_sha256": "a095e8be7c2faa7eb55ce66edc3ace363f3b22b76c7096c60aa9f6fabc7b92e7"
+    }
+  ]
+}

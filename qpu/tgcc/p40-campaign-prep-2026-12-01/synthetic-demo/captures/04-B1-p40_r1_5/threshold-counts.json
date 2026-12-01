@@ -1,0 +1,112 @@
+{
+  "circuit_id": "p40_r1_5",
+  "evidence_kind": "local_synthetic",
+  "logical_input": [
+    1,
+    1,
+    0,
+    0
+  ],
+  "physical_attempts": null,
+  "physical_input": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "rows": [
+    {
+      "count": 1171,
+      "state": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "count": 1207,
+      "state": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "count": 7,
+      "state": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "count": 1349,
+      "state": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "count": 9,
+      "state": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "count": 13,
+      "state": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "count": 1224,
+      "state": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "count": 4,
+      "state": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "count": 9,
+      "state": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "count": 7,
+      "state": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "schema": "pbp.threshold-counts.v1",
+  "states_with_value_above_one": 0,
+  "total": 5000
+}

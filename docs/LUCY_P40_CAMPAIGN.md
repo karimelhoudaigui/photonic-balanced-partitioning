@@ -251,11 +251,29 @@ Lecture :
   réduits (colonne entre parenthèses), soit demander une nouvelle autorisation.
   Ne jamais rallonger la campagne sans nouvelle autorisation.
 
-Validation Monte-Carlo (200 campagnes synthétiques par cas, η = 2,82 %,
-dérive de 10 % entre blocs) : voir le tableau dans
-`qpu/tgcc/p40-campaign-prep-2026-12-01/budget/budget.md`. Il donne la
-dispersion réelle de x̂, la calibration des z et la puissance contre un
-recouvrement P40 dégradé (x = 0,70 alors que HOM voit 0,88).
+Validation Monte-Carlo : 200 campagnes synthétiques par cas, η = 2,82 %,
+dérive de 10 % entre blocs, analyse réelle sans bootstrap
+(`budget/budget.md`).
+
+| Niveau | Vérité | σ(x̂) MC (Fisher) | z r=1/3 : moy., sd | P(\|z\|>1,96) r=1/3 | P(\|z\|>1,96) r=1/5 | P(χ² global p<0,05) | P(x = 0 rejeté) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| minimal | cohérente (x = 0,88) | 0,055 (0,056) | 0,00 ; 1,25 | 0,09 | 0,05 | 0,07 | 1,00 |
+| minimal | P40 à x = 0,70, HOM 0,88 | 0,059 | −2,15 ; 1,30 | 0,57 | 0,07 | 0,34 | 1,00 |
+| recommandé | cohérente | 0,043 (0,042) | −0,01 ; 1,08 | 0,07 | 0,10 | 0,08 | 1,00 |
+| recommandé | P40 à x = 0,70, HOM 0,88 | 0,047 | −2,77 ; 1,35 | 0,70 | 0,26 | 0,58 | 1,00 |
+
+Lecture du Monte-Carlo :
+
+* Les précisions de Fisher sont confirmées. x̂ est sans biais notable
+  (0,874–0,881 pour 0,88).
+* Sans bootstrap, les z sont un peu trop dispersés (sd 1,1–1,25, faux
+  positifs 7–10 % au lieu de 5 %) parce que l'incertitude de la prédiction
+  est omise. L'analyse réelle l'inclut (bootstrap à 200 répétitions), ce qui
+  ramène les z vers 1. Lire tout de même |z| entre 2 et 2,5 avec prudence.
+* Un recouvrement P40 dégradé de 0,18 par rapport à HOM est détecté environ
+  7 fois sur 10 au niveau recommandé (r = 1/3), contre environ 6 fois sur 10
+  au niveau minimal. Pour détecter de façon fiable un écart de 0,1 en x, il
+  faudrait environ 3 fois plus de tirs. Ce n'est pas l'objectif fixé.
 
 **Temps et coût.** Le temps d'exécution observé au pilote est de 14 s à
 400 s pour 1000 tirs, avec 13 à 29 min d'attente par job. Pour le niveau

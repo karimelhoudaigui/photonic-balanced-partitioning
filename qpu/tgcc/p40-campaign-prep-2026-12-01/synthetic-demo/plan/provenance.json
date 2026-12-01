@@ -1,0 +1,18 @@
+{
+  "adapter_sha256": "7416462a633ddec8340d1e027c0b9bb4a21a327908a05ccd86de3fc290a1b816",
+  "created_utc": "2026-12-01T11:05:53.615625+00:00",
+  "credential_values_recorded": false,
+  "git_commit": "f4e492dbdbf95124e013d7f3723c54ecf3fcddf3",
+  "git_commit_source": "git",
+  "p40_campaign_module_sha256": "37edbbb29d0a8de18122d4e4d7a7d29be6328c293078b532d9e8f136160e18f2",
+  "p40_threshold_module_sha256": "df3025b0b70358341fdb8aef306ed70ef3e8ec427832838f727d2a4991441d7b",
+  "packages": {
+    "myqlm": null,
+    "numpy": "2.4.6",
+    "perceval-interop": null,
+    "perceval-quandela": "1.3.0",
+    "qlmaas": null
+  },
+  "python": "3.12.3",
+  "threshold_module_sha256": "b1cc81ee07e8e0ebbb3f19fdabae4afe20780f53942e6c429256b7939dee3dac"
+}

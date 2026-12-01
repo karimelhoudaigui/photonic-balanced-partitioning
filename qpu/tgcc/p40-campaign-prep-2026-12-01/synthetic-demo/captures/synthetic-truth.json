@@ -1,0 +1,25 @@
+{
+  "evidence_kind": "local_synthetic",
+  "manifest_sha256": "8b9e5854b3eeaa0ae47c32ce61fb98dbac2cac148cb2d96655e2c6c0a49419a2",
+  "params": {
+    "block_scale": {
+      "B1": 1.0,
+      "B2": 0.9
+    },
+    "d": [
+      0.0282,
+      0.031866,
+      0.0282,
+      0.0282
+    ],
+    "dark": 0.0001,
+    "tau": [
+      1.0,
+      1.0
+    ],
+    "tau_ratio_input1_over_input0": 1.0,
+    "x": 0.88
+  },
+  "seed": 20261201,
+  "warning": "synthetic; not QPU data"
+}

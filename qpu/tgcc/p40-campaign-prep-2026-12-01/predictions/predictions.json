@@ -1,0 +1,4599 @@
+{
+  "created_utc": "2026-12-01T11:05:44.141544+00:00",
+  "max_sealed_error": 5.551115123125783e-17,
+  "model_assumptions": [
+    "pure internal states, pair overlap x = |S12|^2",
+    "independent input survival (tau_0 = 1 convention) and output efficiencies d_i",
+    "threshold detectors; independent dark/stray clicks per mode",
+    "shots are provider nonempty events; vacuum unrecorded",
+    "g2, dead time, intra-job drift, photon recycling and provider filtering not modelled"
+  ],
+  "not_measurable_with_threshold_detection": {
+    "collision_probability": "a bunched pair (2 photons in one mode) gives one click, indistinguishable from a pair with one photon lost; at eta ~ 2-3 % lost-photon singles outnumber bunched pairs ~70:1",
+    "loss_sectors": "vacuum is not recorded; one-photon and bunched events merge into single clicks",
+    "path_success_probability_per_attempt": "needs the number of emission attempts (physical_attempts = null); only the conditional two-click fraction is measured",
+    "tv_to_same_unitary_distinguishable": "requires the complete law including vacuum, one-photon and bunched sectors"
+  },
+  "planning_scenarios": {
+    "declared_1.25pct_mode1_plus13pct": [
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.006488561245316356,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.26525821596244115,
+          "0110": 0.2652582159624413,
+          "1001": 0.23474178403755874,
+          "1010": 0.2347417840375588,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9935114387546837,
+        "single_click_mode_law": {
+          "0": 0.2422272643649967,
+          "1": 0.2737168087324461,
+          "2": 0.24202796345127867,
+          "3": 0.24202796345127855
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.006488561245316356,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.26525821596244115,
+          "0110": 0.2652582159624413,
+          "1001": 0.23474178403755874,
+          "1010": 0.2347417840375588,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9935114387546837,
+        "single_click_mode_law": {
+          "0": 0.2422272643649967,
+          "1": 0.2737168087324461,
+          "2": 0.24202796345127867,
+          "3": 0.24202796345127855
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.006488561245316356,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.26525821596244115,
+          "0110": 0.2652582159624413,
+          "1001": 0.23474178403755874,
+          "1010": 0.2347417840375588,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9935114387546837,
+        "single_click_mode_law": {
+          "0": 0.2422272643649967,
+          "1": 0.2737168087324461,
+          "2": 0.24202796345127867,
+          "3": 0.24202796345127855
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.006488561245316356,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.26525821596244115,
+          "0110": 0.2652582159624413,
+          "1001": 0.23474178403755874,
+          "1010": 0.2347417840375588,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9935114387546837,
+        "single_click_mode_law": {
+          "0": 0.2422272643649967,
+          "1": 0.2737168087324461,
+          "2": 0.24202796345127867,
+          "3": 0.24202796345127855
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.006488561245316356,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.26525821596244115,
+          "0110": 0.2652582159624413,
+          "1001": 0.23474178403755874,
+          "1010": 0.2347417840375588,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9935114387546837,
+        "single_click_mode_law": {
+          "0": 0.2422272643649967,
+          "1": 0.2737168087324461,
+          "2": 0.24202796345127867,
+          "3": 0.24202796345127855
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.006424642885434291,
+        "coincidence_ratio_to_r0": 0.9901490704232463,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.004670982133951243,
+          "0101": 0.2626191110567588,
+          "0110": 0.26261911105675884,
+          "1001": 0.23240629297058307,
+          "1010": 0.23240629297058313,
+          "1100": 0.005278209811364905
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.009851180658061108,
+        "single_click_fraction": 0.9935753571145657,
+        "single_click_mode_law": {
+          "0": 0.24222291817318253,
+          "1": 0.27371411597824963,
+          "2": 0.24203148292428395,
+          "3": 0.2420314829242839
+        },
+        "small_eta_limit_coincidence_ratio": 0.9901488193419389,
+        "small_eta_limit_success_fraction": 0.009949191945316144,
+        "success_fraction_given_two_clicks": 0.009949191945316148,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.006392683693336975,
+        "coincidence_ratio_to_r0": 0.985223603761375,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.007041501827559707,
+          "0101": 0.26127976742987,
+          "0110": 0.26127976742987,
+          "1001": 0.23122103312377887,
+          "1010": 0.2312210331237789,
+          "1100": 0.007956897065142469
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.014776770987091663,
+        "single_click_fraction": 0.9936073163066631,
+        "single_click_mode_law": {
+          "0": 0.24222074528614057,
+          "1": 0.27371276973055714,
+          "2": 0.24203324249165117,
+          "3": 0.24203324249165115
+        },
+        "small_eta_limit_coincidence_ratio": 0.9852232290129084,
+        "small_eta_limit_success_fraction": 0.014998398892702172,
+        "success_fraction_given_two_clicks": 0.014998398892702174,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.006370312254046858,
+        "coincidence_ratio_to_r0": 0.9817757763549116,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.008715018228598567,
+          "0101": 0.26033423066328304,
+          "0110": 0.2603342306632831,
+          "1001": 0.2303842749232594,
+          "1010": 0.23038427492325947,
+          "1100": 0.009847970598316378
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.01822468421741305,
+        "single_click_fraction": 0.9936296877459532,
+        "single_click_mode_law": {
+          "0": 0.24221922434805124,
+          "1": 0.27371182740849737,
+          "2": 0.24203447412172574,
+          "3": 0.24203447412172568
+        },
+        "small_eta_limit_coincidence_ratio": 0.9817753157825869,
+        "small_eta_limit_success_fraction": 0.018562988826914942,
+        "success_fraction_given_two_clicks": 0.018562988826914945,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.0063671163338241,
+        "coincidence_ratio_to_r0": 0.9812832295325996,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.008955052032907484,
+          "0101": 0.26019861156384855,
+          "0110": 0.26019861156384855,
+          "1001": 0.23026425802110498,
+          "1010": 0.230264258021105,
+          "1100": 0.010119208797185454
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.018717243250316106,
+        "single_click_fraction": 0.9936328836661756,
+        "single_click_mode_law": {
+          "0": 0.24221900707675006,
+          "1": 0.2737116927945104,
+          "2": 0.24203465006436978,
+          "3": 0.24203465006436972
+        },
+        "small_eta_limit_coincidence_ratio": 0.9812827567496839,
+        "small_eta_limit_success_fraction": 0.01907426083009293,
+        "success_fraction_given_two_clicks": 0.019074260830092938,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.006360724493135465,
+        "coincidence_ratio_to_r0": 0.9802981358505065,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.00943584328389993,
+          "0101": 0.2599269645070378,
+          "0110": 0.25992696450703784,
+          "1001": 0.2300238623956087,
+          "1010": 0.23002386239560882,
+          "1100": 0.01066250291080692
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.019702361316122217,
+        "single_click_fraction": 0.9936392755068647,
+        "single_click_mode_law": {
+          "0": 0.24221857253832418,
+          "1": 0.2737114235691242,
+          "2": 0.24203500194627584,
+          "3": 0.24203500194627575
+        },
+        "small_eta_limit_coincidence_ratio": 0.9802976386838778,
+        "small_eta_limit_success_fraction": 0.02009834619470684,
+        "success_fraction_given_two_clicks": 0.02009834619470685,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.006244115470203695,
+        "coincidence_ratio_to_r0": 0.962326659813975,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.01837990175655871,
+          "0101": 0.25487357146998557,
+          "0110": 0.2548735714699856,
+          "1001": 0.22555183315927935,
+          "1010": 0.22555183315927946,
+          "1100": 0.020769288984911337
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.03767427342510433,
+        "single_click_fraction": 0.9937558845297964,
+        "single_click_mode_law": {
+          "0": 0.24221064605329665,
+          "1": 0.27370651258573137,
+          "2": 0.24204142068048604,
+          "3": 0.24204142068048595
+        },
+        "small_eta_limit_coincidence_ratio": 0.9623257265748957,
+        "small_eta_limit_success_fraction": 0.03914919074147003,
+        "success_fraction_given_two_clicks": 0.039149190741470045,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.0061218924048542945,
+        "coincidence_ratio_to_r0": 0.943489962319962,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.028120296051756467,
+          "0101": 0.24937024869319882,
+          "0110": 0.24937024869319888,
+          "1001": 0.22068163601168042,
+          "1010": 0.22068163601168056,
+          "1100": 0.031775934538484804
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.056511410137656495,
+        "single_click_fraction": 0.9938781075951455,
+        "single_click_mode_law": {
+          "0": 0.24220233995083915,
+          "1": 0.27370136640415316,
+          "2": 0.24204814682250392,
+          "3": 0.2420481468225038
+        },
+        "small_eta_limit_coincidence_ratio": 0.9434885898623435,
+        "small_eta_limit_success_fraction": 0.05989623059024127,
+        "success_fraction_given_two_clicks": 0.059896230590241274,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.006036336188585005,
+        "coincidence_ratio_to_r0": 0.9303042632050701,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.03517327263511849,
+          "0101": 0.24538531692359927,
+          "0110": 0.24538531692359933,
+          "1001": 0.21715514771999941,
+          "1010": 0.21715514771999955,
+          "1100": 0.039745798077683886
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.06969740583644302,
+        "single_click_fraction": 0.993963663811415,
+        "single_click_mode_law": {
+          "0": 0.242196526889749,
+          "1": 0.27369776482711416,
+          "2": 0.24205285414156846,
+          "3": 0.24205285414156838
+        },
+        "small_eta_limit_coincidence_ratio": 0.930302594163557,
+        "small_eta_limit_success_fraction": 0.07491907071280238,
+        "success_fraction_given_two_clicks": 0.07491907071280238,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.006024113867233945,
+        "coincidence_ratio_to_r0": 0.9284205911722473,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.03619719514478812,
+          "0101": 0.24480680070563596,
+          "0110": 0.24480680070563599,
+          "1001": 0.21664318646516462,
+          "1010": 0.21664318646516473,
+          "1100": 0.040902830513610565
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.07158111950769822,
+        "single_click_fraction": 0.9939758861327661,
+        "single_click_mode_law": {
+          "0": 0.24219569653381937,
+          "1": 0.2736972503665221,
+          "2": 0.24205352654982934,
+          "3": 0.24205352654982926
+        },
+        "small_eta_limit_coincidence_ratio": 0.9284188804923018,
+        "small_eta_limit_success_fraction": 0.07710002565839864,
+        "success_fraction_given_two_clicks": 0.07710002565839867,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.005999669220975953,
+        "coincidence_ratio_to_r0": 0.9246532465585802,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.03825755586497788,
+          "0101": 0.2436426968987287,
+          "0110": 0.2436426968987288,
+          "1001": 0.21561300610506975,
+          "1010": 0.21561300610506984,
+          "1100": 0.043231038127424994
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.07534854685020866,
+        "single_click_fraction": 0.994000330779024,
+        "single_click_mode_law": {
+          "0": 0.24219403588297939,
+          "1": 0.27369622148314326,
+          "2": 0.24205487131693873,
+          "3": 0.24205487131693862
+        },
+        "small_eta_limit_coincidence_ratio": 0.9246514531497914,
+        "small_eta_limit_success_fraction": 0.08148859399240285,
+        "success_fraction_given_two_clicks": 0.08148859399240287,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.00567072240946387,
+        "coincidence_ratio_to_r0": 0.8739568288050256,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.06771126337367984,
+          "0101": 0.22700135215631215,
+          "0110": 0.22700135215631215,
+          "1001": 0.20088615235071877,
+          "1010": 0.20088615235071886,
+          "1100": 0.07651372761225822
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.12604600679247926,
+        "single_click_fraction": 0.9943292775905364,
+        "single_click_mode_law": {
+          "0": 0.2421716967725468,
+          "1": 0.27368238092204167,
+          "2": 0.24207296115270577,
+          "3": 0.2420729611527057
+        },
+        "small_eta_limit_coincidence_ratio": 0.8739539932075208,
+        "small_eta_limit_success_fraction": 0.14422499098593808,
+        "success_fraction_given_two_clicks": 0.14422499098593805,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.005261801001388079,
+        "coincidence_ratio_to_r0": 0.8109349364909223,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.10946035437181617,
+          "0101": 0.20341311574236512,
+          "0110": 0.20341311574236517,
+          "1001": 0.18001160685165063,
+          "1010": 0.18001160685165063,
+          "1100": 0.12369020044015223
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.1890690101887189,
+        "single_click_fraction": 0.9947381989986118,
+        "single_click_mode_law": {
+          "0": 0.2421439471056179,
+          "1": 0.2736651881622028,
+          "2": 0.2420954323660897,
+          "3": 0.24209543236608963
+        },
+        "small_eta_limit_coincidence_ratio": 0.8109309898112811,
+        "small_eta_limit_success_fraction": 0.23315055481196845,
+        "success_fraction_given_two_clicks": 0.23315055481196845,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.004975555226304301,
+        "coincidence_ratio_to_r0": 0.7668194902060623,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.14276793586504188,
+          "0101": 0.18459433219869262,
+          "0110": 0.18459433219869265,
+          "1001": 0.16335781610503777,
+          "1010": 0.16335781610503783,
+          "1100": 0.1613277675274973
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.23318511256608665,
+        "single_click_fraction": 0.9950244447736957,
+        "single_click_mode_law": {
+          "0": 0.24212453585621746,
+          "1": 0.27365316160527253,
+          "2": 0.24211115126925506,
+          "3": 0.24211115126925495
+        },
+        "small_eta_limit_coincidence_ratio": 0.7668148874339134,
+        "small_eta_limit_success_fraction": 0.3040957033925392,
+        "success_fraction_given_two_clicks": 0.30409570339253916,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.004934662919649776,
+        "coincidence_ratio_to_r0": 0.7605172754147567,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.14784160976169622,
+          "0101": 0.18172770644708292,
+          "0110": 0.18172770644708292,
+          "1001": 0.1608209791567106,
+          "1010": 0.16082097915671062,
+          "1100": 0.1670610190307167
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.2394874129057106,
+        "single_click_fraction": 0.99506533708035,
+        "single_click_mode_law": {
+          "0": 0.24212176372865546,
+          "1": 0.27365144408831854,
+          "2": 0.24211339609151306,
+          "3": 0.24211339609151297
+        },
+        "small_eta_limit_coincidence_ratio": 0.7605125870942894,
+        "small_eta_limit_success_fraction": 0.31490262879241293,
+        "success_fraction_given_two_clicks": 0.31490262879241293,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.0048528782665373145,
+        "coincidence_ratio_to_r0": 0.7479128396977484,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.15824547961897129,
+          "0101": 0.17584951997772252,
+          "0110": 0.17584951997772255,
+          "1001": 0.1556190442280731,
+          "1010": 0.1556190442280731,
+          "1100": 0.17881739196943755
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.25209201358495853,
+        "single_click_fraction": 0.9951471217334624,
+        "single_click_mode_law": {
+          "0": 0.24211622015430245,
+          "1": 0.27364800947619355,
+          "2": 0.24211788518475208,
+          "3": 0.242117885184752
+        },
+        "small_eta_limit_coincidence_ratio": 0.7479079864150415,
+        "small_eta_limit_success_fraction": 0.3370628715884088,
+        "success_fraction_given_two_clicks": 0.3370628715884088,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.004993626350233862,
+        "coincidence_ratio_to_r0": 0.7696045643151501,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.14055225322830955,
+          "0101": 0.18584619288844634,
+          "0110": 0.1858461928884464,
+          "1001": 0.1644656574234039,
+          "1010": 0.164465657423404,
+          "1100": 0.15882404614798978
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.2304,
+        "single_click_fraction": 0.9950063736497662,
+        "single_click_mode_law": {
+          "0": 0.2421257609871393,
+          "1": 0.27365392065516536,
+          "2": 0.2421101591788477,
+          "3": 0.24211015917884762
+        },
+        "small_eta_limit_coincidence_ratio": 0.7696000000000001,
+        "small_eta_limit_success_fraction": 0.29937629937629934,
+        "success_fraction_given_two_clicks": 0.29937629937629934,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.0042461522530945536,
+        "coincidence_ratio_to_r0": 0.6544058216541544,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.24794242225971966,
+          "0101": 0.12517074738569964,
+          "0110": 0.12517074738569972,
+          "1001": 0.11077057290769889,
+          "1010": 0.11077057290769894,
+          "1100": 0.2801749371534832
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.3456,
+        "single_click_fraction": 0.9957538477469055,
+        "single_click_mode_law": {
+          "0": 0.24207512313907373,
+          "1": 0.27362254714849304,
+          "2": 0.24215116485621666,
+          "3": 0.24215116485621654
+        },
+        "small_eta_limit_coincidence_ratio": 0.6544,
+        "small_eta_limit_success_fraction": 0.5281173594132029,
+        "success_fraction_given_two_clicks": 0.5281173594132029,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.0037229177473942004,
+        "coincidence_ratio_to_r0": 0.573766295275631,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.34877418442613284,
+          "0101": 0.0682008017616762,
+          "0110": 0.06820080176167626,
+          "1001": 0.06035469182449226,
+          "1010": 0.06035469182449229,
+          "1100": 0.3941148284015301
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.42624,
+        "single_click_fraction": 0.9962770822526059,
+        "single_click_mode_law": {
+          "0": 0.24203972167744314,
+          "1": 0.27360061359414367,
+          "2": 0.24217983236420665,
+          "3": 0.2421798323642065
+        },
+        "small_eta_limit_coincidence_ratio": 0.57376,
+        "small_eta_limit_success_fraction": 0.7428890128276631,
+        "success_fraction_given_two_clicks": 0.7428890128276628,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.0036481697835400707,
+        "coincidence_ratio_to_r0": 0.5622463356069008,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.36553985266178746,
+          "0101": 0.058728199208531374,
+          "0110": 0.058728199208531444,
+          "1001": 0.05197185770666501,
+          "1010": 0.051971857706665035,
+          "1100": 0.41306003350781967
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.43776,
+        "single_click_fraction": 0.9963518302164599,
+        "single_click_mode_law": {
+          "0": 0.24203466734907203,
+          "1": 0.2735974821023657,
+          "2": 0.2421839252742812,
+          "3": 0.2421839252742811
+        },
+        "small_eta_limit_coincidence_ratio": 0.5622400000000001,
+        "small_eta_limit_success_fraction": 0.7785998861696072,
+        "success_fraction_given_two_clicks": 0.7785998861696072,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.0034986737228372877,
+        "coincidence_ratio_to_r0": 0.5392063957726744,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.40122037865173227,
+          "0101": 0.03856870202421253,
+          "0110": 0.03856870202421259,
+          "1001": 0.03413159471169256,
+          "1010": 0.03413159471169258,
+          "1100": 0.4533790278764574
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.4608,
+        "single_click_fraction": 0.9965013262771625,
+        "single_click_mode_law": {
+          "0": 0.24202456095810354,
+          "1": 0.2735912205226067,
+          "2": 0.24219210925964493,
+          "3": 0.24219210925964488
+        },
+        "small_eta_limit_coincidence_ratio": 0.5392,
+        "small_eta_limit_success_fraction": 0.8545994065281899,
+        "success_fraction_given_two_clicks": 0.8545994065281897,
+        "x": 1.0
+      }
+    ],
+    "declared_2.82pct_mode1_plus13pct": [
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.014758470284776115,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2652582159624412,
+          "0110": 0.2652582159624413,
+          "1001": 0.2347417840375587,
+          "1010": 0.2347417840375588,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9852415297152238,
+        "single_click_mode_law": {
+          "0": 0.24235211732655546,
+          "1": 0.2738578925790075,
+          "2": 0.24189499504721856,
+          "3": 0.24189499504721845
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.014758470284776115,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2652582159624412,
+          "0110": 0.2652582159624413,
+          "1001": 0.2347417840375587,
+          "1010": 0.2347417840375588,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9852415297152238,
+        "single_click_mode_law": {
+          "0": 0.24235211732655546,
+          "1": 0.2738578925790075,
+          "2": 0.24189499504721856,
+          "3": 0.24189499504721845
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.014758470284776115,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2652582159624412,
+          "0110": 0.2652582159624413,
+          "1001": 0.2347417840375587,
+          "1010": 0.2347417840375588,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9852415297152238,
+        "single_click_mode_law": {
+          "0": 0.24235211732655546,
+          "1": 0.2738578925790075,
+          "2": 0.24189499504721856,
+          "3": 0.24189499504721845
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.014758470284776115,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2652582159624412,
+          "0110": 0.2652582159624413,
+          "1001": 0.2347417840375587,
+          "1010": 0.2347417840375588,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9852415297152238,
+        "single_click_mode_law": {
+          "0": 0.24235211732655546,
+          "1": 0.2738578925790075,
+          "2": 0.24189499504721856,
+          "3": 0.24189499504721845
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.014758470284776115,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2652582159624412,
+          "0110": 0.2652582159624413,
+          "1001": 0.2347417840375587,
+          "1010": 0.2347417840375588,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9852415297152238,
+        "single_click_mode_law": {
+          "0": 0.24235211732655546,
+          "1": 0.2738578925790075,
+          "2": 0.24189499504721856,
+          "3": 0.24189499504721845
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.014613090356235299,
+        "coincidence_ratio_to_r0": 0.9901493904357567,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.004670982133951243,
+          "0101": 0.26261911105675884,
+          "0110": 0.2626191110567589,
+          "1001": 0.23240629297058304,
+          "1010": 0.2324062929705831,
+          "1100": 0.005278209811364904
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.009851180658061108,
+        "single_click_fraction": 0.9853869096437647,
+        "single_click_mode_law": {
+          "0": 0.24234213125459708,
+          "1": 0.27385169617927363,
+          "2": 0.2419030862830647,
+          "3": 0.24190308628306464
+        },
+        "small_eta_limit_coincidence_ratio": 0.9901488193419389,
+        "small_eta_limit_success_fraction": 0.009949191945316144,
+        "success_fraction_given_two_clicks": 0.00994919194531615,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.014540400329076154,
+        "coincidence_ratio_to_r0": 0.9852240813924389,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.007041501827559708,
+          "0101": 0.26127976742987,
+          "0110": 0.2612797674298701,
+          "1001": 0.23122103312377884,
+          "1010": 0.23122103312377892,
+          "1100": 0.007956897065142469
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.014776770987091663,
+        "single_click_fraction": 0.9854595996709237,
+        "single_click_mode_law": {
+          "0": 0.24233713931919587,
+          "1": 0.27384859866231986,
+          "2": 0.2419071310092422,
+          "3": 0.24190713100924213
+        },
+        "small_eta_limit_coincidence_ratio": 0.9852232290129084,
+        "small_eta_limit_success_fraction": 0.014998398892702172,
+        "success_fraction_given_two_clicks": 0.014998398892702177,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.014489517285118872,
+        "coincidence_ratio_to_r0": 0.9817763633718409,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.008715018228598567,
+          "0101": 0.2603342306632831,
+          "0110": 0.2603342306632831,
+          "1001": 0.23038427492325939,
+          "1010": 0.23038427492325947,
+          "1100": 0.009847970598316382
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.01822468421741305,
+        "single_click_fraction": 0.9855104827148812,
+        "single_click_mode_law": {
+          "0": 0.2423336454008589,
+          "1": 0.27384643067126757,
+          "2": 0.24190996196393683,
+          "3": 0.24190996196393677
+        },
+        "small_eta_limit_coincidence_ratio": 0.9817753157825869,
+        "small_eta_limit_success_fraction": 0.018562988826914942,
+        "success_fraction_given_two_clicks": 0.01856298882691495,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.014482248277162222,
+        "coincidence_ratio_to_r0": 0.981283832112409,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.008955052032907484,
+          "0101": 0.26019861156384855,
+          "0110": 0.2601986115638486,
+          "1001": 0.23026425802110498,
+          "1010": 0.230264258021105,
+          "1100": 0.010119208797185456
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.018717243250316106,
+        "single_click_fraction": 0.9855177517228378,
+        "single_click_mode_law": {
+          "0": 0.24233314629900476,
+          "1": 0.27384612097646377,
+          "2": 0.24191036636226573,
+          "3": 0.2419103663622657
+        },
+        "small_eta_limit_coincidence_ratio": 0.9812827567496839,
+        "small_eta_limit_success_fraction": 0.01907426083009293,
+        "success_fraction_given_two_clicks": 0.01907426083009294,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.01446771025999115,
+        "coincidence_ratio_to_r0": 0.9802987695083213,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.00943584328389993,
+          "0101": 0.2599269645070378,
+          "0110": 0.25992696450703784,
+          "1001": 0.23002386239560874,
+          "1010": 0.2300238623956088,
+          "1100": 0.01066250291080692
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.019702361316122217,
+        "single_click_fraction": 0.985532289740009,
+        "single_click_mode_law": {
+          "0": 0.2423321481172976,
+          "1": 0.2738455016005078,
+          "2": 0.24191117514109728,
+          "3": 0.24191117514109725
+        },
+        "small_eta_limit_coincidence_ratio": 0.9802976386838778,
+        "small_eta_limit_success_fraction": 0.02009834619470684,
+        "success_fraction_given_two_clicks": 0.02009834619470685,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.014202486967575225,
+        "coincidence_ratio_to_r0": 0.9623278492639982,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.018379901756558705,
+          "0101": 0.25487357146998557,
+          "0110": 0.2548735714699856,
+          "1001": 0.22555183315927935,
+          "1010": 0.2255518331592794,
+          "1100": 0.020769288984911337
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.03767427342510433,
+        "single_click_fraction": 0.9857975130324246,
+        "single_click_mode_law": {
+          "0": 0.2423139430275431,
+          "1": 0.27383420526559443,
+          "2": 0.24192592585343134,
+          "3": 0.24192592585343123
+        },
+        "small_eta_limit_coincidence_ratio": 0.9623257265748957,
+        "small_eta_limit_success_fraction": 0.03914919074147003,
+        "success_fraction_given_two_clicks": 0.039149190741470045,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.013924494389186663,
+        "coincidence_ratio_to_r0": 0.94349171157327,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.028120296051756463,
+          "0101": 0.24937024869319885,
+          "0110": 0.2493702486931989,
+          "1001": 0.22068163601168042,
+          "1010": 0.22068163601168053,
+          "1100": 0.031775934538484804
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.056511410137656495,
+        "single_click_fraction": 0.9860755056108134,
+        "single_click_mode_law": {
+          "0": 0.2422948719579427,
+          "1": 0.2738223715865371,
+          "2": 0.24194137822776016,
+          "3": 0.24194137822776007
+        },
+        "small_eta_limit_coincidence_ratio": 0.9434885898623435,
+        "small_eta_limit_success_fraction": 0.05989623059024127,
+        "success_fraction_given_two_clicks": 0.05989623059024127,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.013729899219463887,
+        "coincidence_ratio_to_r0": 0.9303063904683105,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0351732726351185,
+          "0101": 0.24538531692359927,
+          "0110": 0.24538531692359936,
+          "1001": 0.21715514771999944,
+          "1010": 0.21715514771999955,
+          "1100": 0.03974579807768389
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.06969740583644302,
+        "single_click_fraction": 0.9862701007805361,
+        "single_click_mode_law": {
+          "0": 0.24228152858095905,
+          "1": 0.2738140919648865,
+          "2": 0.24195218972707727,
+          "3": 0.24195218972707716
+        },
+        "small_eta_limit_coincidence_ratio": 0.930302594163557,
+        "small_eta_limit_success_fraction": 0.07491907071280238,
+        "success_fraction_given_two_clicks": 0.07491907071280239,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.01370209988497566,
+        "coincidence_ratio_to_r0": 0.9284227715056527,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.03619719514478811,
+          "0101": 0.24480680070563599,
+          "0110": 0.244806800705636,
+          "1001": 0.2166431864651646,
+          "1010": 0.21664318646516473,
+          "1100": 0.04090283051361056
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.07158111950769822,
+        "single_click_fraction": 0.9862979001150243,
+        "single_click_mode_law": {
+          "0": 0.24227962281238274,
+          "1": 0.2738129094274535,
+          "2": 0.24195373388008196,
+          "3": 0.24195373388008184
+        },
+        "small_eta_limit_coincidence_ratio": 0.9284188804923018,
+        "small_eta_limit_success_fraction": 0.07710002565839864,
+        "success_fraction_given_two_clicks": 0.07710002565839867,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.013646501197603309,
+        "coincidence_ratio_to_r0": 0.9246555323338732,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.03825755586497787,
+          "0101": 0.24364269689872872,
+          "0110": 0.2436426968987288,
+          "1001": 0.21561300610506973,
+          "1010": 0.21561300610506984,
+          "1100": 0.043231038127425
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.07534854685020866,
+        "single_click_fraction": 0.9863534988023966,
+        "single_click_mode_law": {
+          "0": 0.2422758115962415,
+          "1": 0.27381054455177645,
+          "2": 0.2419568219259911,
+          "3": 0.24195682192599097
+        },
+        "small_eta_limit_coincidence_ratio": 0.9246514531497914,
+        "small_eta_limit_success_fraction": 0.08148859399240285,
+        "success_fraction_given_two_clicks": 0.08148859399240288,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.012898319226677444,
+        "coincidence_ratio_to_r0": 0.873960442904609,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.06771126337367984,
+          "0101": 0.22700135215631215,
+          "0110": 0.2270013521563122,
+          "1001": 0.20088615235071874,
+          "1010": 0.20088615235071883,
+          "1100": 0.07651372761225822
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.12604600679247926,
+        "single_click_fraction": 0.9871016807733227,
+        "single_click_mode_law": {
+          "0": 0.24222456647836302,
+          "1": 0.27377874674017316,
+          "2": 0.24199834339073192,
+          "3": 0.24199834339073184
+        },
+        "small_eta_limit_coincidence_ratio": 0.8739539932075208,
+        "small_eta_limit_success_fraction": 0.14422499098593808,
+        "success_fraction_given_two_clicks": 0.14422499098593805,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.011968233401787112,
+        "coincidence_ratio_to_r0": 0.8109399667344094,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.10946035437181616,
+          "0101": 0.20341311574236512,
+          "0110": 0.20341311574236515,
+          "1001": 0.1800116068516506,
+          "1010": 0.18001160685165066,
+          "1100": 0.12369020044015228
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.1890690101887189,
+        "single_click_fraction": 0.9880317665982128,
+        "single_click_mode_law": {
+          "0": 0.24216097045434123,
+          "1": 0.2737392851392582,
+          "2": 0.24204987220320032,
+          "3": 0.24204987220320026
+        },
+        "small_eta_limit_coincidence_ratio": 0.8109309898112811,
+        "small_eta_limit_success_fraction": 0.23315055481196845,
+        "success_fraction_given_two_clicks": 0.23315055481196845,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.011317169240291195,
+        "coincidence_ratio_to_r0": 0.7668253566878985,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.14276793586504188,
+          "0101": 0.1845943321986926,
+          "0110": 0.18459433219869265,
+          "1001": 0.16335781610503775,
+          "1010": 0.16335781610503777,
+          "1100": 0.1613277675274973
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.23318511256608665,
+        "single_click_fraction": 0.9886828307597088,
+        "single_click_mode_law": {
+          "0": 0.24211652415283044,
+          "1": 0.273711706021863,
+          "2": 0.24208588491265326,
+          "3": 0.24208588491265323
+        },
+        "small_eta_limit_coincidence_ratio": 0.7668148874339134,
+        "small_eta_limit_success_fraction": 0.3040957033925392,
+        "success_fraction_given_two_clicks": 0.3040957033925392,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.011224159799801877,
+        "coincidence_ratio_to_r0": 0.7605232509347527,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.1478416097616962,
+          "0101": 0.18172770644708294,
+          "0110": 0.18172770644708294,
+          "1001": 0.16082097915671056,
+          "1010": 0.1608209791567106,
+          "1100": 0.1670610190307167
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.2394874129057106,
+        "single_click_fraction": 0.9887758402001982,
+        "single_click_mode_law": {
+          "0": 0.24211017944056107,
+          "1": 0.27370776910116174,
+          "2": 0.2420910257291386,
+          "3": 0.24209102572913854
+        },
+        "small_eta_limit_coincidence_ratio": 0.7605125870942894,
+        "small_eta_limit_success_fraction": 0.31490262879241293,
+        "success_fraction_given_two_clicks": 0.3149026287924129,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.011038140712901478,
+        "coincidence_ratio_to_r0": 0.7479190254756762,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.15824547961897129,
+          "0101": 0.17584951997772255,
+          "0110": 0.17584951997772255,
+          "1001": 0.15561904422807304,
+          "1010": 0.15561904422807307,
+          "1100": 0.17881739196943755
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.25209201358495853,
+        "single_click_fraction": 0.9889618592870987,
+        "single_click_mode_law": {
+          "0": 0.24209749358220972,
+          "1": 0.2736998974725934,
+          "2": 0.24210130447259845,
+          "3": 0.24210130447259842
+        },
+        "small_eta_limit_coincidence_ratio": 0.7479079864150415,
+        "small_eta_limit_success_fraction": 0.3370628715884088,
+        "success_fraction_given_two_clicks": 0.3370628715884088,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.011358271950362916,
+        "coincidence_ratio_to_r0": 0.769610381780514,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.14055225322830955,
+          "0101": 0.18584619288844637,
+          "0110": 0.18584619288844645,
+          "1001": 0.1644656574234039,
+          "1010": 0.16446565742340397,
+          "1100": 0.15882404614798978
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.2304,
+        "single_click_fraction": 0.988641728049637,
+        "single_click_mode_law": {
+          "0": 0.24211932838693573,
+          "1": 0.2737134460609431,
+          "2": 0.2420836127760606,
+          "3": 0.24208361277606055
+        },
+        "small_eta_limit_coincidence_ratio": 0.7696000000000001,
+        "small_eta_limit_success_fraction": 0.29937629937629934,
+        "success_fraction_given_two_clicks": 0.29937629937629934,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.00965813838182682,
+        "coincidence_ratio_to_r0": 0.6544132417158119,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.24794242225971963,
+          "0101": 0.12517074738569967,
+          "0110": 0.12517074738569972,
+          "1001": 0.11077057290769886,
+          "1010": 0.11077057290769893,
+          "1100": 0.2801749371534832
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.3456,
+        "single_click_fraction": 0.9903418616181733,
+        "single_click_mode_law": {
+          "0": 0.24200353101392674,
+          "1": 0.2736415933029921,
+          "2": 0.24217743784154064,
+          "3": 0.24217743784154055
+        },
+        "small_eta_limit_coincidence_ratio": 0.6544,
+        "small_eta_limit_success_fraction": 0.5281173594132029,
+        "success_fraction_given_two_clicks": 0.5281173594132028,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.008468031237650298,
+        "coincidence_ratio_to_r0": 0.5737743190353117,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.34877418442613284,
+          "0101": 0.06820080176167621,
+          "0110": 0.06820080176167626,
+          "1001": 0.06035469182449226,
+          "1010": 0.06035469182449229,
+          "1100": 0.3941148284015301
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.42624,
+        "single_click_fraction": 0.9915319687623497,
+        "single_click_mode_law": {
+          "0": 0.24192270820448697,
+          "1": 0.27359144240912736,
+          "2": 0.24224292469319286,
+          "3": 0.24224292469319275
+        },
+        "small_eta_limit_coincidence_ratio": 0.57376,
+        "small_eta_limit_success_fraction": 0.7428890128276631,
+        "success_fraction_given_two_clicks": 0.742889012827663,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.008298015013936545,
+        "coincidence_ratio_to_r0": 0.5622544107769923,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.3655398526617874,
+          "0101": 0.05872819920853137,
+          "0110": 0.058728199208531444,
+          "1001": 0.05197185770666501,
+          "1010": 0.05197185770666503,
+          "1100": 0.4130600335078197
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.43776,
+        "single_click_fraction": 0.9917019849860633,
+        "single_click_mode_law": {
+          "0": 0.2419111778621806,
+          "1": 0.27358428778313454,
+          "2": 0.24225226717734252,
+          "3": 0.24225226717734238
+        },
+        "small_eta_limit_coincidence_ratio": 0.5622400000000001,
+        "small_eta_limit_success_fraction": 0.7785998861696072,
+        "success_fraction_given_two_clicks": 0.7785998861696071,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.00795798187845229,
+        "coincidence_ratio_to_r0": 0.539214547639211,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.40122037865173227,
+          "0101": 0.03856870202421254,
+          "0110": 0.03856870202421259,
+          "1001": 0.03413159471169255,
+          "1010": 0.03413159471169258,
+          "1100": 0.45337902787645745
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.4608,
+        "single_click_fraction": 0.9920420181215477,
+        "single_click_mode_law": {
+          "0": 0.24188812898736922,
+          "1": 0.27356998585918035,
+          "2": 0.2422709425767252,
+          "3": 0.24227094257672516
+        },
+        "small_eta_limit_coincidence_ratio": 0.5392,
+        "small_eta_limit_success_fraction": 0.8545994065281899,
+        "success_fraction_given_two_clicks": 0.8545994065281897,
+        "x": 1.0
+      }
+    ],
+    "declared_2.82pct_uniform": [
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.014301653311694897,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25000000000000006,
+          "1001": 0.25000000000000006,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9856983466883051,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.014301653311694897,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25000000000000006,
+          "1001": 0.25000000000000006,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9856983466883051,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.014301653311694897,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25000000000000006,
+          "1001": 0.25000000000000006,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9856983466883051,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.014301653311694897,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25000000000000006,
+          "1001": 0.25000000000000006,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9856983466883051,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 0.014301653311694897,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25000000000000006,
+          "1001": 0.25000000000000006,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.9856983466883051,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.014160765141212436,
+        "coincidence_ratio_to_r0": 0.9901488193419392,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.004974595972658075,
+          "0101": 0.24751270201367093,
+          "0110": 0.24751270201367098,
+          "1001": 0.24751270201367098,
+          "1010": 0.24751270201367104,
+          "1100": 0.004974595972658075
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.009851180658061108,
+        "single_click_fraction": 0.9858392348587878,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.9901488193419389,
+        "small_eta_limit_success_fraction": 0.009949191945316144,
+        "success_fraction_given_two_clicks": 0.00994919194531615,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.014090321055971201,
+        "coincidence_ratio_to_r0": 0.9852232290129084,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.007499199446351088,
+          "0101": 0.24625040027682438,
+          "0110": 0.24625040027682443,
+          "1001": 0.24625040027682443,
+          "1010": 0.24625040027682452,
+          "1100": 0.007499199446351088
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.014776770987091663,
+        "single_click_fraction": 0.9859096789440287,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "small_eta_limit_coincidence_ratio": 0.9852232290129084,
+        "small_eta_limit_success_fraction": 0.014998398892702172,
+        "success_fraction_given_two_clicks": 0.014998398892702176,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.014041010196302342,
+        "coincidence_ratio_to_r0": 0.9817753157825873,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.009281494413457474,
+          "0101": 0.2453592527932712,
+          "0110": 0.24535925279327128,
+          "1001": 0.24535925279327128,
+          "1010": 0.24535925279327134,
+          "1100": 0.009281494413457474
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.01822468421741305,
+        "single_click_fraction": 0.9859589898036979,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.9817753157825869,
+        "small_eta_limit_success_fraction": 0.018562988826914942,
+        "success_fraction_given_two_clicks": 0.01856298882691495,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.014033965787778213,
+        "coincidence_ratio_to_r0": 0.9812827567496838,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.009537130415046469,
+          "0101": 0.24523143479247675,
+          "0110": 0.24523143479247678,
+          "1001": 0.24523143479247678,
+          "1010": 0.2452314347924768,
+          "1100": 0.009537130415046469
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.018717243250316106,
+        "single_click_fraction": 0.9859660342122216,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.9812827567496839,
+        "small_eta_limit_success_fraction": 0.01907426083009293,
+        "success_fraction_given_two_clicks": 0.019074260830092938,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.014019876970729967,
+        "coincidence_ratio_to_r0": 0.9802976386838778,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.010049173097353425,
+          "0101": 0.24497541345132323,
+          "0110": 0.2449754134513233,
+          "1001": 0.2449754134513233,
+          "1010": 0.24497541345132332,
+          "1100": 0.010049173097353425
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.019702361316122217,
+        "single_click_fraction": 0.9859801230292699,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25,
+          "3": 0.25
+        },
+        "small_eta_limit_coincidence_ratio": 0.9802976386838778,
+        "small_eta_limit_success_fraction": 0.02009834619470684,
+        "success_fraction_given_two_clicks": 0.02009834619470685,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.013762848914399054,
+        "coincidence_ratio_to_r0": 0.9623257265748957,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.01957459537073502,
+          "0101": 0.24021270231463243,
+          "0110": 0.2402127023146325,
+          "1001": 0.2402127023146325,
+          "1010": 0.24021270231463254,
+          "1100": 0.01957459537073502
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.03767427342510433,
+        "single_click_fraction": 0.986237151085601,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.9623257265748957,
+        "small_eta_limit_success_fraction": 0.03914919074147003,
+        "success_fraction_given_two_clicks": 0.03914919074147004,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.013493446715751133,
+        "coincidence_ratio_to_r0": 0.9434885898623435,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.029948115295120637,
+          "0101": 0.23502594235243962,
+          "0110": 0.23502594235243965,
+          "1001": 0.23502594235243965,
+          "1010": 0.2350259423524398,
+          "1100": 0.029948115295120637
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.056511410137656495,
+        "single_click_fraction": 0.9865065532842487,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999994,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.9434885898623435,
+        "small_eta_limit_success_fraction": 0.05989623059024127,
+        "success_fraction_given_two_clicks": 0.059896230590241274,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.013304865176697588,
+        "coincidence_ratio_to_r0": 0.930302594163557,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.037459535356401195,
+          "0101": 0.23127023232179933,
+          "0110": 0.2312702323217994,
+          "1001": 0.2312702323217994,
+          "1010": 0.2312702323217995,
+          "1100": 0.037459535356401195
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.06969740583644302,
+        "single_click_fraction": 0.9866951348233023,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999994,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.930302594163557,
+        "small_eta_limit_success_fraction": 0.07491907071280238,
+        "success_fraction_given_two_clicks": 0.07491907071280239,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.013277924956832795,
+        "coincidence_ratio_to_r0": 0.9284188804923017,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.038550012829199336,
+          "0101": 0.23072499358540027,
+          "0110": 0.23072499358540027,
+          "1001": 0.23072499358540027,
+          "1010": 0.2307249935854004,
+          "1100": 0.038550012829199336
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.07158111950769822,
+        "single_click_fraction": 0.9867220750431671,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999994
+        },
+        "small_eta_limit_coincidence_ratio": 0.9284188804923018,
+        "small_eta_limit_success_fraction": 0.07710002565839864,
+        "success_fraction_given_two_clicks": 0.07710002565839867,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.013224044517103213,
+        "coincidence_ratio_to_r0": 0.9246514531497915,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.04074429699620143,
+          "0101": 0.22962785150189918,
+          "0110": 0.2296278515018993,
+          "1001": 0.2296278515018993,
+          "1010": 0.22962785150189935,
+          "1100": 0.04074429699620143
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.07534854685020866,
+        "single_click_fraction": 0.9867759554828969,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999994,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999994
+        },
+        "small_eta_limit_coincidence_ratio": 0.9246514531497914,
+        "small_eta_limit_success_fraction": 0.08148859399240285,
+        "success_fraction_given_two_clicks": 0.08148859399240287,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.012498987021225316,
+        "coincidence_ratio_to_r0": 0.8739539932075207,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.07211249549296904,
+          "0101": 0.21394375225351545,
+          "0110": 0.21394375225351547,
+          "1001": 0.21394375225351547,
+          "1010": 0.21394375225351558,
+          "1100": 0.07211249549296904
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.12604600679247926,
+        "single_click_fraction": 0.9875010129787747,
+        "single_click_mode_law": {
+          "0": 0.25,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.8739539932075208,
+        "small_eta_limit_success_fraction": 0.14422499098593808,
+        "success_fraction_given_two_clicks": 0.14422499098593808,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.01159765387599053,
+        "coincidence_ratio_to_r0": 0.8109309898112812,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.11657527740598421,
+          "0101": 0.1917123612970079,
+          "0110": 0.1917123612970079,
+          "1001": 0.1917123612970079,
+          "1010": 0.19171236129700792,
+          "1100": 0.11657527740598421
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.1890690101887189,
+        "single_click_fraction": 0.9884023461240095,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.8109309898112811,
+        "small_eta_limit_success_fraction": 0.23315055481196845,
+        "success_fraction_given_two_clicks": 0.23315055481196842,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.010966720674326174,
+        "coincidence_ratio_to_r0": 0.7668148874339132,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.15204785169626958,
+          "0101": 0.17397607415186517,
+          "0110": 0.1739760741518652,
+          "1001": 0.1739760741518652,
+          "1010": 0.17397607415186522,
+          "1100": 0.15204785169626958
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.23318511256608665,
+        "single_click_fraction": 0.9890332793256738,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.7668148874339134,
+        "small_eta_limit_success_fraction": 0.3040957033925392,
+        "success_fraction_given_two_clicks": 0.30409570339253916,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.010876587359802695,
+        "coincidence_ratio_to_r0": 0.7605125870942891,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.1574513143962065,
+          "0101": 0.17127434280189677,
+          "0110": 0.17127434280189677,
+          "1001": 0.17127434280189677,
+          "1010": 0.17127434280189682,
+          "1100": 0.1574513143962065
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.2394874129057106,
+        "single_click_fraction": 0.9891234126401971,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "small_eta_limit_coincidence_ratio": 0.7605125870942894,
+        "small_eta_limit_success_fraction": 0.31490262879241293,
+        "success_fraction_given_two_clicks": 0.314902628792413,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.010696320730755743,
+        "coincidence_ratio_to_r0": 0.7479079864150417,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.1685314357942044,
+          "0101": 0.16573428210289776,
+          "0110": 0.16573428210289778,
+          "1001": 0.16573428210289778,
+          "1010": 0.16573428210289778,
+          "1100": 0.1685314357942044
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.25209201358495853,
+        "single_click_fraction": 0.9893036792692445,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.7479079864150415,
+        "small_eta_limit_success_fraction": 0.3370628715884088,
+        "success_fraction_given_two_clicks": 0.3370628715884088,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.011006552388680393,
+        "coincidence_ratio_to_r0": 0.7696000000000001,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.14968814968814967,
+          "0101": 0.1751559251559251,
+          "0110": 0.17515592515592518,
+          "1001": 0.17515592515592518,
+          "1010": 0.17515592515592524,
+          "1100": 0.14968814968814967
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.2304,
+        "single_click_fraction": 0.9889934476113196,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.7696000000000001,
+        "small_eta_limit_success_fraction": 0.29937629937629934,
+        "success_fraction_given_two_clicks": 0.29937629937629934,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.009359001927173139,
+        "coincidence_ratio_to_r0": 0.6543999999999999,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.2640586797066014,
+          "0101": 0.11797066014669924,
+          "0110": 0.11797066014669928,
+          "1001": 0.11797066014669928,
+          "1010": 0.11797066014669935,
+          "1100": 0.2640586797066014
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.3456,
+        "single_click_fraction": 0.9906409980728269,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999994,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999994
+        },
+        "small_eta_limit_coincidence_ratio": 0.6544,
+        "small_eta_limit_success_fraction": 0.5281173594132029,
+        "success_fraction_given_two_clicks": 0.5281173594132028,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.008205716604118063,
+        "coincidence_ratio_to_r0": 0.5737599999999999,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.37144450641383153,
+          "0101": 0.06427774679308422,
+          "0110": 0.06427774679308426,
+          "1001": 0.06427774679308426,
+          "1010": 0.0642777467930843,
+          "1100": 0.37144450641383153
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.42624,
+        "single_click_fraction": 0.9917942833958819,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999994,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999994
+        },
+        "small_eta_limit_coincidence_ratio": 0.57376,
+        "small_eta_limit_success_fraction": 0.7428890128276631,
+        "success_fraction_given_two_clicks": 0.7428890128276631,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.008040961557967337,
+        "coincidence_ratio_to_r0": 0.5622399999999999,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.38929994308480353,
+          "0101": 0.05535002845759816,
+          "0110": 0.05535002845759823,
+          "1001": 0.05535002845759823,
+          "1010": 0.05535002845759825,
+          "1100": 0.38929994308480353
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.43776,
+        "single_click_fraction": 0.9919590384420325,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999994,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999994
+        },
+        "small_eta_limit_coincidence_ratio": 0.5622400000000001,
+        "small_eta_limit_success_fraction": 0.7785998861696072,
+        "success_fraction_given_two_clicks": 0.7785998861696071,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.007711451465665888,
+        "coincidence_ratio_to_r0": 0.5392,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.4272997032640949,
+          "0101": 0.036350148367952514,
+          "0110": 0.03635014836795258,
+          "1001": 0.03635014836795258,
+          "1010": 0.036350148367952605,
+          "1100": 0.4272997032640949
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.4608,
+        "single_click_fraction": 0.9922885485343341,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.5392,
+        "small_eta_limit_success_fraction": 0.8545994065281899,
+        "success_fraction_given_two_clicks": 0.8545994065281898,
+        "x": 1.0
+      }
+    ],
+    "lossless_uniform": [
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 1.0,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.0,
+        "single_click_mode_law": null,
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 1.0,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.0,
+        "single_click_mode_law": null,
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 1.0,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.0,
+        "single_click_mode_law": null,
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 1.0,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.0,
+        "single_click_mode_law": null,
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.0,
+        "circuit_id": "p40_r0",
+        "coincidence_fraction": 1.0,
+        "coincidence_ratio_to_r0": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "r": "0",
+        "sealed_P40_collision_eta1": 0.0,
+        "single_click_fraction": 0.0,
+        "single_click_mode_law": null,
+        "small_eta_limit_coincidence_ratio": 1.0,
+        "small_eta_limit_success_fraction": 0.0,
+        "success_fraction_given_two_clicks": 0.0,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.990148819341939,
+        "coincidence_ratio_to_r0": 0.990148819341939,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.004974595972658074,
+          "0101": 0.2475127020136709,
+          "0110": 0.24751270201367095,
+          "1001": 0.24751270201367095,
+          "1010": 0.247512702013671,
+          "1100": 0.004974595972658074
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.009851180658061108,
+        "single_click_fraction": 0.009851180658061114,
+        "single_click_mode_law": {
+          "0": 0.25,
+          "1": 0.24999999999999994,
+          "2": 0.25,
+          "3": 0.24999999999999994
+        },
+        "small_eta_limit_coincidence_ratio": 0.9901488193419389,
+        "small_eta_limit_success_fraction": 0.009949191945316144,
+        "success_fraction_given_two_clicks": 0.009949191945316148,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.9852232290129084,
+        "coincidence_ratio_to_r0": 0.9852232290129084,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.007499199446351089,
+          "0101": 0.2462504002768244,
+          "0110": 0.24625040027682446,
+          "1001": 0.24625040027682446,
+          "1010": 0.24625040027682452,
+          "1100": 0.007499199446351089
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.014776770987091663,
+        "single_click_fraction": 0.01477677098709167,
+        "single_click_mode_law": {
+          "0": 0.25,
+          "1": 0.24999999999999997,
+          "2": 0.25,
+          "3": 0.24999999999999997
+        },
+        "small_eta_limit_coincidence_ratio": 0.9852232290129084,
+        "small_eta_limit_success_fraction": 0.014998398892702172,
+        "success_fraction_given_two_clicks": 0.014998398892702177,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.9817753157825871,
+        "coincidence_ratio_to_r0": 0.9817753157825871,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.009281494413457473,
+          "0101": 0.2453592527932712,
+          "0110": 0.24535925279327125,
+          "1001": 0.24535925279327125,
+          "1010": 0.2453592527932713,
+          "1100": 0.009281494413457473
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.01822468421741305,
+        "single_click_fraction": 0.018224684217413058,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "small_eta_limit_coincidence_ratio": 0.9817753157825869,
+        "small_eta_limit_success_fraction": 0.018562988826914942,
+        "success_fraction_given_two_clicks": 0.018562988826914945,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.9812827567496838,
+        "coincidence_ratio_to_r0": 0.9812827567496838,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.00953713041504647,
+          "0101": 0.24523143479247672,
+          "0110": 0.24523143479247678,
+          "1001": 0.24523143479247678,
+          "1010": 0.24523143479247683,
+          "1100": 0.00953713041504647
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.018717243250316106,
+        "single_click_fraction": 0.01871724325031611,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "small_eta_limit_coincidence_ratio": 0.9812827567496839,
+        "small_eta_limit_success_fraction": 0.01907426083009293,
+        "success_fraction_given_two_clicks": 0.01907426083009294,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.019702361316122217,
+        "circuit_id": "p40_r1_20",
+        "coincidence_fraction": 0.9802976386838778,
+        "coincidence_ratio_to_r0": 0.9802976386838778,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.010049173097353424,
+          "0101": 0.24497541345132323,
+          "0110": 0.2449754134513233,
+          "1001": 0.2449754134513233,
+          "1010": 0.24497541345132334,
+          "1100": 0.010049173097353424
+        },
+        "r": "1/20",
+        "sealed_P40_collision_eta1": 0.019702361316122217,
+        "single_click_fraction": 0.01970236131612222,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "small_eta_limit_coincidence_ratio": 0.9802976386838778,
+        "small_eta_limit_success_fraction": 0.02009834619470684,
+        "success_fraction_given_two_clicks": 0.020098346194706847,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.9623257265748956,
+        "coincidence_ratio_to_r0": 0.9623257265748956,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.019574595370735023,
+          "0101": 0.2402127023146324,
+          "0110": 0.24021270231463246,
+          "1001": 0.24021270231463246,
+          "1010": 0.24021270231463257,
+          "1100": 0.019574595370735023
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.03767427342510433,
+        "single_click_fraction": 0.037674273425104335,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999986,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999986
+        },
+        "small_eta_limit_coincidence_ratio": 0.9623257265748957,
+        "small_eta_limit_success_fraction": 0.03914919074147003,
+        "success_fraction_given_two_clicks": 0.039149190741470045,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.9434885898623434,
+        "coincidence_ratio_to_r0": 0.9434885898623434,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.029948115295120637,
+          "0101": 0.2350259423524396,
+          "0110": 0.23502594235243965,
+          "1001": 0.23502594235243965,
+          "1010": 0.2350259423524398,
+          "1100": 0.029948115295120637
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.056511410137656495,
+        "single_click_fraction": 0.056511410137656495,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.2499999999999999,
+          "2": 0.2500000000000001,
+          "3": 0.2499999999999999
+        },
+        "small_eta_limit_coincidence_ratio": 0.9434885898623435,
+        "small_eta_limit_success_fraction": 0.05989623059024127,
+        "success_fraction_given_two_clicks": 0.059896230590241274,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.9303025941635571,
+        "coincidence_ratio_to_r0": 0.9303025941635571,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.03745953535640119,
+          "0101": 0.23127023232179933,
+          "0110": 0.23127023232179938,
+          "1001": 0.23127023232179938,
+          "1010": 0.2312702323217995,
+          "1100": 0.03745953535640119
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.06969740583644302,
+        "single_click_fraction": 0.06969740583644303,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.2499999999999999,
+          "2": 0.2500000000000001,
+          "3": 0.2499999999999999
+        },
+        "small_eta_limit_coincidence_ratio": 0.930302594163557,
+        "small_eta_limit_success_fraction": 0.07491907071280238,
+        "success_fraction_given_two_clicks": 0.07491907071280238,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.9284188804923018,
+        "coincidence_ratio_to_r0": 0.9284188804923018,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.038550012829199336,
+          "0101": 0.23072499358540027,
+          "0110": 0.23072499358540033,
+          "1001": 0.23072499358540033,
+          "1010": 0.23072499358540044,
+          "1100": 0.038550012829199336
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.07158111950769822,
+        "single_click_fraction": 0.07158111950769824,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999986,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999986
+        },
+        "small_eta_limit_coincidence_ratio": 0.9284188804923018,
+        "small_eta_limit_success_fraction": 0.07710002565839864,
+        "success_fraction_given_two_clicks": 0.07710002565839867,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.07534854685020866,
+        "circuit_id": "p40_r1_10",
+        "coincidence_fraction": 0.9246514531497911,
+        "coincidence_ratio_to_r0": 0.9246514531497911,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.04074429699620145,
+          "0101": 0.22962785150189924,
+          "0110": 0.2296278515018993,
+          "1001": 0.2296278515018993,
+          "1010": 0.22962785150189938,
+          "1100": 0.04074429699620145
+        },
+        "r": "1/10",
+        "sealed_P40_collision_eta1": 0.07534854685020866,
+        "single_click_fraction": 0.07534854685020867,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999986,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999986
+        },
+        "small_eta_limit_coincidence_ratio": 0.9246514531497914,
+        "small_eta_limit_success_fraction": 0.08148859399240285,
+        "success_fraction_given_two_clicks": 0.0814885939924029,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.8739539932075207,
+        "coincidence_ratio_to_r0": 0.8739539932075207,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.07211249549296904,
+          "0101": 0.21394375225351545,
+          "0110": 0.21394375225351547,
+          "1001": 0.21394375225351547,
+          "1010": 0.21394375225351556,
+          "1100": 0.07211249549296904
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.12604600679247926,
+        "single_click_fraction": 0.1260460067924793,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.2499999999999999,
+          "2": 0.25000000000000006,
+          "3": 0.2499999999999999
+        },
+        "small_eta_limit_coincidence_ratio": 0.8739539932075208,
+        "small_eta_limit_success_fraction": 0.14422499098593808,
+        "success_fraction_given_two_clicks": 0.14422499098593808,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.8109309898112811,
+        "coincidence_ratio_to_r0": 0.8109309898112811,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.11657527740598422,
+          "0101": 0.19171236129700786,
+          "0110": 0.1917123612970079,
+          "1001": 0.1917123612970079,
+          "1010": 0.19171236129700792,
+          "1100": 0.11657527740598422
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.1890690101887189,
+        "single_click_fraction": 0.1890690101887189,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999992,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999992
+        },
+        "small_eta_limit_coincidence_ratio": 0.8109309898112811,
+        "small_eta_limit_success_fraction": 0.23315055481196845,
+        "success_fraction_given_two_clicks": 0.23315055481196845,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.7668148874339134,
+        "coincidence_ratio_to_r0": 0.7668148874339134,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.15204785169626958,
+          "0101": 0.17397607415186517,
+          "0110": 0.1739760741518652,
+          "1001": 0.1739760741518652,
+          "1010": 0.17397607415186522,
+          "1100": 0.15204785169626958
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.23318511256608665,
+        "single_click_fraction": 0.23318511256608665,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999992,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999992
+        },
+        "small_eta_limit_coincidence_ratio": 0.7668148874339134,
+        "small_eta_limit_success_fraction": 0.3040957033925392,
+        "success_fraction_given_two_clicks": 0.30409570339253916,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.7605125870942894,
+        "coincidence_ratio_to_r0": 0.7605125870942894,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.15745131439620647,
+          "0101": 0.17127434280189677,
+          "0110": 0.17127434280189677,
+          "1001": 0.17127434280189677,
+          "1010": 0.1712743428018968,
+          "1100": 0.15745131439620647
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.2394874129057106,
+        "single_click_fraction": 0.23948741290571063,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999992,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999992
+        },
+        "small_eta_limit_coincidence_ratio": 0.7605125870942894,
+        "small_eta_limit_success_fraction": 0.31490262879241293,
+        "success_fraction_given_two_clicks": 0.31490262879241293,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.25209201358495853,
+        "circuit_id": "p40_r1_5",
+        "coincidence_fraction": 0.7479079864150415,
+        "coincidence_ratio_to_r0": 0.7479079864150415,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.1685314357942044,
+          "0101": 0.16573428210289776,
+          "0110": 0.16573428210289778,
+          "1001": 0.16573428210289778,
+          "1010": 0.1657342821028978,
+          "1100": 0.1685314357942044
+        },
+        "r": "1/5",
+        "sealed_P40_collision_eta1": 0.25209201358495853,
+        "single_click_fraction": 0.2520920135849586,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.2499999999999999,
+          "2": 0.25000000000000006,
+          "3": 0.2499999999999999
+        },
+        "small_eta_limit_coincidence_ratio": 0.7479079864150415,
+        "small_eta_limit_success_fraction": 0.3370628715884088,
+        "success_fraction_given_two_clicks": 0.3370628715884088,
+        "x": 1.0
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.7696,
+        "coincidence_ratio_to_r0": 0.7696,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.14968814968814967,
+          "0101": 0.1751559251559251,
+          "0110": 0.17515592515592518,
+          "1001": 0.17515592515592518,
+          "1010": 0.17515592515592524,
+          "1100": 0.14968814968814967
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.2304,
+        "single_click_fraction": 0.23039999999999994,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999994,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999994
+        },
+        "small_eta_limit_coincidence_ratio": 0.7696000000000001,
+        "small_eta_limit_success_fraction": 0.29937629937629934,
+        "success_fraction_given_two_clicks": 0.29937629937629934,
+        "x": 0.0
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.6544000000000001,
+        "coincidence_ratio_to_r0": 0.6544000000000001,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.2640586797066014,
+          "0101": 0.11797066014669921,
+          "0110": 0.11797066014669928,
+          "1001": 0.11797066014669928,
+          "1010": 0.11797066014669934,
+          "1100": 0.2640586797066014
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.3456,
+        "single_click_fraction": 0.34559999999999996,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "small_eta_limit_coincidence_ratio": 0.6544,
+        "small_eta_limit_success_fraction": 0.5281173594132029,
+        "success_fraction_given_two_clicks": 0.5281173594132028,
+        "x": 0.5
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.57376,
+        "coincidence_ratio_to_r0": 0.57376,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.3714445064138315,
+          "0101": 0.06427774679308422,
+          "0110": 0.06427774679308426,
+          "1001": 0.06427774679308426,
+          "1010": 0.06427774679308429,
+          "1100": 0.3714445064138315
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.42624,
+        "single_click_fraction": 0.42623999999999995,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.2499999999999999,
+          "2": 0.25000000000000006,
+          "3": 0.2499999999999999
+        },
+        "small_eta_limit_coincidence_ratio": 0.57376,
+        "small_eta_limit_success_fraction": 0.7428890128276631,
+        "success_fraction_given_two_clicks": 0.742889012827663,
+        "x": 0.85
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.5622400000000001,
+        "coincidence_ratio_to_r0": 0.5622400000000001,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.38929994308480353,
+          "0101": 0.05535002845759815,
+          "0110": 0.055350028457598226,
+          "1001": 0.055350028457598226,
+          "1010": 0.055350028457598247,
+          "1100": 0.38929994308480353
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.43776,
+        "single_click_fraction": 0.4377599999999999,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "small_eta_limit_coincidence_ratio": 0.5622400000000001,
+        "small_eta_limit_success_fraction": 0.7785998861696072,
+        "success_fraction_given_two_clicks": 0.7785998861696071,
+        "x": 0.9
+      },
+      {
+        "M_ideal": 0.4608,
+        "circuit_id": "p40_r1_3",
+        "coincidence_fraction": 0.5392,
+        "coincidence_ratio_to_r0": 0.5392,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.4272997032640949,
+          "0101": 0.03635014836795253,
+          "0110": 0.03635014836795258,
+          "1001": 0.03635014836795258,
+          "1010": 0.036350148367952605,
+          "1100": 0.4272997032640949
+        },
+        "r": "1/3",
+        "sealed_P40_collision_eta1": 0.4608,
+        "single_click_fraction": 0.4607999999999999,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999994,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999994
+        },
+        "small_eta_limit_coincidence_ratio": 0.5392,
+        "small_eta_limit_success_fraction": 0.8545994065281899,
+        "success_fraction_given_two_clicks": 0.8545994065281898,
+        "x": 1.0
+      }
+    ]
+  },
+  "provenance": {
+    "adapter_sha256": "7416462a633ddec8340d1e027c0b9bb4a21a327908a05ccd86de3fc290a1b816",
+    "created_utc": "2026-12-01T11:05:44.148054+00:00",
+    "credential_values_recorded": false,
+    "git_commit": "f4e492dbdbf95124e013d7f3723c54ecf3fcddf3",
+    "git_commit_source": "git",
+    "p40_campaign_module_sha256": "37edbbb29d0a8de18122d4e4d7a7d29be6328c293078b532d9e8f136160e18f2",
+    "p40_threshold_module_sha256": "df3025b0b70358341fdb8aef306ed70ef3e8ec427832838f727d2a4991441d7b",
+    "packages": {
+      "myqlm": null,
+      "numpy": "2.4.6",
+      "perceval-interop": null,
+      "perceval-quandela": "1.3.0",
+      "qlmaas": null
+    },
+    "python": "3.12.3",
+    "threshold_module_sha256": "b1cc81ee07e8e0ebbb3f19fdabae4afe20780f53942e6c429256b7939dee3dac"
+  },
+  "schema": "pbp.lucy-p40-threshold-predictions.v1",
+  "sealed_cells_mapped_to_clicks": [
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.0,
+        "0010": 0.0,
+        "0011": 0.0,
+        "0100": 0.0,
+        "0101": 0.2499999999999999,
+        "0110": 0.25,
+        "1000": 0.0,
+        "1001": 0.25,
+        "1010": 0.2500000000000001,
+        "1100": 0.0
+      },
+      "cell_id": "r=0;eta=1;x=0",
+      "circuit_id": "p40_r0",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "single_click_fraction": 0.0,
+        "single_click_mode_law": null,
+        "success_fraction_given_two_clicks": 0.0
+      },
+      "sealed_predictions": {
+        "collision_probability": "0",
+        "path_success_probability": "0",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.0,
+        "0010": 0.0,
+        "0011": 0.0,
+        "0100": 0.0,
+        "0101": 0.2499999999999999,
+        "0110": 0.25,
+        "1000": 0.0,
+        "1001": 0.25,
+        "1010": 0.2500000000000001,
+        "1100": 0.0
+      },
+      "cell_id": "r=0;eta=1;x=1/2",
+      "circuit_id": "p40_r0",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "single_click_fraction": 0.0,
+        "single_click_mode_law": null,
+        "success_fraction_given_two_clicks": 0.0
+      },
+      "sealed_predictions": {
+        "collision_probability": "0",
+        "path_success_probability": "0",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.0,
+        "0010": 0.0,
+        "0011": 0.0,
+        "0100": 0.0,
+        "0101": 0.2499999999999999,
+        "0110": 0.25,
+        "1000": 0.0,
+        "1001": 0.25,
+        "1010": 0.2500000000000001,
+        "1100": 0.0
+      },
+      "cell_id": "r=0;eta=1;x=1",
+      "circuit_id": "p40_r0",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 1.0,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "single_click_fraction": 0.0,
+        "single_click_mode_law": null,
+        "success_fraction_given_two_clicks": 0.0
+      },
+      "sealed_predictions": {
+        "collision_probability": "0",
+        "path_success_probability": "0",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999995,
+        "0001": 0.044999999999999984,
+        "0010": 0.045,
+        "0011": 0.0,
+        "0100": 0.044999999999999984,
+        "0101": 0.20249999999999993,
+        "0110": 0.2025,
+        "1000": 0.045,
+        "1001": 0.2025,
+        "1010": 0.2025000000000001,
+        "1100": 0.0
+      },
+      "cell_id": "r=0;eta=9/10;x=0",
+      "circuit_id": "p40_r0",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.8181818181818182,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "single_click_fraction": 0.1818181818181818,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.0
+      },
+      "sealed_predictions": {
+        "collision_probability": "0",
+        "path_success_probability": "0",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999995,
+        "0001": 0.044999999999999984,
+        "0010": 0.045,
+        "0011": 0.0,
+        "0100": 0.044999999999999984,
+        "0101": 0.20249999999999993,
+        "0110": 0.2025,
+        "1000": 0.045,
+        "1001": 0.2025,
+        "1010": 0.2025000000000001,
+        "1100": 0.0
+      },
+      "cell_id": "r=0;eta=9/10;x=1/2",
+      "circuit_id": "p40_r0",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.8181818181818182,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "single_click_fraction": 0.1818181818181818,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.0
+      },
+      "sealed_predictions": {
+        "collision_probability": "0",
+        "path_success_probability": "0",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999995,
+        "0001": 0.044999999999999984,
+        "0010": 0.045,
+        "0011": 0.0,
+        "0100": 0.044999999999999984,
+        "0101": 0.20249999999999993,
+        "0110": 0.2025,
+        "1000": 0.045,
+        "1001": 0.2025,
+        "1010": 0.2025000000000001,
+        "1100": 0.0
+      },
+      "cell_id": "r=0;eta=9/10;x=1",
+      "circuit_id": "p40_r0",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.8181818181818182,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.2499999999999999,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "single_click_fraction": 0.1818181818181818,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.0
+      },
+      "sealed_predictions": {
+        "collision_probability": "0",
+        "path_success_probability": "0",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.25,
+        "0001": 0.12499999999999997,
+        "0010": 0.12500000000000003,
+        "0011": 0.0,
+        "0100": 0.12499999999999997,
+        "0101": 0.06249999999999997,
+        "0110": 0.0625,
+        "1000": 0.12500000000000003,
+        "1001": 0.0625,
+        "1010": 0.06250000000000003,
+        "1100": 0.0
+      },
+      "cell_id": "r=0;eta=1/2;x=0",
+      "circuit_id": "p40_r0",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.3333333333333333,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.24999999999999992,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "single_click_fraction": 0.6666666666666667,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "success_fraction_given_two_clicks": 0.0
+      },
+      "sealed_predictions": {
+        "collision_probability": "0",
+        "path_success_probability": "0",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.25,
+        "0001": 0.12499999999999997,
+        "0010": 0.12500000000000003,
+        "0011": 0.0,
+        "0100": 0.12499999999999997,
+        "0101": 0.06249999999999997,
+        "0110": 0.0625,
+        "1000": 0.12500000000000003,
+        "1001": 0.0625,
+        "1010": 0.06250000000000003,
+        "1100": 0.0
+      },
+      "cell_id": "r=0;eta=1/2;x=1/2",
+      "circuit_id": "p40_r0",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.3333333333333333,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.24999999999999992,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "single_click_fraction": 0.6666666666666667,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "success_fraction_given_two_clicks": 0.0
+      },
+      "sealed_predictions": {
+        "collision_probability": "0",
+        "path_success_probability": "0",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.25,
+        "0001": 0.12499999999999997,
+        "0010": 0.12500000000000003,
+        "0011": 0.0,
+        "0100": 0.12499999999999997,
+        "0101": 0.06249999999999997,
+        "0110": 0.0625,
+        "1000": 0.12500000000000003,
+        "1001": 0.0625,
+        "1010": 0.06250000000000003,
+        "1100": 0.0
+      },
+      "cell_id": "r=0;eta=1/2;x=1",
+      "circuit_id": "p40_r0",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.3333333333333333,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.0,
+          "0101": 0.24999999999999992,
+          "0110": 0.25,
+          "1001": 0.25,
+          "1010": 0.2500000000000001,
+          "1100": 0.0
+        },
+        "single_click_fraction": 0.6666666666666667,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "success_fraction_given_two_clicks": 0.0
+      },
+      "sealed_predictions": {
+        "collision_probability": "0",
+        "path_success_probability": "0",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.002462795164515277,
+        "0010": 0.0024627951645152775,
+        "0011": 0.004925590329030555,
+        "0100": 0.002462795164515277,
+        "0101": 0.24507440967096933,
+        "0110": 0.24507440967096938,
+        "1000": 0.0024627951645152775,
+        "1001": 0.24507440967096938,
+        "1010": 0.24507440967096944,
+        "1100": 0.004925590329030555
+      },
+      "cell_id": "r=1/20;eta=1;x=0",
+      "circuit_id": "p40_r1_20",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.9901488193419387,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.004974595972658074,
+          "0101": 0.2475127020136709,
+          "0110": 0.24751270201367095,
+          "1001": 0.24751270201367095,
+          "1010": 0.247512702013671,
+          "1100": 0.004974595972658074
+        },
+        "single_click_fraction": 0.00985118065806111,
+        "single_click_mode_law": {
+          "0": 0.25,
+          "1": 0.24999999999999994,
+          "2": 0.25,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.009949191945316148
+      },
+      "sealed_predictions": {
+        "collision_probability": "254721600/25856961601",
+        "path_success_probability": "254721600/25856961601",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.003694192746772916,
+        "0010": 0.0036941927467729167,
+        "0011": 0.007388385493545833,
+        "0100": 0.003694192746772916,
+        "0101": 0.24261161450645408,
+        "0110": 0.24261161450645413,
+        "1000": 0.0036941927467729167,
+        "1001": 0.24261161450645413,
+        "1010": 0.2426116145064542,
+        "1100": 0.007388385493545833
+      },
+      "cell_id": "r=1/20;eta=1;x=1/2",
+      "circuit_id": "p40_r1_20",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.9852232290129082,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.007499199446351089,
+          "0101": 0.2462504002768244,
+          "0110": 0.24625040027682446,
+          "1001": 0.24625040027682446,
+          "1010": 0.24625040027682452,
+          "1100": 0.007499199446351089
+        },
+        "single_click_fraction": 0.014776770987091665,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.014998398892702177
+      },
+      "sealed_predictions": {
+        "collision_probability": "382082400/25856961601",
+        "path_success_probability": "382082400/25856961601",
+        "tv_to_same_unitary_distinguishable": "254721600/25856961601"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.004925590329030554,
+        "0010": 0.004925590329030555,
+        "0011": 0.00985118065806111,
+        "0100": 0.004925590329030554,
+        "0101": 0.24014881934193877,
+        "0110": 0.24014881934193882,
+        "1000": 0.004925590329030555,
+        "1001": 0.24014881934193882,
+        "1010": 0.24014881934193888,
+        "1100": 0.00985118065806111
+      },
+      "cell_id": "r=1/20;eta=1;x=1",
+      "circuit_id": "p40_r1_20",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.9802976386838775,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.010049173097353425,
+          "0101": 0.24497541345132323,
+          "0110": 0.2449754134513233,
+          "1001": 0.2449754134513233,
+          "1010": 0.24497541345132334,
+          "1100": 0.010049173097353425
+        },
+        "single_click_fraction": 0.01970236131612222,
+        "single_click_mode_law": {
+          "0": 0.25,
+          "1": 0.24999999999999994,
+          "2": 0.25,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.02009834619470685
+      },
+      "sealed_predictions": {
+        "collision_probability": "509443200/25856961601",
+        "path_success_probability": "509443200/25856961601",
+        "tv_to_same_unitary_distinguishable": "509443200/25856961601"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999992,
+        "0001": 0.04699486408325735,
+        "0010": 0.04699486408325736,
+        "0011": 0.00398972816651475,
+        "0100": 0.04699486408325735,
+        "0101": 0.19851027183348516,
+        "0110": 0.1985102718334852,
+        "1000": 0.04699486408325736,
+        "1001": 0.1985102718334852,
+        "1010": 0.19851027183348527,
+        "1100": 0.00398972816651475
+      },
+      "cell_id": "r=1/20;eta=9/10;x=0",
+      "circuit_id": "p40_r1_20",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.8101217612797681,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.004974595972658073,
+          "0101": 0.2475127020136709,
+          "0110": 0.24751270201367095,
+          "1001": 0.24751270201367095,
+          "1010": 0.247512702013671,
+          "1100": 0.004974595972658073
+        },
+        "single_click_fraction": 0.18987823872023174,
+        "single_click_mode_law": {
+          "0": 0.25,
+          "1": 0.24999999999999997,
+          "2": 0.25,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.009949191945316146
+      },
+      "sealed_predictions": {
+        "collision_probability": "206324496/25856961601",
+        "path_success_probability": "206324496/25856961601",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999993,
+        "0001": 0.047992296124886036,
+        "0010": 0.04799229612488605,
+        "0011": 0.005984592249772124,
+        "0100": 0.04799229612488605,
+        "0101": 0.19651540775022783,
+        "0110": 0.19651540775022786,
+        "1000": 0.04799229612488606,
+        "1001": 0.19651540775022786,
+        "1010": 0.1965154077502279,
+        "1100": 0.005984592249772124
+      },
+      "cell_id": "r=1/20;eta=9/10;x=1/2",
+      "circuit_id": "p40_r1_20",
+      "max_abs_error_model_vs_archived_click_map": 5.551115123125783e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.8060917328287431,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.007499199446351088,
+          "0101": 0.24625040027682443,
+          "0110": 0.24625040027682446,
+          "1001": 0.24625040027682446,
+          "1010": 0.24625040027682452,
+          "1100": 0.007499199446351088
+        },
+        "single_click_fraction": 0.19390826717125675,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25000000000000006,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "success_fraction_given_two_clicks": 0.014998398892702176
+      },
+      "sealed_predictions": {
+        "collision_probability": "309486744/25856961601",
+        "path_success_probability": "309486744/25856961601",
+        "tv_to_same_unitary_distinguishable": "206324496/25856961601"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.00999999999999999,
+        "0001": 0.04898972816651472,
+        "0010": 0.048989728166514736,
+        "0011": 0.0079794563330295,
+        "0100": 0.04898972816651472,
+        "0101": 0.1945205436669704,
+        "0110": 0.19452054366697047,
+        "1000": 0.048989728166514736,
+        "1001": 0.19452054366697047,
+        "1010": 0.1945205436669705,
+        "1100": 0.0079794563330295
+      },
+      "cell_id": "r=1/20;eta=9/10;x=1",
+      "circuit_id": "p40_r1_20",
+      "max_abs_error_model_vs_archived_click_map": 1.734723475976807e-18,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.802061704377718,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.010049173097353424,
+          "0101": 0.24497541345132323,
+          "0110": 0.24497541345132332,
+          "1001": 0.24497541345132332,
+          "1010": 0.24497541345132334,
+          "1100": 0.010049173097353424
+        },
+        "single_click_fraction": 0.19793829562228174,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.020098346194706847
+      },
+      "sealed_predictions": {
+        "collision_probability": "412648992/25856961601",
+        "path_success_probability": "412648992/25856961601",
+        "tv_to_same_unitary_distinguishable": "412648992/25856961601"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.24999999999999992,
+        "0001": 0.12561569879112877,
+        "0010": 0.1256156987911288,
+        "0011": 0.0012313975822576388,
+        "0100": 0.12561569879112877,
+        "0101": 0.06126860241774233,
+        "0110": 0.061268602417742346,
+        "1000": 0.1256156987911288,
+        "1001": 0.061268602417742346,
+        "1010": 0.06126860241774236,
+        "1100": 0.0012313975822576388
+      },
+      "cell_id": "r=1/20;eta=1/2;x=0",
+      "circuit_id": "p40_r1_20",
+      "max_abs_error_model_vs_archived_click_map": 5.551115123125783e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.33004960644731285,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.004974595972658074,
+          "0101": 0.2475127020136709,
+          "0110": 0.24751270201367093,
+          "1001": 0.24751270201367093,
+          "1010": 0.247512702013671,
+          "1100": 0.004974595972658074
+        },
+        "single_click_fraction": 0.6699503935526867,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "success_fraction_given_two_clicks": 0.009949191945316148
+      },
+      "sealed_predictions": {
+        "collision_probability": "63680400/25856961601",
+        "path_success_probability": "63680400/25856961601",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.24999999999999997,
+        "0001": 0.12592354818669318,
+        "0010": 0.1259235481866932,
+        "0011": 0.0018470963733864581,
+        "0100": 0.1259235481866932,
+        "0101": 0.06065290362661352,
+        "0110": 0.06065290362661353,
+        "1000": 0.12592354818669324,
+        "1001": 0.06065290362661353,
+        "1010": 0.06065290362661355,
+        "1100": 0.0018470963733864581
+      },
+      "cell_id": "r=1/20;eta=1/2;x=1/2",
+      "circuit_id": "p40_r1_20",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.32840774300430275,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.007499199446351088,
+          "0101": 0.24625040027682438,
+          "0110": 0.24625040027682446,
+          "1001": 0.24625040027682446,
+          "1010": 0.2462504002768245,
+          "1100": 0.007499199446351088
+        },
+        "single_click_fraction": 0.6715922569956971,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.014998398892702176
+      },
+      "sealed_predictions": {
+        "collision_probability": "95520600/25856961601",
+        "path_success_probability": "95520600/25856961601",
+        "tv_to_same_unitary_distinguishable": "63680400/25856961601"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.24999999999999992,
+        "0001": 0.1262313975822576,
+        "0010": 0.12623139758225763,
+        "0011": 0.0024627951645152775,
+        "0100": 0.1262313975822576,
+        "0101": 0.06003720483548469,
+        "0110": 0.060037204835484706,
+        "1000": 0.12623139758225763,
+        "1001": 0.060037204835484706,
+        "1010": 0.06003720483548472,
+        "1100": 0.0024627951645152775
+      },
+      "cell_id": "r=1/20;eta=1/2;x=1",
+      "circuit_id": "p40_r1_20",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.32676587956129244,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.010049173097353425,
+          "0101": 0.24497541345132323,
+          "0110": 0.24497541345132332,
+          "1001": 0.24497541345132332,
+          "1010": 0.24497541345132334,
+          "1100": 0.010049173097353425
+        },
+        "single_click_fraction": 0.6732341204387071,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "success_fraction_given_two_clicks": 0.02009834619470685
+      },
+      "sealed_predictions": {
+        "collision_probability": "127360800/25856961601",
+        "path_success_probability": "127360800/25856961601",
+        "tv_to_same_unitary_distinguishable": "127360800/25856961601"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.00941856835627608,
+        "0010": 0.009418568356276089,
+        "0011": 0.01883713671255217,
+        "0100": 0.00941856835627608,
+        "0101": 0.23116286328744778,
+        "0110": 0.23116286328744784,
+        "1000": 0.009418568356276089,
+        "1001": 0.23116286328744784,
+        "1010": 0.23116286328744795,
+        "1100": 0.01883713671255217
+      },
+      "cell_id": "r=1/10;eta=1;x=0",
+      "circuit_id": "p40_r1_10",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.9623257265748958,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.019574595370735023,
+          "0101": 0.2402127023146324,
+          "0110": 0.24021270231463246,
+          "1001": 0.24021270231463246,
+          "1010": 0.24021270231463257,
+          "1100": 0.019574595370735023
+        },
+        "single_click_fraction": 0.037674273425104335,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999992,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999992
+        },
+        "success_fraction_given_two_clicks": 0.039149190741470045
+      },
+      "sealed_predictions": {
+        "collision_probability": "3920400/104060401",
+        "path_success_probability": "3920400/104060401",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.014127852534414122,
+        "0010": 0.014127852534414134,
+        "0011": 0.02825570506882826,
+        "0100": 0.014127852534414122,
+        "0101": 0.2217442949311717,
+        "0110": 0.22174429493117176,
+        "1000": 0.014127852534414134,
+        "1001": 0.22174429493117176,
+        "1010": 0.22174429493117187,
+        "1100": 0.02825570506882826
+      },
+      "cell_id": "r=1/10;eta=1;x=1/2",
+      "circuit_id": "p40_r1_10",
+      "max_abs_error_model_vs_archived_click_map": 6.938893903907228e-18,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.9434885898623436,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.029948115295120644,
+          "0101": 0.2350259423524396,
+          "0110": 0.23502594235243965,
+          "1001": 0.23502594235243965,
+          "1010": 0.2350259423524398,
+          "1100": 0.029948115295120644
+        },
+        "single_click_fraction": 0.05651141013765651,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999992,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999992
+        },
+        "success_fraction_given_two_clicks": 0.05989623059024129
+      },
+      "sealed_predictions": {
+        "collision_probability": "5880600/104060401",
+        "path_success_probability": "5880600/104060401",
+        "tv_to_same_unitary_distinguishable": "3920400/104060401"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.01883713671255216,
+        "0010": 0.018837136712552178,
+        "0011": 0.03767427342510434,
+        "0100": 0.01883713671255216,
+        "0101": 0.21232572657489562,
+        "0110": 0.21232572657489568,
+        "1000": 0.018837136712552178,
+        "1001": 0.21232572657489568,
+        "1010": 0.2123257265748958,
+        "1100": 0.03767427342510434
+      },
+      "cell_id": "r=1/10;eta=1;x=1",
+      "circuit_id": "p40_r1_10",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.9246514531497915,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.04074429699620143,
+          "0101": 0.2296278515018992,
+          "0110": 0.22962785150189927,
+          "1001": 0.22962785150189927,
+          "1010": 0.22962785150189938,
+          "1100": 0.04074429699620143
+        },
+        "single_click_fraction": 0.07534854685020867,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999992,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999992
+        },
+        "success_fraction_given_two_clicks": 0.08148859399240287
+      },
+      "sealed_predictions": {
+        "collision_probability": "7840800/104060401",
+        "path_success_probability": "7840800/104060401",
+        "tv_to_same_unitary_distinguishable": "7840800/104060401"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999997,
+        "0001": 0.05262904036858362,
+        "0010": 0.05262904036858364,
+        "0011": 0.01525808073716726,
+        "0100": 0.05262904036858361,
+        "0101": 0.1872419192628327,
+        "0110": 0.18724191926283276,
+        "1000": 0.05262904036858364,
+        "1001": 0.18724191926283276,
+        "1010": 0.18724191926283285,
+        "1100": 0.01525808073716726
+      },
+      "cell_id": "r=1/10;eta=9/10;x=0",
+      "circuit_id": "p40_r1_10",
+      "max_abs_error_model_vs_archived_click_map": 6.938893903907228e-18,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.7873574126521875,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.019574595370735023,
+          "0101": 0.2402127023146324,
+          "0110": 0.2402127023146325,
+          "1001": 0.2402127023146325,
+          "1010": 0.2402127023146326,
+          "1100": 0.019574595370735023
+        },
+        "single_click_fraction": 0.21264258734781263,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999994,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.039149190741470045
+      },
+      "sealed_predictions": {
+        "collision_probability": "3175524/104060401",
+        "path_success_probability": "3175524/104060401",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999997,
+        "0001": 0.05644356055287543,
+        "0010": 0.05644356055287546,
+        "0011": 0.022887121105750894,
+        "0100": 0.05644356055287542,
+        "0101": 0.1796128788942491,
+        "0110": 0.17961287889424915,
+        "1000": 0.05644356055287546,
+        "1001": 0.17961287889424915,
+        "1010": 0.17961287889424923,
+        "1100": 0.022887121105750894
+      },
+      "cell_id": "r=1/10;eta=9/10;x=1/2",
+      "circuit_id": "p40_r1_10",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.7719452098873721,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.029948115295120644,
+          "0101": 0.2350259423524396,
+          "0110": 0.23502594235243965,
+          "1001": 0.23502594235243965,
+          "1010": 0.23502594235243976,
+          "1100": 0.029948115295120644
+        },
+        "single_click_fraction": 0.22805479011262805,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.05989623059024129
+      },
+      "sealed_predictions": {
+        "collision_probability": "4763286/104060401",
+        "path_success_probability": "4763286/104060401",
+        "tv_to_same_unitary_distinguishable": "3175524/104060401"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999998,
+        "0001": 0.06025808073716724,
+        "0010": 0.06025808073716728,
+        "0011": 0.03051616147433452,
+        "0100": 0.060258080737167236,
+        "0101": 0.17198383852566546,
+        "0110": 0.1719838385256655,
+        "1000": 0.06025808073716727,
+        "1001": 0.1719838385256655,
+        "1010": 0.1719838385256656,
+        "1100": 0.03051616147433452
+      },
+      "cell_id": "r=1/10;eta=9/10;x=1",
+      "circuit_id": "p40_r1_10",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.7565330071225567,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.04074429699620144,
+          "0101": 0.2296278515018992,
+          "0110": 0.22962785150189927,
+          "1001": 0.22962785150189927,
+          "1010": 0.22962785150189938,
+          "1100": 0.04074429699620144
+        },
+        "single_click_fraction": 0.24346699287744347,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.08148859399240288
+      },
+      "sealed_predictions": {
+        "collision_probability": "6351048/104060401",
+        "path_success_probability": "6351048/104060401",
+        "tv_to_same_unitary_distinguishable": "6351048/104060401"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.25,
+        "0001": 0.127354642089069,
+        "0010": 0.12735464208906905,
+        "0011": 0.004709284178138043,
+        "0100": 0.127354642089069,
+        "0101": 0.057790715821861946,
+        "0110": 0.05779071582186196,
+        "1000": 0.12735464208906905,
+        "1001": 0.05779071582186196,
+        "1010": 0.05779071582186199,
+        "1100": 0.004709284178138043
+      },
+      "cell_id": "r=1/10;eta=1/2;x=0",
+      "circuit_id": "p40_r1_10",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.3207752421916319,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.019574595370735023,
+          "0101": 0.24021270231463243,
+          "0110": 0.24021270231463251,
+          "1001": 0.24021270231463251,
+          "1010": 0.2402127023146326,
+          "1100": 0.019574595370735023
+        },
+        "single_click_fraction": 0.6792247578083681,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.039149190741470045
+      },
+      "sealed_predictions": {
+        "collision_probability": "980100/104060401",
+        "path_success_probability": "980100/104060401",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.25000000000000006,
+        "0001": 0.12853196313360352,
+        "0010": 0.12853196313360357,
+        "0011": 0.007063926267207065,
+        "0100": 0.12853196313360352,
+        "0101": 0.055436073732792926,
+        "0110": 0.05543607373279294,
+        "1000": 0.1285319631336036,
+        "1001": 0.05543607373279294,
+        "1010": 0.05543607373279297,
+        "1100": 0.007063926267207065
+      },
+      "cell_id": "r=1/10;eta=1/2;x=1/2",
+      "circuit_id": "p40_r1_10",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.3144961966207812,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.029948115295120644,
+          "0101": 0.2350259423524396,
+          "0110": 0.23502594235243965,
+          "1001": 0.23502594235243965,
+          "1010": 0.2350259423524398,
+          "1100": 0.029948115295120644
+        },
+        "single_click_fraction": 0.6855038033792189,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.05989623059024129
+      },
+      "sealed_predictions": {
+        "collision_probability": "1470150/104060401",
+        "path_success_probability": "1470150/104060401",
+        "tv_to_same_unitary_distinguishable": "980100/104060401"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.25000000000000006,
+        "0001": 0.12970928417813804,
+        "0010": 0.1297092841781381,
+        "0011": 0.009418568356276085,
+        "0100": 0.12970928417813804,
+        "0101": 0.053081431643723906,
+        "0110": 0.05308143164372392,
+        "1000": 0.1297092841781381,
+        "1001": 0.05308143164372392,
+        "1010": 0.05308143164372395,
+        "1100": 0.009418568356276085
+      },
+      "cell_id": "r=1/10;eta=1/2;x=1",
+      "circuit_id": "p40_r1_10",
+      "max_abs_error_model_vs_archived_click_map": 5.551115123125783e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.30821715104993047,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.04074429699620144,
+          "0101": 0.22962785150189924,
+          "0110": 0.22962785150189927,
+          "1001": 0.22962785150189927,
+          "1010": 0.2296278515018994,
+          "1100": 0.04074429699620144
+        },
+        "single_click_fraction": 0.6917828489500697,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.08148859399240288
+      },
+      "sealed_predictions": {
+        "collision_probability": "1960200/104060401",
+        "path_success_probability": "1960200/104060401",
+        "tv_to_same_unitary_distinguishable": "1960200/104060401"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.0315115016981198,
+        "0010": 0.03151150169811982,
+        "0011": 0.06302300339623962,
+        "0100": 0.0315115016981198,
+        "0101": 0.1869769966037603,
+        "0110": 0.18697699660376033,
+        "1000": 0.03151150169811982,
+        "1001": 0.18697699660376033,
+        "1010": 0.18697699660376038,
+        "1100": 0.06302300339623962
+      },
+      "cell_id": "r=1/5;eta=1;x=0",
+      "circuit_id": "p40_r1_5",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.8739539932075205,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.07211249549296904,
+          "0101": 0.21394375225351545,
+          "0110": 0.21394375225351547,
+          "1001": 0.21394375225351547,
+          "1010": 0.21394375225351556,
+          "1100": 0.07211249549296904
+        },
+        "single_click_fraction": 0.12604600679247924,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999994,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.14422499098593808
+      },
+      "sealed_predictions": {
+        "collision_probability": "3600/28561",
+        "path_success_probability": "3600/28561",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.0472672525471797,
+        "0010": 0.047267252547179735,
+        "0011": 0.09453450509435943,
+        "0100": 0.0472672525471797,
+        "0101": 0.1554654949056405,
+        "0110": 0.1554654949056405,
+        "1000": 0.047267252547179735,
+        "1001": 0.1554654949056405,
+        "1010": 0.15546549490564054,
+        "1100": 0.09453450509435943
+      },
+      "cell_id": "r=1/5;eta=1;x=1/2",
+      "circuit_id": "p40_r1_5",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.8109309898112809,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.11657527740598422,
+          "0101": 0.19171236129700786,
+          "0110": 0.19171236129700786,
+          "1001": 0.19171236129700786,
+          "1010": 0.19171236129700794,
+          "1100": 0.11657527740598422
+        },
+        "single_click_fraction": 0.18906901018871886,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999992,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999992
+        },
+        "success_fraction_given_two_clicks": 0.23315055481196845
+      },
+      "sealed_predictions": {
+        "collision_probability": "5400/28561",
+        "path_success_probability": "5400/28561",
+        "tv_to_same_unitary_distinguishable": "3600/28561"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.0630230033962396,
+        "0010": 0.06302300339623965,
+        "0011": 0.12604600679247924,
+        "0100": 0.0630230033962396,
+        "0101": 0.12395399320752068,
+        "0110": 0.12395399320752071,
+        "1000": 0.06302300339623965,
+        "1001": 0.12395399320752071,
+        "1010": 0.12395399320752072,
+        "1100": 0.12604600679247924
+      },
+      "cell_id": "r=1/5;eta=1;x=1",
+      "circuit_id": "p40_r1_5",
+      "max_abs_error_model_vs_archived_click_map": 1.3877787807814457e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.7479079864150413,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.1685314357942044,
+          "0101": 0.16573428210289776,
+          "0110": 0.16573428210289778,
+          "1001": 0.16573428210289778,
+          "1010": 0.1657342821028978,
+          "1100": 0.1685314357942044
+        },
+        "single_click_fraction": 0.2520920135849585,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999994,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.3370628715884088
+      },
+      "sealed_predictions": {
+        "collision_probability": "7200/28561",
+        "path_success_probability": "7200/28561",
+        "tv_to_same_unitary_distinguishable": "7200/28561"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999995,
+        "0001": 0.07052431637547703,
+        "0010": 0.07052431637547704,
+        "0011": 0.051048632750954094,
+        "0100": 0.07052431637547701,
+        "0101": 0.15145136724904584,
+        "0110": 0.15145136724904587,
+        "1000": 0.07052431637547704,
+        "1001": 0.15145136724904587,
+        "1010": 0.15145136724904593,
+        "1100": 0.051048632750954094
+      },
+      "cell_id": "r=1/5;eta=9/10;x=0",
+      "circuit_id": "p40_r1_5",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.7150532671697896,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.07211249549296904,
+          "0101": 0.21394375225351545,
+          "0110": 0.2139437522535155,
+          "1001": 0.2139437522535155,
+          "1010": 0.21394375225351556,
+          "1100": 0.07211249549296904
+        },
+        "single_click_fraction": 0.2849467328302102,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999994,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "success_fraction_given_two_clicks": 0.14422499098593808
+      },
+      "sealed_predictions": {
+        "collision_probability": "2916/28561",
+        "path_success_probability": "2916/28561",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.00999999999999999,
+        "0001": 0.08328647456321553,
+        "0010": 0.08328647456321557,
+        "0011": 0.07657294912643114,
+        "0100": 0.08328647456321553,
+        "0101": 0.1259270508735688,
+        "0110": 0.1259270508735688,
+        "1000": 0.08328647456321557,
+        "1001": 0.1259270508735688,
+        "1010": 0.12592705087356884,
+        "1100": 0.07657294912643114
+      },
+      "cell_id": "r=1/5;eta=9/10;x=1/2",
+      "circuit_id": "p40_r1_5",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.6634889916637753,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.11657527740598424,
+          "0101": 0.1917123612970079,
+          "0110": 0.1917123612970079,
+          "1001": 0.1917123612970079,
+          "1010": 0.19171236129700792,
+          "1100": 0.11657527740598424
+        },
+        "single_click_fraction": 0.3365110083362245,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "success_fraction_given_two_clicks": 0.23315055481196847
+      },
+      "sealed_predictions": {
+        "collision_probability": "4374/28561",
+        "path_success_probability": "4374/28561",
+        "tv_to_same_unitary_distinguishable": "2916/28561"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999995,
+        "0001": 0.09604863275095406,
+        "0010": 0.0960486327509541,
+        "0011": 0.10209726550190819,
+        "0100": 0.09604863275095404,
+        "0101": 0.10040273449809176,
+        "0110": 0.10040273449809178,
+        "1000": 0.0960486327509541,
+        "1001": 0.10040273449809178,
+        "1010": 0.1004027344980918,
+        "1100": 0.10209726550190819
+      },
+      "cell_id": "r=1/5;eta=9/10;x=1",
+      "circuit_id": "p40_r1_5",
+      "max_abs_error_model_vs_archived_click_map": 1.3877787807814457e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.6119247161577611,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.1685314357942044,
+          "0101": 0.16573428210289776,
+          "0110": 0.16573428210289778,
+          "1001": 0.16573428210289778,
+          "1010": 0.1657342821028978,
+          "1100": 0.1685314357942044
+        },
+        "single_click_fraction": 0.38807528384223866,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.3370628715884088
+      },
+      "sealed_predictions": {
+        "collision_probability": "5832/28561",
+        "path_success_probability": "5832/28561",
+        "tv_to_same_unitary_distinguishable": "5832/28561"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.24999999999999994,
+        "0001": 0.13287787542452992,
+        "0010": 0.13287787542452995,
+        "0011": 0.015755750849059905,
+        "0100": 0.13287787542452992,
+        "0101": 0.046744249150940075,
+        "0110": 0.04674424915094008,
+        "1000": 0.13287787542452995,
+        "1001": 0.04674424915094008,
+        "1010": 0.046744249150940095,
+        "1100": 0.015755750849059905
+      },
+      "cell_id": "r=1/5;eta=1/2;x=0",
+      "circuit_id": "p40_r1_5",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.29131799773584016,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.07211249549296904,
+          "0101": 0.21394375225351547,
+          "0110": 0.21394375225351547,
+          "1001": 0.21394375225351547,
+          "1010": 0.21394375225351556,
+          "1100": 0.07211249549296904
+        },
+        "single_click_fraction": 0.7086820022641596,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "success_fraction_given_two_clicks": 0.14422499098593808
+      },
+      "sealed_predictions": {
+        "collision_probability": "900/28561",
+        "path_success_probability": "900/28561",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.24999999999999994,
+        "0001": 0.1368168131367949,
+        "0010": 0.13681681313679492,
+        "0011": 0.023633626273589857,
+        "0100": 0.1368168131367949,
+        "0101": 0.03886637372641012,
+        "0110": 0.03886637372641012,
+        "1000": 0.13681681313679492,
+        "1001": 0.03886637372641012,
+        "1010": 0.038866373726410136,
+        "1100": 0.023633626273589857
+      },
+      "cell_id": "r=1/5;eta=1/2;x=1/2",
+      "circuit_id": "p40_r1_5",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.27031032993709364,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.11657527740598421,
+          "0101": 0.19171236129700786,
+          "0110": 0.19171236129700786,
+          "1001": 0.19171236129700786,
+          "1010": 0.19171236129700792,
+          "1100": 0.11657527740598421
+        },
+        "single_click_fraction": 0.7296896700629061,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "success_fraction_given_two_clicks": 0.23315055481196842
+      },
+      "sealed_predictions": {
+        "collision_probability": "1350/28561",
+        "path_success_probability": "1350/28561",
+        "tv_to_same_unitary_distinguishable": "900/28561"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.24999999999999994,
+        "0001": 0.14075575084905986,
+        "0010": 0.1407557508490599,
+        "0011": 0.03151150169811981,
+        "0100": 0.14075575084905986,
+        "0101": 0.03098849830188017,
+        "0110": 0.030988498301880177,
+        "1000": 0.1407557508490599,
+        "1001": 0.030988498301880177,
+        "1010": 0.03098849830188018,
+        "1100": 0.03151150169811981
+      },
+      "cell_id": "r=1/5;eta=1/2;x=1",
+      "circuit_id": "p40_r1_5",
+      "max_abs_error_model_vs_archived_click_map": 3.469446951953614e-18,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.2493026621383471,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.1685314357942044,
+          "0101": 0.16573428210289776,
+          "0110": 0.1657342821028978,
+          "1001": 0.1657342821028978,
+          "1010": 0.1657342821028978,
+          "1100": 0.1685314357942044
+        },
+        "single_click_fraction": 0.7506973378616526,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.25
+        },
+        "success_fraction_given_two_clicks": 0.3370628715884088
+      },
+      "sealed_predictions": {
+        "collision_probability": "1800/28561",
+        "path_success_probability": "1800/28561",
+        "tv_to_same_unitary_distinguishable": "1800/28561"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.057599999999999985,
+        "0010": 0.05760000000000002,
+        "0011": 0.11520000000000001,
+        "0100": 0.057599999999999985,
+        "0101": 0.13479999999999998,
+        "0110": 0.13480000000000003,
+        "1000": 0.05760000000000002,
+        "1001": 0.13480000000000003,
+        "1010": 0.1348000000000001,
+        "1100": 0.11520000000000001
+      },
+      "cell_id": "r=1/3;eta=1;x=0",
+      "circuit_id": "p40_r1_3",
+      "max_abs_error_model_vs_archived_click_map": 0.0,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.7696000000000002,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.14968814968814967,
+          "0101": 0.1751559251559251,
+          "0110": 0.17515592515592515,
+          "1001": 0.17515592515592515,
+          "1010": 0.17515592515592524,
+          "1100": 0.14968814968814967
+        },
+        "single_click_fraction": 0.2304,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999994,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.29937629937629934
+      },
+      "sealed_predictions": {
+        "collision_probability": "144/625",
+        "path_success_probability": "144/625",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.08639999999999998,
+        "0010": 0.08640000000000003,
+        "0011": 0.1728,
+        "0100": 0.08639999999999998,
+        "0101": 0.07719999999999999,
+        "0110": 0.07720000000000002,
+        "1000": 0.08640000000000003,
+        "1001": 0.07720000000000002,
+        "1010": 0.07720000000000005,
+        "1100": 0.1728
+      },
+      "cell_id": "r=1/3;eta=1;x=1/2",
+      "circuit_id": "p40_r1_3",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.6544000000000001,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.26405867970660146,
+          "0101": 0.11797066014669924,
+          "0110": 0.11797066014669928,
+          "1001": 0.11797066014669928,
+          "1010": 0.11797066014669932,
+          "1100": 0.26405867970660146
+        },
+        "single_click_fraction": 0.3456,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999992
+        },
+        "success_fraction_given_two_clicks": 0.5281173594132029
+      },
+      "sealed_predictions": {
+        "collision_probability": "216/625",
+        "path_success_probability": "216/625",
+        "tv_to_same_unitary_distinguishable": "144/625"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.0,
+        "0001": 0.11519999999999997,
+        "0010": 0.11520000000000004,
+        "0011": 0.23040000000000002,
+        "0100": 0.11519999999999997,
+        "0101": 0.019600000000000013,
+        "0110": 0.019600000000000034,
+        "1000": 0.11520000000000004,
+        "1001": 0.019600000000000034,
+        "1010": 0.019600000000000034,
+        "1100": 0.23040000000000002
+      },
+      "cell_id": "r=1/3;eta=1;x=1",
+      "circuit_id": "p40_r1_3",
+      "max_abs_error_model_vs_archived_click_map": 1.3877787807814457e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.5392000000000001,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.4272997032640949,
+          "0101": 0.036350148367952535,
+          "0110": 0.03635014836795258,
+          "1001": 0.03635014836795258,
+          "1010": 0.03635014836795258,
+          "1100": 0.4272997032640949
+        },
+        "single_click_fraction": 0.4608,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999994,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.8545994065281898
+      },
+      "sealed_predictions": {
+        "collision_probability": "288/625",
+        "path_success_probability": "288/625",
+        "tv_to_same_unitary_distinguishable": "288/625"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999997,
+        "0001": 0.09165599999999999,
+        "0010": 0.09165600000000003,
+        "0011": 0.09331200000000002,
+        "0100": 0.09165599999999999,
+        "0101": 0.109188,
+        "0110": 0.10918800000000004,
+        "1000": 0.09165600000000003,
+        "1001": 0.10918800000000004,
+        "1010": 0.10918800000000008,
+        "1100": 0.09331200000000002
+      },
+      "cell_id": "r=1/3;eta=9/10;x=0",
+      "circuit_id": "p40_r1_3",
+      "max_abs_error_model_vs_archived_click_map": 1.3877787807814457e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.6296727272727275,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.14968814968814967,
+          "0101": 0.17515592515592507,
+          "0110": 0.17515592515592515,
+          "1001": 0.17515592515592515,
+          "1010": 0.17515592515592524,
+          "1100": 0.14968814968814967
+        },
+        "single_click_fraction": 0.3703272727272727,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.29937629937629934
+      },
+      "sealed_predictions": {
+        "collision_probability": "2916/15625",
+        "path_success_probability": "2916/15625",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999995,
+        "0001": 0.11498399999999998,
+        "0010": 0.11498400000000003,
+        "0011": 0.139968,
+        "0100": 0.11498399999999998,
+        "0101": 0.06253199999999999,
+        "0110": 0.06253200000000002,
+        "1000": 0.11498400000000003,
+        "1001": 0.06253200000000002,
+        "1010": 0.06253200000000005,
+        "1100": 0.139968
+      },
+      "cell_id": "r=1/3;eta=9/10;x=1/2",
+      "circuit_id": "p40_r1_3",
+      "max_abs_error_model_vs_archived_click_map": 1.3877787807814457e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.5354181818181819,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.26405867970660146,
+          "0101": 0.11797066014669923,
+          "0110": 0.11797066014669928,
+          "1001": 0.11797066014669928,
+          "1010": 0.11797066014669932,
+          "1100": 0.26405867970660146
+        },
+        "single_click_fraction": 0.4645818181818182,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999994,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.5281173594132029
+      },
+      "sealed_predictions": {
+        "collision_probability": "4374/15625",
+        "path_success_probability": "4374/15625",
+        "tv_to_same_unitary_distinguishable": "2916/15625"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.009999999999999997,
+        "0001": 0.13831199999999996,
+        "0010": 0.13831200000000005,
+        "0011": 0.18662400000000004,
+        "0100": 0.13831199999999996,
+        "0101": 0.01587600000000001,
+        "0110": 0.01587600000000003,
+        "1000": 0.13831200000000005,
+        "1001": 0.01587600000000003,
+        "1010": 0.01587600000000003,
+        "1100": 0.18662400000000004
+      },
+      "cell_id": "r=1/3;eta=9/10;x=1",
+      "circuit_id": "p40_r1_3",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.44116363636363654,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.4272997032640949,
+          "0101": 0.036350148367952535,
+          "0110": 0.03635014836795257,
+          "1001": 0.03635014836795257,
+          "1010": 0.03635014836795257,
+          "1100": 0.4272997032640949
+        },
+        "single_click_fraction": 0.5588363636363636,
+        "single_click_mode_law": {
+          "0": 0.2500000000000001,
+          "1": 0.24999999999999994,
+          "2": 0.2500000000000001,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.8545994065281898
+      },
+      "sealed_predictions": {
+        "collision_probability": "5832/15625",
+        "path_success_probability": "5832/15625",
+        "tv_to_same_unitary_distinguishable": "5832/15625"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.25,
+        "0001": 0.1394,
+        "0010": 0.13940000000000002,
+        "0011": 0.028800000000000003,
+        "0100": 0.1394,
+        "0101": 0.033699999999999994,
+        "0110": 0.03370000000000001,
+        "1000": 0.13940000000000005,
+        "1001": 0.03370000000000001,
+        "1010": 0.03370000000000002,
+        "1100": 0.028800000000000003
+      },
+      "cell_id": "r=1/3;eta=1/2;x=0",
+      "circuit_id": "p40_r1_3",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.2565333333333334,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.14968814968814967,
+          "0101": 0.1751559251559251,
+          "0110": 0.17515592515592518,
+          "1001": 0.17515592515592518,
+          "1010": 0.1751559251559252,
+          "1100": 0.14968814968814967
+        },
+        "single_click_fraction": 0.7434666666666667,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.24999999999999997,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.29937629937629934
+      },
+      "sealed_predictions": {
+        "collision_probability": "36/625",
+        "path_success_probability": "36/625",
+        "tv_to_same_unitary_distinguishable": "0"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.25000000000000006,
+        "0001": 0.1466,
+        "0010": 0.14660000000000006,
+        "0011": 0.0432,
+        "0100": 0.14659999999999998,
+        "0101": 0.019299999999999998,
+        "0110": 0.019300000000000005,
+        "1000": 0.14660000000000004,
+        "1001": 0.019300000000000005,
+        "1010": 0.01930000000000001,
+        "1100": 0.0432
+      },
+      "cell_id": "r=1/3;eta=1/2;x=1/2",
+      "circuit_id": "p40_r1_3",
+      "max_abs_error_model_vs_archived_click_map": 2.7755575615628914e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.21813333333333337,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.26405867970660146,
+          "0101": 0.11797066014669923,
+          "0110": 0.11797066014669928,
+          "1001": 0.11797066014669928,
+          "1010": 0.11797066014669931,
+          "1100": 0.26405867970660146
+        },
+        "single_click_fraction": 0.7818666666666668,
+        "single_click_mode_law": {
+          "0": 0.25,
+          "1": 0.24999999999999992,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999997
+        },
+        "success_fraction_given_two_clicks": 0.5281173594132029
+      },
+      "sealed_predictions": {
+        "collision_probability": "54/625",
+        "path_success_probability": "54/625",
+        "tv_to_same_unitary_distinguishable": "36/625"
+      }
+    },
+    {
+      "archived_click_law": {
+        "0000": 0.2500000000000001,
+        "0001": 0.1538,
+        "0010": 0.15380000000000008,
+        "0011": 0.057600000000000005,
+        "0100": 0.15380000000000002,
+        "0101": 0.004900000000000003,
+        "0110": 0.0049000000000000085,
+        "1000": 0.15380000000000008,
+        "1001": 0.0049000000000000085,
+        "1010": 0.0049000000000000085,
+        "1100": 0.057600000000000005
+      },
+      "cell_id": "r=1/3;eta=1/2;x=1",
+      "circuit_id": "p40_r1_3",
+      "max_abs_error_model_vs_archived_click_map": 5.551115123125783e-17,
+      "measurable_with_threshold": {
+        "coincidence_fraction": 0.1797333333333334,
+        "pair_pattern_law_given_two_clicks": {
+          "0011": 0.4272997032640949,
+          "0101": 0.036350148367952535,
+          "0110": 0.03635014836795258,
+          "1001": 0.03635014836795258,
+          "1010": 0.03635014836795258,
+          "1100": 0.4272997032640949
+        },
+        "single_click_fraction": 0.8202666666666669,
+        "single_click_mode_law": {
+          "0": 0.25000000000000006,
+          "1": 0.25,
+          "2": 0.25000000000000006,
+          "3": 0.24999999999999994
+        },
+        "success_fraction_given_two_clicks": 0.8545994065281898
+      },
+      "sealed_predictions": {
+        "collision_probability": "72/625",
+        "path_success_probability": "72/625",
+        "tv_to_same_unitary_distinguishable": "72/625"
+      }
+    }
+  ],
+  "status": "predictions; no measurement"
+}

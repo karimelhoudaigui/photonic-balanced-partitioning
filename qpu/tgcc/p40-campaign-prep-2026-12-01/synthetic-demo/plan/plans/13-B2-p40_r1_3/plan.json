@@ -1,0 +1,228 @@
+{
+  "authorization": false,
+  "campaign": {
+    "block": "B2",
+    "campaign_id": "P40-SYNTHETIC-DEMO",
+    "level": "recommended",
+    "position": 13,
+    "slot": "13-B2-p40_r1_3"
+  },
+  "command": "sample_count",
+  "design": {
+    "M_ideal_exact": "288/625",
+    "circuit_id": "p40_r1_3",
+    "family": "P40",
+    "ideal_threshold_lossless": {
+      "bosonic": {
+        "0001": 0.11519999999999997,
+        "0010": 0.11520000000000004,
+        "0011": 0.23040000000000002,
+        "0100": 0.11519999999999997,
+        "0101": 0.019600000000000013,
+        "0110": 0.019600000000000034,
+        "1000": 0.11520000000000004,
+        "1001": 0.019600000000000034,
+        "1010": 0.019600000000000034,
+        "1100": 0.23040000000000002
+      },
+      "distinguishable": {
+        "0001": 0.057599999999999985,
+        "0010": 0.05760000000000002,
+        "0011": 0.1152,
+        "0100": 0.057599999999999985,
+        "0101": 0.13479999999999998,
+        "0110": 0.13480000000000003,
+        "1000": 0.05760000000000002,
+        "1001": 0.13480000000000003,
+        "1010": 0.1348000000000001,
+        "1100": 0.1152
+      }
+    },
+    "input_routing": {
+      "kind": "PERM",
+      "permutation": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    "logical_gates": [
+      {
+        "kind": "BS_Rx",
+        "mode": 0,
+        "theta": 1.2870022175865687
+      },
+      {
+        "kind": "PERM",
+        "permutation": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "kind": "BS_Rx",
+        "mode": 0,
+        "theta": 1.5707963267948966
+      },
+      {
+        "kind": "BS_Rx",
+        "mode": 2,
+        "theta": 1.5707963267948966
+      }
+    ],
+    "logical_input": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "p40_sealed_sha256": {
+      "research/P40_SHARPNESS_PILOT_CONTRACT.md": "30dbbdae5aa2d0c89eb936f7700e5808cde49f215c5118011f10f8fd2e70c4a2",
+      "results/validated/P40_sharpness_pilot_2026-11-24/circuits.json": "f945154043ff220ca18d105a9528a9a404664a992da107707ab9c0927036e598",
+      "results/validated/P40_sharpness_pilot_2026-11-24/raw.jsonl": "b3189ac6143c31654d97d06209a94494281b25c43b37c5cd33782014bd277658"
+    },
+    "perceval_serialized": ":PCVL:zip:eJytjU0LgkAYhH9QlyKCWvDwOi66WrQvheBRhPZDUsoC+/d5StZzc5vh4RmhUR4FwT2bt3sJSexgSTamKmIiEJ/ceSRUvrmAO9u52vvdba3HPgfTL8q0+dzoAW7nlqgF23OcqRRmGo1MlB+Y7morJ0eKjSz1YFfXfR04EDqK8O+zYA8g9V8nRdEX1hhXnw==",
+    "physical_gates": [
+      {
+        "kind": "PERM",
+        "permutation": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "kind": "BS_Rx",
+        "mode": 0,
+        "theta": 1.2870022175865687
+      },
+      {
+        "kind": "PERM",
+        "permutation": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "kind": "BS_Rx",
+        "mode": 0,
+        "theta": 1.5707963267948966
+      },
+      {
+        "kind": "BS_Rx",
+        "mode": 2,
+        "theta": 1.5707963267948966
+      }
+    ],
+    "physical_input": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "physical_unitary": [
+      [
+        [
+          0.5656854249492381,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          0.0,
+          0.4242640687119285
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.565685424949238
+        ],
+        [
+          0.7071067811865476,
+          0.0
+        ],
+        [
+          -0.42426406871192845,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.4242640687119285
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5656854249492381,
+          0.0
+        ],
+        [
+          0.0,
+          0.7071067811865475
+        ]
+      ],
+      [
+        [
+          -0.42426406871192845,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.565685424949238
+        ],
+        [
+          0.7071067811865476,
+          0.0
+        ]
+      ]
+    ],
+    "r": "1/3",
+    "verification": {
+      "U_phys_minus_U_log_P": 0.0,
+      "compile_error_up_to_phase": 0.0,
+      "slos_physical_vs_sealed_P40_law": 2.7755575615628914e-17
+    }
+  },
+  "evidence_kind": "local_plan",
+  "expected_detector": "threshold",
+  "max_jobs": 1,
+  "max_samples": 5000,
+  "max_shots": 5000,
+  "network_used": false,
+  "observable": "threshold click patterns on the 4 returned modes",
+  "parameters": {
+    "final_mode_number": 4,
+    "min_detected_photons": 1,
+    "use_photon_recycling": false
+  },
+  "physical_attempts": null,
+  "route": "qlmaas.qpus.QuandelaQPU",
+  "schema": "pbp.lucy-plan.v3-p40-campaign",
+  "shot_unit": "provider nonempty detection event; not an emission attempt",
+  "target": "Lucy/TGCC",
+  "wall_seconds": 3600
+}

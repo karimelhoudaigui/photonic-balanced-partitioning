@@ -1,0 +1,207 @@
+{
+  "authorization": false,
+  "campaign_id": "P40-SYNTHETIC-DEMO",
+  "created_utc": "2026-12-01T11:05:53.600811+00:00",
+  "entries": [
+    {
+      "block": "B1",
+      "circuit_id": "identity",
+      "max_shots": 1500,
+      "plan": "plans/01-B1-identity/plan.json",
+      "plan_sha256": "b827c4a00fbb2fe76fb7b4ab933e26d1cd9453acba602082ff5ba6d9c584d7fb",
+      "position": 1,
+      "slot": "01-B1-identity"
+    },
+    {
+      "block": "B1",
+      "circuit_id": "hom",
+      "max_shots": 2500,
+      "plan": "plans/02-B1-hom/plan.json",
+      "plan_sha256": "d4f53c222a0c9e417eefcd345db17ea8947b02d372f490a9f8a7baceecbc0f05",
+      "position": 2,
+      "slot": "02-B1-hom"
+    },
+    {
+      "block": "B1",
+      "circuit_id": "p40_r1_3",
+      "max_shots": 5000,
+      "plan": "plans/03-B1-p40_r1_3/plan.json",
+      "plan_sha256": "1d4d5d33d50d3020a89daa524bf89f52e475f88ba85063c65d7bf344c36f816d",
+      "position": 3,
+      "slot": "03-B1-p40_r1_3"
+    },
+    {
+      "block": "B1",
+      "circuit_id": "p40_r1_5",
+      "max_shots": 5000,
+      "plan": "plans/04-B1-p40_r1_5/plan.json",
+      "plan_sha256": "fcca1b447ba5d2f23302bf340a1153047bca027b73c6859a8d066eee23040817",
+      "position": 4,
+      "slot": "04-B1-p40_r1_5"
+    },
+    {
+      "block": "B1",
+      "circuit_id": "p40_r0",
+      "max_shots": 2000,
+      "plan": "plans/05-B1-p40_r0/plan.json",
+      "plan_sha256": "4d4f0534a9748a5bed93f00430d54c661b4541fba6a26ac534645ca9e972b5e2",
+      "position": 5,
+      "slot": "05-B1-p40_r0"
+    },
+    {
+      "block": "B1",
+      "circuit_id": "p40_r1_10",
+      "max_shots": 2000,
+      "plan": "plans/06-B1-p40_r1_10/plan.json",
+      "plan_sha256": "c3250e461dfa1b979e9ab1eda860da9c03e51029bd26c860eb0abcc6f8bfe08a",
+      "position": 6,
+      "slot": "06-B1-p40_r1_10"
+    },
+    {
+      "block": "B1",
+      "circuit_id": "p40_r1_20",
+      "max_shots": 1000,
+      "plan": "plans/07-B1-p40_r1_20/plan.json",
+      "plan_sha256": "72aac12d10a93b809e1ed3962d1a5b2331918ffe3bc1324a29bd3f77e51ae99e",
+      "position": 7,
+      "slot": "07-B1-p40_r1_20"
+    },
+    {
+      "block": "B1",
+      "circuit_id": "p40_r1_5",
+      "max_shots": 5000,
+      "plan": "plans/08-B1-p40_r1_5/plan.json",
+      "plan_sha256": "8c338cc6d7b442bc508de36adf2bfc2655f59cbc9f1d26888546729705252b30",
+      "position": 8,
+      "slot": "08-B1-p40_r1_5"
+    },
+    {
+      "block": "B1",
+      "circuit_id": "hom",
+      "max_shots": 2500,
+      "plan": "plans/09-B1-hom/plan.json",
+      "plan_sha256": "f7a9619d28d499c7a119b0f7343e76c90a74a8e5b785891efd798c523e8c4007",
+      "position": 9,
+      "slot": "09-B1-hom"
+    },
+    {
+      "block": "B1",
+      "circuit_id": "identity",
+      "max_shots": 1500,
+      "plan": "plans/10-B1-identity/plan.json",
+      "plan_sha256": "7a8bd6ce576422e192058d73fbf9420592a650936236f23624829587c59e7073",
+      "position": 10,
+      "slot": "10-B1-identity"
+    },
+    {
+      "block": "B2",
+      "circuit_id": "identity",
+      "max_shots": 1500,
+      "plan": "plans/11-B2-identity/plan.json",
+      "plan_sha256": "461ca2a67dc9d6bc1cf59f213bd2a0be39f1f26453c0539a8ba900d090ac3d9d",
+      "position": 11,
+      "slot": "11-B2-identity"
+    },
+    {
+      "block": "B2",
+      "circuit_id": "hom",
+      "max_shots": 2500,
+      "plan": "plans/12-B2-hom/plan.json",
+      "plan_sha256": "a37d65d80ab4b67ac2effcadb7224b6ca02ff0acd79f3a19db0378675681598d",
+      "position": 12,
+      "slot": "12-B2-hom"
+    },
+    {
+      "block": "B2",
+      "circuit_id": "p40_r1_3",
+      "max_shots": 5000,
+      "plan": "plans/13-B2-p40_r1_3/plan.json",
+      "plan_sha256": "8e7a7a6a7ddf1009f42549df727c37646b884fa8e60d5dfee38c28de911cb03f",
+      "position": 13,
+      "slot": "13-B2-p40_r1_3"
+    },
+    {
+      "block": "B2",
+      "circuit_id": "p40_r1_5",
+      "max_shots": 5000,
+      "plan": "plans/14-B2-p40_r1_5/plan.json",
+      "plan_sha256": "1ba25d2b4865b1dcac6cbb4ebdc25301e57ea206b9cee8ba322e588f10a40ade",
+      "position": 14,
+      "slot": "14-B2-p40_r1_5"
+    },
+    {
+      "block": "B2",
+      "circuit_id": "p40_r0",
+      "max_shots": 2000,
+      "plan": "plans/15-B2-p40_r0/plan.json",
+      "plan_sha256": "d7d16ac7634918f1d36ee0a51af05d66320d4f84fa41e386c5d0fa2ea574556c",
+      "position": 15,
+      "slot": "15-B2-p40_r0"
+    },
+    {
+      "block": "B2",
+      "circuit_id": "p40_r1_10",
+      "max_shots": 2000,
+      "plan": "plans/16-B2-p40_r1_10/plan.json",
+      "plan_sha256": "ac706f7ed7d0fc964c531ffdace0c6873d554d480b33be831034aec7e26dc9ed",
+      "position": 16,
+      "slot": "16-B2-p40_r1_10"
+    },
+    {
+      "block": "B2",
+      "circuit_id": "p40_r1_20",
+      "max_shots": 1000,
+      "plan": "plans/17-B2-p40_r1_20/plan.json",
+      "plan_sha256": "70803be7d6fb23c01abb40b5b727f71917dd499aa242cb0a0b363c5e996f166d",
+      "position": 17,
+      "slot": "17-B2-p40_r1_20"
+    },
+    {
+      "block": "B2",
+      "circuit_id": "p40_r1_5",
+      "max_shots": 5000,
+      "plan": "plans/18-B2-p40_r1_5/plan.json",
+      "plan_sha256": "91f335f35de18c82b8c60ac45616c4dcf96e8e88bc684fde464a4bbd3a48b807",
+      "position": 18,
+      "slot": "18-B2-p40_r1_5"
+    },
+    {
+      "block": "B2",
+      "circuit_id": "hom",
+      "max_shots": 2500,
+      "plan": "plans/19-B2-hom/plan.json",
+      "plan_sha256": "155a3978198ac95ca07d822e7755ac29c52f4c1da426161ecf2e04268f0c9b2c",
+      "position": 19,
+      "slot": "19-B2-hom"
+    },
+    {
+      "block": "B2",
+      "circuit_id": "identity",
+      "max_shots": 1500,
+      "plan": "plans/20-B2-identity/plan.json",
+      "plan_sha256": "06b430d33855cf68f68f7bd1ba8f94f9821b6ed87e944a5c87eb2fb227afbc75",
+      "position": 20,
+      "slot": "20-B2-identity"
+    }
+  ],
+  "level": "recommended",
+  "network_used": false,
+  "order": "strict: jobs are submitted in position order",
+  "schema": "pbp.lucy-p40-manifest.v1",
+  "target": "Lucy/TGCC",
+  "totals": {
+    "jobs": 20,
+    "max_shots_each": 5000,
+    "shots": 56000,
+    "shots_by_circuit": {
+      "hom": 10000,
+      "identity": 6000,
+      "p40_r0": 4000,
+      "p40_r1_10": 4000,
+      "p40_r1_20": 2000,
+      "p40_r1_3": 10000,
+      "p40_r1_5": 20000
+    }
+  },
+  "wall_seconds_each": 3600
+}
