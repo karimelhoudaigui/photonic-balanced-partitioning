@@ -19,60 +19,31 @@ Règles :
 | g2, temps mort, filtre fournisseur | chiffrés : [LUCY_P40_SYSTEMATICS.md](LUCY_P40_SYSTEMATICS.md) |
 | Contrôle entre jobs | `lucy_p40 checkpoint` (GO / CHECK / STOP, critères techniques seulement) |
 | Autorisation par étapes | une autorisation peut ne couvrir que le bloc 1 |
-| Préparation dans `ccc-quantum` | `qpu/tgcc/p40_prepare.sh` (plan, preflight, registre ; aucune soumission) |
+| Préparation dans `ccc-quantum` | `qpu/tgcc/p40_prepare.sh` (plan, preflight, registre ; aucune soumission ; exige le tampon `tgcc-sync`) |
 | Question au support | [LUCY_TGCC_SUPPORT_QUESTION.md](LUCY_TGCC_SUPPORT_QUESTION.md) |
 
 ## 2. Dès maintenant (machine en panne)
 
-### Étape 0 — état de la copie TGCC (lecture seule)
+Synchronisation : `tgcc-sync` (`~/portable/bin/tgcc-sync.md`). Le local fait
+foi pour le code ; on ne pousse que du commité ; chaque `push --do` laisse au
+TGCC un tampon `.tgcc-sync-stamp` (commit, date, poste) ; du TGCC on ne
+rapporte que les fichiers nouveaux de `results/` et `qpu/tgcc/`
+(`.tgcc-results`) ; ce qu'on crée à la main au TGCC va dans `tgcc-local/`
+(exclu, ignoré par git). Git n'est pas utilisé au TGCC : le `.git` resté dans
+la copie (HEAD `fe236d0`) est ignoré, et la provenance des sorties P40 prend le
+commit du tampon (`lucy_p40.metadata`).
 
-Sur le poste, dans le clone :
-
-```sh
-cd ~/scratch/photonic-balanced-partitioning && git status --short && git log --oneline -1
-tgcc-sync            # lecture seule : état poste / origin / TGCC
-```
-
-Au TGCC :
-
-```sh
-cd ~/photonic-balanced-partitioning && git status --short | head -20 && git log --oneline -3
-ls results/qpu/
-```
-
-**Envoyer les sorties à Claude.** La méthode de copie de l'étape 1 en dépend.
-
-### Étape 1 — copier le code au TGCC
-
-Point d'attention sur `tgcc-sync` : il classe chaque fichier par rapport au HEAD
-du clone local. Un fichier **déjà commité** en local, dont le TGCC a l'ancienne
-version, apparaît donc « modifié au TGCC ». `push` ne l'envoie pas, et
-`pull --do` remettrait l'ancienne version en local (récupérable par git). C'est
-le cas de tous les commits du 01/12.
-
-Méthode recommandée : un bundle git. Le TGCC reçoit alors exactement le commit,
-et la provenance (`git rev-parse HEAD`) est juste.
+### Étape 1 — pousser le code (poste)
 
 ```sh
-# poste
 cd ~/scratch/photonic-balanced-partitioning
-git bundle create /tmp/pbp-lucy.bundle laurent/lucy-qpu-pilot
-git bundle verify /tmp/pbp-lucy.bundle
-rsynck -v /tmp/pbp-lucy.bundle tgcc:pbp-lucy.bundle
+git status --short          # doit être vide (push refusé sinon)
+tgcc-sync push              # à blanc : vérifier la liste
+tgcc-sync push --do
+tgcc-sync                   # TGCC code = <dernier commit>
 ```
 
-```sh
-# TGCC (seulement si l'étape 0 montre un HEAD ancêtre de la branche et aucun
-# fichier suivi modifié ; les fichiers non suivis, comme results/, ne bougent pas)
-cd ~/photonic-balanced-partitioning
-git fetch ~/pbp-lucy.bundle laurent/lucy-qpu-pilot
-git merge --ff-only FETCH_HEAD
-git log --oneline -1          # doit afficher le dernier commit du poste
-```
-
-Si `merge --ff-only` refuse, ne rien forcer : envoyer la sortie à Claude.
-
-### Étape 2 — préparation dans le conteneur (aucune soumission)
+### Étape 2 — préparation dans le conteneur (TGCC, aucune soumission)
 
 ```sh
 cd ~/photonic-balanced-partitioning
@@ -82,27 +53,23 @@ sh qpu/tgcc/p40_prepare.sh                  # niveau recommended par défaut
 #                            "OK: plan, offline preflight (PASS) and ledger ..."
 ```
 
-Le script refuse un dossier existant. Il enregistre dans `environment.txt` les
-versions, le HEAD git du TGCC, l'état « dirty » et les empreintes des modules.
+Le script refuse de tourner sans tampon, ou si le tampon signale des fichiers
+non commités. Il refuse aussi un dossier existant. Il enregistre dans
+`environment.txt` les versions, le tampon et les empreintes des modules.
 
-### Étape 3 — rapatrier pour relecture
-
-`results/qpu/` est ignoré par git, donc par `tgcc-sync` (classé CONFLIT). On
-utilise un `rsynck` explicite :
+### Étape 3 — rapatrier pour relecture (poste)
 
 ```sh
-cd ~/scratch/photonic-balanced-partitioning
-rsynck -criv --dry-run tgcc:photonic-balanced-partitioning/results/qpu/lucy-p40-campaign-01/ \
-  results/qpu/lucy-p40-campaign-01/
-# puis sans --dry-run
+tgcc-sync pull              # à blanc : results/qpu/lucy-p40-campaign-01/... en « résultat nouveau »
+tgcc-sync pull --do
 ```
 
 Claude vérifie alors en local :
 * le manifeste et chaque plan (`read_manifest` recalcule les empreintes et
   compare chaque conception aux circuits scellés) ;
 * le preflight (`PASS`, `submit_called: false`, erreur d'unitaire installée) ;
-* que les empreintes de modules de `environment.txt` sont celles du commit
-  attendu.
+* que le tampon et les empreintes de modules de `environment.txt` sont ceux
+  du commit poussé.
 
 ### Étape 4 — question au support
 
@@ -128,8 +95,15 @@ déclarée. **Si elle est inférieure à 2 %, on ne lance pas** (budget × 2,82/
 
 ### Étape 6 — autorisation du bloc 1 seulement
 
-Remplir `qpu/lucy-p40-campaign.local.json` (ignoré par git) à partir de
-`qpu/configs/lucy_p40_authorization.example.json` :
+Au TGCC, créer `tgcc-local/lucy-p40-campaign.json` (exclu des synchros,
+ignoré par git) à partir de `qpu/configs/lucy_p40_authorization.example.json` :
+
+```sh
+mkdir -p tgcc-local
+cp qpu/configs/lucy_p40_authorization.example.json tgcc-local/lucy-p40-campaign.json
+```
+
+Champs à remplir :
 
 * `manifest_sha256` : celle de l'étape 2 ;
 * `campaign_ledger` : `results/qpu/lucy-p40-campaign-01/ledger` ;
@@ -143,7 +117,7 @@ Remplir `qpu/lucy-p40-campaign.local.json` (ignoré par git) à partir de
 C=results/qpu/lucy-p40-campaign-01
 M=photonic_balanced_partitioning.hardware.lucy_p40
 python3 -m $M check-authorization --manifest $C/plan/manifest.json \
-  --authorization qpu/lucy-p40-campaign.local.json
+  --authorization tgcc-local/lucy-p40-campaign.json
 # attendu : "authorized_prefix": {"through_position": 10, "ends_on_block_boundary": true, ...}
 ```
 
@@ -153,7 +127,7 @@ python3 -m $M check-authorization --manifest $C/plan/manifest.json \
 python3 -m $M next --manifest $C/plan/manifest.json --ledger $C/ledger
 S=01-B1-identity                                # le slot donné par next
 python3 -m $M run --execute-qpu --plan $C/plan/plans/$S/plan.json \
-  --manifest $C/plan/manifest.json --authorization qpu/lucy-p40-campaign.local.json \
+  --manifest $C/plan/manifest.json --authorization tgcc-local/lucy-p40-campaign.json \
   --output $C/captures/$S
 python3 -m $M checkpoint --manifest $C/plan/manifest.json \
   $(for d in $C/captures/*/; do [ -f $d/threshold-counts.json ] && echo --capture $d; done)
@@ -190,6 +164,5 @@ fixée **avant** la campagne :
 ## 4. Ce qui reste ouvert
 
 * Réponse du support (recalibration, multiplexage, recyclage).
-* Méthode de copie selon l'étape 0.
 * Le chiffrage du g2 suppose le photon parasite totalement discernable
   (hypothèse usuelle) : voir [LUCY_P40_SYSTEMATICS.md](LUCY_P40_SYSTEMATICS.md).

@@ -290,3 +290,20 @@ def test_staged_authorization_covers_a_prefix_only(tmp_path, manifest):
         c.execute(plan_path(manifest, 3), auth, manifest, tmp_path / "out-3",
                   runtime_factory=factory, evidence_kind="local_mock")
     assert sum(call[0] == "submit" for call in calls) == 2
+
+
+def test_metadata_prefers_tgcc_sync_stamp_over_stale_git(tmp_path, monkeypatch):
+    stamp = tmp_path / ".tgcc-sync-stamp"
+    monkeypatch.setattr(c, "STAMP", stamp)
+    monkeypatch.setattr(c.t, "metadata", lambda: {"git_commit": "f" * 40,
+                                                  "git_commit_source": "git"})
+    assert c.metadata()["git_commit"] == "f" * 40          # no stamp: unchanged
+    stamp.write_text("a" * 40 + "|2026-12-02 09:00|poste1\n")
+    meta = c.metadata()
+    assert meta["git_commit"] == "a" * 40
+    assert meta["git_commit_of_local_repository_ignored"] == "f" * 40
+    assert meta["git_commit_source"].startswith(".tgcc-sync-stamp")
+    stamp.write_text("a" * 40 + "|2026-12-02 09:00|poste1|+2 non commité(s)\n")
+    assert "uncommitted" in c.metadata()["git_commit_source"]
+    stamp.write_text("not-a-commit|x\n")
+    assert c.metadata()["git_commit"] is None

@@ -299,8 +299,8 @@ d'abord, [LUCY_P40_READINESS.md](LUCY_P40_READINESS.md) §3).
 
 ## 6. Garde-fous
 
-* **Une autorisation de campagne** (`qpu/lucy-p40-campaign.local.json`,
-  ignorée par Git, modèle dans `qpu/configs/`). Elle contient :
+* **Une autorisation de campagne** (`tgcc-local/lucy-p40-campaign.json`,
+  dans `tgcc-local/`, exclu des synchros et ignoré par Git, modèle dans `qpu/configs/`). Elle contient :
   * la SHA-256 du `manifest.json` **généré sur TGCC** ;
   * le projet TGCC, le plafond de tirs et de jobs, le coût annoncé ;
   * le fournisseur et le détecteur attendus ;
@@ -331,8 +331,9 @@ d'abord, [LUCY_P40_READINESS.md](LUCY_P40_READINESS.md) §3).
 
 ## 7. Commandes exactes (conteneur `ccc-quantum`, racine du dépôt)
 
-Copier la branche sur TGCC comme pour le pilote (rsync avec `.exclude`,
-`.source-commit` écrit avant transfert), puis :
+Pousser le code avec `tgcc-sync push --do` depuis un clone propre (voir
+[LUCY_P40_READINESS.md](LUCY_P40_READINESS.md)) ; le tampon
+`.tgcc-sync-stamp` donne le commit source. Puis :
 
 ```sh
 pcocc-rs run ccc-quantum
@@ -353,11 +354,11 @@ python3 -m $M preflight --manifest $C/plan/manifest.json --output $C/preflight
 # 3. Registre de campagne (une fois)
 python3 -m $M ledger-init --manifest $C/plan/manifest.json --output $C/ledger
 # 4. Autorisation : copier le modèle, remplir APRÈS accord explicite (projet, tirs, coût)
-cp qpu/configs/lucy_p40_authorization.example.json qpu/lucy-p40-campaign.local.json
+cp qpu/configs/lucy_p40_authorization.example.json tgcc-local/lucy-p40-campaign.json
 python3 -m $M check-authorization --manifest $C/plan/manifest.json \
-  --authorization qpu/lucy-p40-campaign.local.json
+  --authorization tgcc-local/lucy-p40-campaign.json
 # 5. Lecture de l'état de la plateforme (lit, ne soumet pas)
-python3 -m $M live-check --authorization qpu/lucy-p40-campaign.local.json \
+python3 -m $M live-check --authorization tgcc-local/lucy-p40-campaign.json \
   --output results/qpu/lucy-p40-live-check-$(date -u +%Y%m%dT%H%M%SZ)
 ```
 
@@ -371,7 +372,7 @@ python3 -m $M next --manifest $C/plan/manifest.json --ledger $C/ledger
 #   -> "next": {"slot": "01-B1-identity", "plan": "plans/01-B1-identity/plan.json", ...}
 S=01-B1-identity
 python3 -m $M run --execute-qpu --plan $C/plan/plans/$S/plan.json \
-  --manifest $C/plan/manifest.json --authorization qpu/lucy-p40-campaign.local.json \
+  --manifest $C/plan/manifest.json --authorization tgcc-local/lucy-p40-campaign.json \
   --output $C/captures/$S
 # répéter next / run pour chaque slot ; arrêter si live-check bloque (calibration)
 ```

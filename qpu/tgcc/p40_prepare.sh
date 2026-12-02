@@ -25,6 +25,13 @@ esac
 [ -f pyproject.toml ] && [ -d src/photonic_balanced_partitioning ] \
   || { echo "Run from the repository root" >&2; exit 2; }
 [ ! -e "$C" ] || { echo "$C exists: choose a fresh directory" >&2; exit 2; }
+# The code must arrive by `tgcc-sync push --do` from a clean, committed clone:
+# its stamp is the source revision (git is not used at TGCC).
+STAMP=$(head -n 1 .tgcc-sync-stamp 2>/dev/null || true)
+case "$STAMP" in
+  "") echo "No .tgcc-sync-stamp: push the code with tgcc-sync push --do first" >&2; exit 2 ;;
+  *"non commit"*) echo "Stamp shows uncommitted files ($STAMP): push a clean commit" >&2; exit 2 ;;
+esac
 
 export PYTHONPATH="$PWD/src" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 M=photonic_balanced_partitioning.hardware.lucy_p40
@@ -37,9 +44,7 @@ mkdir -p "$C"
   echo "python: $(python3 --version 2>&1)"
   python3 -m pip list 2>/dev/null \
     | grep -Ei '^(perceval-quandela|perceval-interop|qlmaas|myqlm|numpy|scipy) ' || true
-  echo "source_commit_marker: $(cat .source-commit 2>/dev/null || echo none)"
-  echo "tgcc_git_head: $(git rev-parse HEAD 2>/dev/null || echo none)"
-  echo "tgcc_git_dirty_files: $(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')"
+  echo "tgcc_sync_stamp: $STAMP"
   echo "module_sha256:"
   sha256sum src/photonic_balanced_partitioning/hardware/lucy_p40.py \
             src/photonic_balanced_partitioning/hardware/p40_threshold.py \

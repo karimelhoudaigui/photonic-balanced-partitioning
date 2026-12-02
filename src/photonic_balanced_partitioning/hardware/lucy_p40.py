@@ -68,9 +68,43 @@ def _now():
     return datetime.now(UTC).isoformat()
 
 
+STAMP = v1.ROOT / ".tgcc-sync-stamp"
+
+
+def sync_stamp(path=None):
+    """Parse the tgcc-sync stamp ``<commit>|<date>|<host>[|+N non commité(s)]``.
+
+    At TGCC the code arrives by ``tgcc-sync push`` and git is not used there, so
+    a ``.git`` left in the copy has a stale HEAD. When the stamp exists, its
+    commit is the source revision.
+    """
+    path = Path(STAMP if path is None else path)
+    if not path.is_file():
+        return None
+    first = path.read_text(errors="replace")[:500].splitlines()[:1]
+    fields = first[0].split("|") if first else []
+    commit = fields[0].strip() if fields else ""
+    if len(commit) != 40 or any(ch not in "0123456789abcdef" for ch in commit):
+        return {"raw": first[0] if first else "", "valid": False}
+    return {"commit": commit, "pushed": fields[1].strip() if len(fields) > 1 else None,
+            "from_host": fields[2].strip() if len(fields) > 2 else None,
+            "uncommitted": fields[3].strip() if len(fields) > 3 else None, "valid": True}
+
+
 def metadata():
-    return t.metadata() | {"p40_campaign_module_sha256": v1.sha(__file__),
-                           "p40_threshold_module_sha256": v1.sha(m.__file__)}
+    base = t.metadata()
+    stamp = sync_stamp()
+    if stamp is not None:
+        base = base | {"git_commit_of_local_repository_ignored": base.get("git_commit"),
+                       "tgcc_sync_stamp": stamp}
+        if stamp["valid"]:
+            base |= {"git_commit": stamp["commit"],
+                     "git_commit_source": ".tgcc-sync-stamp (code pushed by tgcc-sync"
+                     + (", with uncommitted files" if stamp["uncommitted"] else "") + ")"}
+        else:
+            base |= {"git_commit": None, "git_commit_source": "invalid .tgcc-sync-stamp"}
+    return base | {"p40_campaign_module_sha256": v1.sha(__file__),
+                   "p40_threshold_module_sha256": v1.sha(m.__file__)}
 
 
 # ---------------------------------------------------------------- design
