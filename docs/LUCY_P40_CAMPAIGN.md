@@ -354,7 +354,7 @@ python3 -m $M preflight --manifest $C/plan/manifest.json --output $C/preflight
 # 3. Registre de campagne (une fois)
 python3 -m $M ledger-init --manifest $C/plan/manifest.json --output $C/ledger
 # 4. Autorisation : copier le modèle, remplir APRÈS accord explicite (projet, tirs, coût)
-cp qpu/configs/lucy_p40_authorization.example.json tgcc-local/lucy-p40-campaign.json
+mkdir -p tgcc-local && cp qpu/configs/lucy_p40_authorization.example.json tgcc-local/lucy-p40-campaign.json
 python3 -m $M check-authorization --manifest $C/plan/manifest.json \
   --authorization tgcc-local/lucy-p40-campaign.json
 # 5. Lecture de l'état de la plateforme (lit, ne soumet pas)
