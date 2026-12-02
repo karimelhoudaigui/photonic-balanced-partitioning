@@ -15,15 +15,26 @@ VALIDATED='results/validated/recovery_2026-11-24'
 DENSITY='results/P33_density_supervised/20261122T014822Z'
 LOSS='experiments/P37_loss_source/run'
 CALIBRATION='results/validated/P40_sharpness_pilot_2026-11-24'
+HARDWARE = 'research/local_lab/certificate040/lucy_audit'
+HARDWARE_RECORDS = (
+    ('identity', '01-identity-SJob105058.json'),
+    ('hom', '02-hom-SJob105078.json'),
+    ('pair_mixing', '03-pair_mixing-SJob105083.json'),
+)
+HARDWARE_INPUTS = (f'{HARDWARE}/PROVENANCE.json',) + tuple(
+    f'{HARDWARE}/sources_publics/{name}' for _, name in HARDWARE_RECORDS
+)
+HARDWARE_TABLE = 'paper/tables/table_tgcc_pilot.tex'
 GENERATOR='scripts/build_publication.py'
 MANIFEST='paper/publication_manifest.json'
 OUTPUTS=('paper/tables/validated_numbers.tex','paper/tables/table_graphs.tex',
          'paper/tables/table_e05b.tex','paper/tables/table_losses.tex',
-         'paper/figures/fig_e05b.pdf','paper/figures/fig_density.pdf','paper/figures/fig_loss_source.pdf')
+         'paper/figures/fig_e05b.pdf','paper/figures/fig_density.pdf','paper/figures/fig_loss_source.pdf',
+         HARDWARE_TABLE)
 INPUTS=tuple(f'{VALIDATED}/{name}' for name in ('summary.json','benchmark.csv','campaigns.json','source_hashes.json','manifest.json'))+tuple(
     f'{DENSITY}/{mode}/{name}' for mode in ('primary','replication') for name in ('data/raw.json','manifest.json'))+(
     f'{DENSITY}/audit/raw.json',f'{DENSITY}/audit/manifest.json',f'{LOSS}/data/raw.json',f'{LOSS}/manifest.json')+tuple(f'{CALIBRATION}/{name}' for name in ('raw.jsonl','summary.json','circuits.json','manifest.json'))+(
-    'research/P40_SHARPNESS_PILOT_CONTRACT.md','experiments/scripts/validate_sharpness_pilot.py')
+    'research/P40_SHARPNESS_PILOT_CONTRACT.md','experiments/scripts/validate_sharpness_pilot.py')+HARDWARE_INPUTS
 LABELS={'bosonic':'Bosonic','distinguishable':'Distinguishable','multinomial':'Classical iid multinomial',
         'classical_penalty':'Product Bernoulli penalty','random_balanced':'Uniform feasible'}
 FIXED_DATE=datetime(2000,1,1,tzinfo=timezone.utc)
@@ -92,8 +103,107 @@ def load_evidence(root,archive=None):
     records=[json.loads(line) for line in paths[f'{CALIBRATION}/raw.jsonl'].read_text().splitlines() if line]
     require(calibration['result']=='PASS' and calibration['cell_rejections']==0,'P40 reports rejected cells')
     require(len(records)==calibration['cells']==calibration['cell_passes'],'P40 cell coverage mismatch')
+    hardware=load_hardware_counts(paths)
     return dict(summary=summary,benchmark=benchmark,campaigns=campaigns,density=density,loss=loss,
-                calibration=calibration,input_paths=paths,input_hashes=hashes)
+                calibration=calibration,hardware=hardware,input_paths=paths,input_hashes=hashes)
+
+
+def load_hardware_counts(paths):
+    provenance = json.loads(paths[f'{HARDWARE}/PROVENANCE.json'].read_text())
+    pins = {
+        Path(item['repository_path']).name: item['snapshot_SHA256']
+        for item in provenance['public_sources']
+    }
+    captures = []
+    for circuit, name in HARDWARE_RECORDS:
+        path = paths[f'{HARDWARE}/sources_publics/{name}']
+        require(sha(path) == pins.get(name), f'TGCC capture pin mismatch: {name}')
+        record = json.loads(path.read_text())
+        require(
+            record['circuit_id'] == circuit and record['evidence_kind'] == 'hardware_threshold_capture',
+            f'Unexpected TGCC circuit or evidence kind: {name}',
+        )
+        platform = record['platform']
+        require(
+            platform['provider_type'] == 'PHYSICAL' and platform['detector'] == 'threshold',
+            f'TGCC record must be a physical threshold capture: {name}',
+        )
+        require(
+            record['parameters']['final_mode_number'] == 4 and record['physical_input'] == [1, 0, 1, 0],
+            f'Unexpected TGCC readout or input modes: {name}',
+        )
+        counts = {}
+        for item in record['threshold_counts']:
+            state, count = item['state'], item['count']
+            require(
+                len(state) == 4 and all(type(bit) is int and bit in (0, 1) for bit in state)
+                and any(state) and type(count) is int and count > 0,
+                f'Invalid nonempty click record: {name}',
+            )
+            mask = ''.join(map(str, state))
+            require(mask not in counts, f'Duplicate TGCC click mask: {name}')
+            counts[mask] = count
+        total = sum(counts.values())
+        require(total == 1000, f'Unexpected TGCC nonempty event count: {name}')
+        coincidences = sum(count for mask, count in counts.items() if mask.count('1') == 2)
+        captures.append(dict(
+            counts=counts,
+            total=total,
+            coincidence=coincidences,
+            transmission=record['provider_declared_at_submission']['Transmittance (%)'],
+        ))
+    return captures
+
+
+def wilson(successes, trials):
+    """Marginal 95% Wilson score interval for a binomial proportion."""
+    z = statistics.NormalDist().inv_cdf(0.975)
+    proportion = successes / trials
+    correction = z**2 / trials
+    divisor = 1 + correction
+    center = (proportion + correction / 2) / divisor
+    half_width = z * math.sqrt((proportion * (1 - proportion) + correction / 4) / trials) / divisor
+    return max(0.0, center - half_width), min(1.0, center + half_width)
+
+
+def write_hardware_table(root, captures):
+    def row(label, cells):
+        return ' & '.join([label, *map(str, cells)]) + r' \\'
+
+    lines = [
+        r'\begin{table}[tbp]', r'\centering', r'\small', r'\begin{tabular}{lrrr}', r'\toprule',
+        row('Observable', ['Identity', 'HOM', 'Pair mixing']),
+        r'\midrule',
+    ]
+    masks = sorted(
+        {mask for capture in captures for mask in capture['counts']},
+        key=lambda mask: (mask.count('1'), -int(mask, 2)),
+    )
+    for mask in masks:
+        lines.append(row(rf'\texttt{{{mask}}}', (capture['counts'].get(mask, 0) for capture in captures)))
+
+    totals = [capture['total'] for capture in captures]
+    coincidences = [capture['coincidence'] for capture in captures]
+    paired_counts = list(zip(coincidences, totals, strict=True))
+    intervals = [wilson(count, total) for count, total in paired_counts]
+    caption = (
+        'TGCC threshold detections on 30 November 2026. Bits follow logical output order $0,1,2,3$. '
+        'Unlisted nonempty patterns have zero recorded counts. The denominator is the returned nonempty '
+        r'sample for each acquisition. Job identifiers are given in \cref{app:tgcc-provenance}. '
+        'The intervals describe within-acquisition counting uncertainty under independent '
+        'Bernoulli sampling. Transmittances are provider values recorded at submission.'
+    )
+    lines.extend([
+        r'\midrule',
+        row('Nonempty records', totals),
+        row('Two-click records', coincidences),
+        row(r'Two-click rate (\%)', (f'{100 * count / total:.2f}' for count, total in paired_counts)),
+        row(r'95\% Wilson interval (\%)', (f'[{100 * low:.2f}, {100 * high:.2f}]' for low, high in intervals)),
+        row(r'Provider transmittance (\%)', (f'{capture["transmission"]:.2f}' for capture in captures)),
+        r'\bottomrule', r'\end{tabular}',
+        rf'\caption{{{caption}}}', r'\label{tab:tgcc-pilot}', r'\end{table}',
+    ])
+    (root / HARDWARE_TABLE).write_text('\n'.join(lines) + '\n')
 
 
 def graph_rows():
@@ -151,13 +261,14 @@ def write_tables(root,evidence):
     unique=[next(g['unique_graphs'] for g in groups if g['n']==n) for n in sizes]
     caption=(f"Ideal final success means over {first['runs']} runs per method and size, with descriptive graph-cluster percentile intervals. "
              f"There are {first['nominal_instance_slots']} nominal graph slots per size but $G="+','.join(map(str,unique))+"$ unique labeled weighted graphs, respectively. "
-             f"Every run uses {first['objective_calls_per_run']} calls of {batch} training draws plus {first['heldout_attempts_per_run']} heldout draws ({first['total_attempts_per_run']} ideal attempts). "
-             "Optimizer repeats stay in the same graph cluster; these are not population significance intervals. Each penalty parameter is a separate fully charged run. No hardware shots.")
+             f"Each trained run uses {first['objective_calls_per_run']} calls of {batch} training draws plus {first['heldout_attempts_per_run']} held-out draws ({first['total_attempts_per_run']} ideal attempts). "
+             "Intervals keep optimizer repeats in the same graph cluster and describe variation within the tested grid. "
+             "The uniform sampler and each penalty strength receive the full draw budget. No hardware shots were used.")
     lines.extend([r'\hline',r'\end{tabular}',r'\caption{'+caption+'}',r'\label{tab:e05b}',r'\end{table}'])
     (root/OUTPUTS[2]).write_text('\n'.join(lines)+'\n')
     lines=[r'\begin{table}[t]',r'\centering',r'\begin{tabular}{ccc}',r'\hline',r'$\eta$ & Best $N$ per attempt & Best $N$ per injected photon \\',r'\hline']
     for row in loss_rows(loss):lines.append('$'+latex_fraction(row['eta'])+'$ & $'+tex_set(row['per_attempt'])+'$ & $'+tex_set(row['per_photon'])+r'$ \\')
-    lines.extend([r'\hline',r'\end{tabular}',r'\caption{Exact source choices from the preserved P37 rational grid at $m=8$, targeting exactly $m/2$ threshold clicks. All maximizing sources are listed, including ties. The criteria maximize success per attempt and success divided by injected photon number, respectively. This is Haar-averaged feasibility with loss, not graph optimization or a fixed-device waiting-time claim.}',r'\label{tab:losses}',r'\end{table}'])
+    lines.extend([r'\hline',r'\end{tabular}',r'\caption{Exact source choices at $m=8$ from a rational transmission grid. Acceptance requires exactly $m/2$ threshold clicks. The columns list all maximizing source sizes, including ties, for Haar-averaged acceptance per attempt and per injected photon.}',r'\label{tab:losses}',r'\end{table}'])
     (root/OUTPUTS[3]).write_text('\n'.join(lines)+'\n')
     return counts
 
@@ -243,6 +354,7 @@ def build(root,archive=None):
     evidence=load_evidence(root,archive)
     for name in OUTPUTS:(root/name).parent.mkdir(parents=True,exist_ok=True)
     counts=write_tables(root,evidence);figures(root,evidence)
+    write_hardware_table(root,evidence['hardware'])
     for name,path in evidence['input_paths'].items():require(sha(path)==evidence['input_hashes'][name],'Input changed during build: '+name)
     manifest=dict(schema_version=1,generator=dict(path=GENERATOR,sha256=sha(Path(__file__))),
                   inputs=[dict(path=name,sha256=digest) for name,digest in sorted(evidence['input_hashes'].items())],
@@ -251,7 +363,9 @@ def build(root,archive=None):
                   pdf_metadata=dict(CreationDate=FIXED_DATE.isoformat(),ModDate=FIXED_DATE.isoformat(),font_family='DejaVu Sans',fonttype=42),
                   semantics=['No manually supplied performance values','Exact rational source selection and computed four-vertex graph controls',
                              'E05b intervals are descriptive graph-cluster intervals; same graphs trained and evaluated',
-                             'Only supervised preserved P33 captures; no root P33 data','Artifact generation reruns no experiment; P40 is a registered local prediction check, never hardware'])
+                             'Only supervised preserved P33 captures; no root P33 data',
+                             'TGCC threshold counts are bound to three published acquisition records; denominators are returned nonempty detections',
+                             'Artifact generation reruns no experiment; P40 is a local prediction check'])
     (root/MANIFEST).write_text(json.dumps(manifest,sort_keys=True,indent=2)+'\n');check(root,archive);return manifest
 
 

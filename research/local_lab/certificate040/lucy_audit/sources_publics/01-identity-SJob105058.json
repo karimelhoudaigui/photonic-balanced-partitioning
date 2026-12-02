@@ -1,0 +1,194 @@
+{
+  "acquisition": 1,
+  "analysis_checks": {
+    "identity_routing": {
+      "ideal": "1 and 1 (lossless, threshold)",
+      "single_click_in_modes_0_1": {
+        "estimate": 1.0,
+        "high": 1.0,
+        "low": 0.9961191170702519,
+        "successes": 986,
+        "trials": 986
+      },
+      "two_click_on_expected_pattern_1100": {
+        "estimate": 1.0,
+        "high": 1.0,
+        "low": 0.7846891972623643,
+        "successes": 14,
+        "trials": 14
+      }
+    },
+    "single_click_mode_distribution": {
+      "identity": {
+        "assumption": "equal transmission of both inputs; bunched pairs give one click",
+        "ideal_lossless_equal_transmission": [
+          0.5,
+          0.5,
+          0.0,
+          0.0
+        ],
+        "max_abs_deviation": 0.030425963488843855,
+        "observed": {
+          "0": {
+            "estimate": 0.4695740365111562,
+            "high": 0.5007829827717198,
+            "low": 0.4386012494552425,
+            "successes": 463,
+            "trials": 986
+          },
+          "1": {
+            "estimate": 0.5304259634888439,
+            "high": 0.5613987505447575,
+            "low": 0.49921701722828016,
+            "successes": 523,
+            "trials": 986
+          },
+          "2": {
+            "estimate": 0.0,
+            "high": 0.003880882929748036,
+            "low": 0.0,
+            "successes": 0,
+            "trials": 986
+          },
+          "3": {
+            "estimate": 0.0,
+            "high": 0.003880882929748036,
+            "low": 0.0,
+            "successes": 0,
+            "trials": 986
+          }
+        },
+        "single_click_events": 986
+      }
+    }
+  },
+  "analysis_sha256": "a47fc3ac982a3ee106ed117824b8856f2b91fea79fc4f6acea1e9b87687d712a",
+  "authorization_sha256": "c2cd5e5413f1bd259c4fc7de15f8388019403fb728c9c4fa6d8e182afda3b8aa",
+  "blocked_attempts_before_submission": [
+    {
+      "output": "lucy-identity-capture-01--",
+      "reason": "platform_status calibration",
+      "stage": "querying_live_specs",
+      "utc": "2026-11-30T12:10:10Z"
+    },
+    {
+      "output": "lucy-identity-capture-01",
+      "reason": "platform_status calibration",
+      "stage": "querying_live_specs",
+      "utc": "2026-11-30T12:11:51Z"
+    }
+  ],
+  "budget": {
+    "ledger_entry": "entry-01",
+    "max_samples": 1000,
+    "max_shots": 1000,
+    "pilot_cumulative_shots_reserved": 1000
+  },
+  "circuit_id": "identity",
+  "command": "python3 -m photonic_balanced_partitioning.hardware.lucy_threshold run --execute-qpu --plan results/qpu/lucy-identity-plan-01/plan.json --authorization qpu/lucy-tgcc-identity.local.json --output results/qpu/lucy-identity-capture-02",
+  "evidence_kind": "hardware_threshold_capture",
+  "job_id": "SJob105058",
+  "limits": [
+    "shots are provider nonempty detections, not emission attempts",
+    "no unconditional/physical TV or per-attempt rate is computed",
+    "events with photons on omitted modes are discarded by the provider",
+    "Wilson intervals assume iid Bernoulli; no drift correction"
+  ],
+  "native_files_sha256": {
+    "job-identifiers.json": "99adae1fe905cbfed4b0b070ebf609000c70c9838c959ef8e2ba028a8d35a2da",
+    "live-specs.json": "04bf7955ea9a32467b4297c1ed50bf52eb63d62a0b1559e6048cc558fac47d26",
+    "perceval-result.json": "b70aed88c330523df7541f5ab5576623599d8fde67632e6339aa87d5fd099cc4",
+    "receipt.json": "79fcf4b78169b27944390cccb9e0031a16f70b30d2df5c09b735f78833210afc",
+    "request.job": "5176ba94c4eb6d0df41e991bf6812cd5d74720effd9b7ec000c9dc590905b84e",
+    "request.json": "31fe9a1b9ffadc7762d0ba03eb6e27b234fc5d85645416b0d6113c2df1ba1c30",
+    "threshold-counts.json": "1cdd24c35b1159e63208479ae34b4ca3e8e15f041fa017c3b4a1021b915c67c7",
+    "vendor-metadata.json": "2364f5b32653106b94cb9c294d9dcd28c2d1870f40457490835f21d34bf4d33e",
+    "vendor-result.res": "e1315c384a64e4cca871dfb07c7a73f26ac6d3ff9cffa360d3aeb26a7410c2d1"
+  },
+  "native_location": "TGCC ~/photonic-balanced-partitioning/results/qpu/lucy-identity-capture-02 (copy on operator Mac); git-ignored",
+  "parameters": {
+    "final_mode_number": 4,
+    "min_detected_photons": 1,
+    "use_photon_recycling": false
+  },
+  "physical_input": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "plan_sha256": "8e60461b3ceb3bdef6ca378396fd11952288ca629995100ffae1cbc2f8b43f14",
+  "platform": {
+    "detector": "threshold",
+    "provider_name": "qpu:bellatrix",
+    "provider_type": "PHYSICAL",
+    "route": "qlmaas.qpus.QuandelaQPU"
+  },
+  "provider_declared_after_job": {
+    "HOM (%)": 91.1,
+    "Transmittance (%)": 2.84,
+    "g2 (%)": 2.14,
+    "queried": "2026-11-30T13:07:53Z"
+  },
+  "provider_declared_at_submission": {
+    "Clock (MHz)": 5,
+    "HOM (%)": 91.56,
+    "Transmittance (%)": 2.82,
+    "g2 (%)": 1.94
+  },
+  "provider_extra_fields": {
+    "logical_perf": 1,
+    "physical_perf": 0.0019706142881564435,
+    "semantics": "provider-defined, undocumented here; NOT converted to emission attempts"
+  },
+  "schema": "pbp.lucy-acquisition-record.v1",
+  "source": {
+    "adapter_sha256": "7416462a633ddec8340d1e027c0b9bb4a21a327908a05ccd86de3fc290a1b816",
+    "git_commit": "0ff247c62e0890c30fe8a57dbb98bc15a889734c",
+    "git_commit_source": "git",
+    "packages": {
+      "myqlm": "1.14.1",
+      "numpy": "2.5.5",
+      "perceval-interop": "1.2.5",
+      "perceval-quandela": "1.2.3",
+      "qlmaas": "1.14.1"
+    },
+    "python": "3.12.3"
+  },
+  "threshold_counts": [
+    {
+      "count": 523,
+      "state": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "count": 463,
+      "state": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "count": 14,
+      "state": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "timeline_utc": {
+    "ended": "2026-11-30T12:49:03.36Z",
+    "live_specs_checked": "2026-11-30T12:20:08.843005+00:00",
+    "note": "platform in calibration ~12:42, job waited in queue",
+    "started": "2026-11-30T12:48:49.36Z",
+    "submitted": "2026-11-30T12:20:08.94Z (qlmaas JobInfo)"
+  }
+}

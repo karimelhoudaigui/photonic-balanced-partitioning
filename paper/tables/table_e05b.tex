@@ -14,6 +14,6 @@ Product Bernoulli penalty ($\lambda=10$) & \shortstack{0.199\\{[0.127, 0.270]}} 
 Uniform feasible & \shortstack{0.528\\{[0.333, 0.718]}} & \shortstack{0.175\\{[0.100, 0.277]}} & \shortstack{0.060\\{[0.036, 0.086]}} \\
 \hline
 \end{tabular}
-\caption{Ideal final success means over 36 runs per method and size, with descriptive graph-cluster percentile intervals. There are 12 nominal graph slots per size but $G=9,9,10$ unique labeled weighted graphs, respectively. Every run uses 120 calls of 256 training draws plus 4096 heldout draws (34816 ideal attempts). Optimizer repeats stay in the same graph cluster; these are not population significance intervals. Each penalty parameter is a separate fully charged run. No hardware shots.}
+\caption{Ideal final success means over 36 runs per method and size, with descriptive graph-cluster percentile intervals. There are 12 nominal graph slots per size but $G=9,9,10$ unique labeled weighted graphs, respectively. Each trained run uses 120 calls of 256 training draws plus 4096 held-out draws (34816 ideal attempts). Intervals keep optimizer repeats in the same graph cluster and describe variation within the tested grid. The uniform sampler and each penalty strength receive the full draw budget. No hardware shots were used.}
 \label{tab:e05b}
 \end{table}

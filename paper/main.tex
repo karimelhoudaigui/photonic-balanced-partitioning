@@ -22,13 +22,13 @@
 \newcommand{\succp}{P_{\mathrm{succ}}}
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \input{tables/validated_numbers}
-\title{Collision-Aware Certification and Resource Accounting\\for Photonic Graph Bisection}
+\title{Collision Certificates and Resource Accounting in Photonic Graph Bisection}
 \author{}
-\date{24 November 2026}
+\date{2 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A passive interferometer preserves photon number, but its outputs need not encode valid balanced graph partitions. We study when collision information permits a quantitative replacement of its full bosonic output law by independent distinguishable particles, and what this permits one to claim about photonic optimization. For orthonormal occupied orbitals, a positive floor $c$ on every nonzero output intensity and an expected collision-pair count $M<c^2/2$ imply an explicit total-variation bound with leading upper envelope $M/(2c)$ at fixed $c$. A balanced two-photon family makes this coefficient sharp at $c=1/2$; a growing balanced spectator family shows why collision probability alone is insufficient. We give a complete proof while identifying its established permanent, cycle and rounding ingredients. We also prove a finite source-selection phase diagram under uniform loss: Haar-averaged threshold feasibility has two candidate source sizes per attempt and four per injected photon. These are feasibility results, not graph-quality enrichment. Finally, a reconciliation of all \ErunCount{} archived equal-budget runs at $n=4,6,8$ finds lower mean final success for the bosonic model than for its independently trained distinguishable control at each size. The recorded data establish no optimization advantage. A locally tested, explicitly offline Perceval pilot specifies the measurements needed for a future hardware comparison; no QPU data are reported. Originality of the complete density composition remains an open attribution question.
+Output collisions govern the cost of reading balanced graph partitions from passive interferometers. We derive a sufficient condition for replacing the full bosonic output law by independent distinguishable particles. For orthonormal occupied orbitals, a floor \(c>0\) on every positive output intensity and a mean bosonic collision-pair count \(M<c^2/2\) give a total variation bound with leading upper envelope \(M/(2c)\) at fixed \(c\). A balanced two-photon family attains the coefficient at \(c=1/2\). At fixed average density, a spectator construction shows that collision probability alone gives no such approximation. For Haar-averaged threshold feasibility under uniform loss, we prove that the optimal source size depends on whether resources are counted per attempt or per injected photon. In \ErunCount{} equal-draw runs on graphs of \(n=4,6,8\) vertices, the bosonic procedure attained lower mean final success than its independently trained distinguishable counterpart at every size. Two-photon measurements at TGCC yielded \(14\), \(1\), and \(15\) two-click events per \(1{,}000\) nonempty records for identity, Hong--Ou--Mandel, and disjoint-support mixing. The reduction in the interference setting is consistent with coincidence suppression within the calibration and counting limits of the pilot. We derive a threshold coincidence statistic for a prepared follow-up on the sharp family. Its hardware acquisition is pending.
 \end{abstract}
 \input{sections/01_introduction}
 \input{sections/02_model}
@@ -37,8 +37,10 @@ A passive interferometer preserves photon number, but its outputs need not encod
 \input{sections/05_experiments}
 \input{sections/06_pilot}
 \input{sections/07_discussion}
+\clearpage
 \bibliographystyle{plain}
 \bibliography{references}
+\clearpage
 \appendix
 \input{appendices/proofs}
 \input{appendices/reproducibility}

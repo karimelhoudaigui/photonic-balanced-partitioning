@@ -1,0 +1,58 @@
+{
+  "scope": "readonly_public_artifact_audit_and_new_mathematical_protocol_not_executed",
+  "date": "2026-11-30",
+  "repository": "karimelhoudaigui/photonic-balanced-partitioning",
+  "public_ref_read": "laurent/lucy-qpu-pilot",
+  "branch_head_commit_not_resolved": true,
+  "local_HEAD_ref_read": "research/p45-positive-discovery",
+  "local_ref_value_at_2026_11_30_16_51_43_UTC": "a187da0548b73abc047697f23c28adc5b0b93153",
+  "git_commands_executed": false,
+  "qpu_account_or_provider_calls": 0,
+  "scientific_jobs_or_imports": 0,
+  "native_TGCC_bytes_read": false,
+  "existing_statistics_recomputed": false,
+  "public_snapshot_UTF8_strings_compared_exactly_with_connector_response": true,
+  "user_note_SHA256": "6a86ba0d5320e2692bb9f35794de166f557409d63e9d9d978ecff1923d5af35c",
+  "guide_git_blob": "ec55121be3112d9f7f978a08989bb49cf5a5a66d",
+  "public_sources": [
+    {
+      "repository_path": "qpu/tgcc/acquisitions/01-identity-SJob105058.json",
+      "git_blob": "58e7511834dd030291bee0919b5f7d93030e962a",
+      "snapshot_SHA256": "fb2910d6fc079e995658ef5ccbe18f734de98438395392c0823a705b446a6aae"
+    },
+    {
+      "repository_path": "qpu/tgcc/acquisitions/02-hom-SJob105078.json",
+      "git_blob": "e7d8432a1f06d0b8fea5fd81d637706c02189701",
+      "snapshot_SHA256": "96fca741cc76819e759e57015732cdfeca9aed7859bde7caeee54e1c891f7d99"
+    },
+    {
+      "repository_path": "qpu/tgcc/acquisitions/03-pair_mixing-SJob105083.json",
+      "git_blob": "3694b7d54706ca37d34c06ecf5ded59155fb0c7b",
+      "snapshot_SHA256": "6d46a50b0d7ef733c423e91dc5eb8abcdc97033e244c14843f3cd8a50f1d1f1b"
+    },
+    {
+      "repository_path": "qpu/tgcc/acquisitions/pilot-analysis-2026-11-30.json",
+      "git_blob": "fa9a37955a379e2f11b2fcf4fb35e02ef78189cb",
+      "snapshot_SHA256": "9492c882ca627aefeb317636a15f9a315f2d52d4f159a0e05fab366ee93938bb"
+    },
+    {
+      "repository_path": "qpu/tgcc/lucy-probe-2026-11-30.json",
+      "git_blob": "e2bebdfe7b26ec750a8e74857684592682fc7adb",
+      "snapshot_SHA256": "c8d7eb1ca6416b6abd7aa55a64463b0ab3c0161c8d733e5c4655a7071f814c0a"
+    }
+  ],
+  "native_vendor_result_SHA256_reported_not_rechecked": {
+    "SJob105058": "e1315c384a64e4cca871dfb07c7a73f26ac6d3ff9cffa360d3aeb26a7410c2d1",
+    "SJob105078": "7a95f536eb9ab105fe41ca6bb5b54f2a0472f5da300f22105da73d8f7b2d3470",
+    "SJob105083": "5a0b6a6ab00c4c3672f53d2a84ad578e59f56299d5bc5082a5c6b5080ec381ac"
+  },
+  "P40_contract_SHA256": "30dbbdae5aa2d0c89eb936f7700e5808cde49f215c5118011f10f8fd2e70c4a2",
+  "claims": {
+    "hardware_new_authentication": false,
+    "PNR_reconstruction": false,
+    "full_physical_TV_estimation": false,
+    "optimization_advantage": false,
+    "P40_conditional_threshold_design": "mathematical_new_design_under_stated_instrument_assumptions",
+    "novelty_established": false
+  }
+}

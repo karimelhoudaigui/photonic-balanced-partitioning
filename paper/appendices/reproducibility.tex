@@ -1,21 +1,51 @@
-\section{Reproduction, evidence and measurement conventions}\label{app:repro}
-\paragraph{Single data source.}
-The accepted recovery directory is \path{results/validated/} with dated subdirectory \path{recovery_2026-11-24/}. It contains \path{summary.json}, per-run \path{benchmark.csv}, campaign inventory and source hashes. The publication generator reads these and the pinned P33/P37 raw records, emits every numerical table, figure and macro used here, and writes \path{paper/publication_manifest.json}. Its check mode rejects stale sources or divergent generated tables. Constants in graph and analytic model tables are independently computed from their definitions. No hand-entered performance table is used.
+\section{Reproducibility supplement}\label{app:repro}
 
-\paragraph{Commands.}
-With the pinned project extras installed, run the following from the repository root:
+\subsection{Data and artifact map}
+
+The machine-readable publication manifest, \path{paper/publication_manifest.json}, records the input, generator and output hashes for the numerical tables, figures and macros. The build reads the preserved records listed below. Its check mode detects changes to their bytes or to the derived artifacts.
+
+\paragraph{Optimization benchmark (E05b).} The \ErunCount{} runs in \cref{tab:e05b,fig:e05b} retain nominal grid weights and each of the recorded penalty strengths. The archive contains the grouped summary, per-run benchmark, campaign inventory and source hashes. The inventory distinguishes byte-verified results, missing source snapshots, failed attempts and unattributed copies. The deterministic reconciliation used recorded configurations, per-run outputs and training count traces. Historical drivers that overwrite fixed paths were left in the archive. Reconciliation does not constitute a fresh replication of training.
+\par\noindent\path{results/validated/recovery_2026-11-24/}
+
+\paragraph{Collision certificate (P33).} The supervised primary and replication records in \path{results/P33_density_supervised/20261122T014822Z/} supply the complete-law grid and the separate certificate-only entries. The unattributed root-level P33 copies were excluded. The independent audit reports full-law and Perceval comparison tolerances. The archived exact rare-event example has a twofold success ratio and diverging waiting times, and admits a correlated classical control.
+
+\paragraph{Loss and source choice (P37).} \path{experiments/P37_loss_source/run/} contains the exact rational grid and root enclosures used for \cref{fig:loss,tab:losses}. The checked sizes are $m\in\{8,10,12,16,24,32,48,64\}$. Each uses the fixed transmissions $\{1/4,1/2,3/4,9/10,99/100,1\}$ and the boundary grid $\eta=1-(2j+1)/(4m)$ for $j=0,\ldots,7$. The \SourceProbabilityCount{} probability checks and \SourceBracketCount{} bracket checks establish finite agreement. The bracket checks also cover $m=128$. The proof in \cref{app:source} establishes the all-$m$ claims under the theorem's assumptions.
+
+\paragraph{Four-mode follow-up (P40).} The archive contains the registered \CalibrationCellCount{} local model cells, the full loss-sector laws, and the unitary and circuit exports. The advance contract is \path{research/P40_SHARPNESS_PILOT_CONTRACT.md}. The execution receipt and portable replay are described in \path{docs/P40_REPRODUCTION.md}. These records cover local Perceval calculations. Acquisition on a QPU for this family remains pending.
+\par\noindent\path{results/validated/P40_sharpness_pilot_2026-11-24/}
+
+\subsection{Threshold acquisition provenance}\label{app:tgcc-provenance}
+
+The 30 November 2026 records from Laurent correspond to identity (\texttt{SJob105058}), Hong--Ou--Mandel (\texttt{SJob105078}) and disjoint-support mixing (\texttt{SJob105083}). The exports identify the physical backend as \texttt{qpu:bellatrix}. The jobs used Perceval 1.2.3 through Perceval Interop and QLMaaS. The recorded requests specified four final modes, at least one detected photon and photon recycling disabled. These are requested values. The provider filter retains nonempty returns on the requested modes, and the exports provide no number of emission attempts. All recorded bit patterns, including the two HOM clicks outside ideal support, contribute to \cref{tab:tgcc-pilot}.
+
+Snapshots of the three exports~\cite{tgccpilot2026} and their Git blob identifiers and SHA-256 digests are recorded under \path{research/local_lab/certificate040/}, in the \texttt{lucy\_audit} directory and its \path{PROVENANCE.json}. The publication generator verifies the exports and computes the marginal Wilson intervals. Laurent retains the native records at TGCC. Their published digests are recorded in the exports and were not independently checked against the native bytes.
+
+\subsection{Protocols, corrections and evidence boundaries}
+
+The E01 Haar survey used size-dependent numbers of circuits. In particular, its $n=10$ sample is smaller than the $n\le8$ samples. It supplies no trained $n=10,12$ optimization evidence. E02 optimized a loss based on the optimum mask and serves as a state-preparation diagnostic. E03--E04 compare small-instance objectives and optimizers. E06--E09 examine structural baselines, spectral information, coherence and label sensitivity. A comparison of oracle preparation with Haar sampling cannot establish optimum-blind optimization performance. P21 provides balanced random search, exchange and graph-aware controls with a separate cut-query budget. The exact provenance and resource units are in the campaign inventory. Anti-oracle tests verify the separation of cost access and optimal-state labels in the public training interface.
+
+The low-rank mean calculation (P35) supplies a classical evaluation of a threshold objective consistent with product-state counting methods~\cite{ivanov2020}. Its earlier resource-guard defect and independent post-fix receipt are documented in \path{reports/P35_POSTFIX_RESOURCE_REVIEW.md}. The P39 exact construction refutes a proposed curved envelope for an auxiliary pinched-state metric at leakage $18/25$ for a three-photon, nine-mode circuit. The measured output total variation in that example is below the proposed curve. The general measured inequality $\TV\le\delta$ remains open. The archive retains failed searches and nonconverged solver outputs with their original classifications. The authenticated ObliQ static optical kernel was checked against its archive, Fock calculations and Perceval. Literal and physically corrected angle conventions are recorded separately.
+
+Several numerical diagnostics explain corrections to earlier versions. A graph-independent Haar success probability of $0.2$ would contradict the graph-dependent multiplicity in \cref{tab:graphs}. For \cref{eq:all_detected}, illustrative inputs $k=4$, $\eta=0.9$, $\succp(1)=0.537$ give $0.3523257$ in place of the previously quoted $0.381$. These inputs are arithmetic illustrations and do not serve as a reproduced optimized-circuit datum. The block matrix $\sqrt\eta U\oplus\sqrt{1-\eta}I$ is not a unitary dilation of loss. The loss implementation instead averages the surviving input subsets when loss is uniform. Internal-mode creation calculations and local Perceval calculations were used as controls for the partial-distinguishability model.
+
+A retained tiny-angle cancellation example shows that the floating implementation can understate an exact upper bound. The numerical diagnostic therefore needs verified error control before use as a rigorous enclosure. The exact certificate is independent of this finite-precision limitation. Prior independent proof reviews of P33 and P37 refer to exact hashed statements. Physics, optimization and reproducibility reviews of the earlier draft are archived under \path{reports/manuscript_review_2026-11-24/}. These reviews and finite checks do not determine the originality of the full composition. Unsupported gain tables and earlier manuscript versions remain available in Git. The campaign inventory marks incomplete source snapshots and distinguishes them from fully recorded replications.
+
+\subsection{Building the article from existing records}
+
+Use the pinned Python dependencies and an installed Tectonic compiler. The commands below rebuild and verify the publication artifacts. The archival reconciliation and hardware tools are listed with help flags to expose their interfaces without executing an acquisition or replacing any raw data.
+
 \begin{verbatim}
 python scripts/reconcile_experiments.py --help
 python scripts/build_publication.py
 python scripts/build_publication.py --check
 python -m pytest tests/ -q
 tectonic --untrusted --keep-logs paper/main.tex
+python scripts/verify_manuscript.py
 python -m photonic_balanced_partitioning.hardware --help
 \end{verbatim}
-The reconciliation help lists the exact destination rules; existing archived raw files are never targets. The source package pins numerical and Perceval dependencies. Tectonic is external build infrastructure. The execution report records the actually observed compiler, commands, test counts and source revision. No remote QPU is needed for this sequence.
 
-\paragraph{Evidence boundaries.}
-P33 and P37 have prior independent proof reviews of exact hashed statements; the revised paper is additionally reviewed across physics, optimization and reproducibility scopes. Finite tests, reviewers' agreement and compilation are not proofs of originality. Historical manuscripts and unsupported gain tables remain recoverable in Git, but are withdrawn from the current article. Some archive manifests have incomplete source snapshots; these limitations are explicit in the campaign inventory. No unavailable campaign is treated as newly replicated.
+The reconciliation help gives the permitted output destinations. The versioned receipts record compiler, command, source revision and test metadata for the corresponding checks. Raw and derived data have separate storage.
 
-\paragraph{Observables.}
-An emission attempt may fail before injection. A successfully injected $N$-photon trial may lose photons before detection. A detected occupation is a PNR vector, or a threshold click vector under a specified detector map. A collision-free occupation satisfies $t_i\le1$; a direct valid graph encoding additionally has $|t|=k$. An optimal event is valid and has cost $C^*$, used retrospectively on these exactly solvable small graphs. Conditional valid-event and attempt-normalized probabilities have distinct denominators. Raw hardware records, if later acquired, must be immutable; preprocessing, excluded events and denominator provenance belong in separate derived files.
+\subsection{Denominator conventions}
+
+An emission attempt can fail before injection. A successfully injected $N$-photon trial can lose photons before detection. The detector map records either a photon-number-resolving (PNR) vector or a threshold click vector. In the occupation model $t_i\le1$ defines collision freedom, and the direct encoding additionally requires $|t|=k$. The retrospective optimum $C^*$ is used for evaluation on exactly solvable small graphs. Feasible-event, nonempty-return and attempt-normalized rates have different denominators. An attempt-normalized estimate requires the count of all relevant attempts, including those absent from the returned sample.

@@ -7,7 +7,7 @@
   },
   "generator": {
     "path": "scripts/build_publication.py",
-    "sha256": "56b615abc71cbf33d29a75936b111c14c448c5f489ce0b31a115d43c881153b0"
+    "sha256": "4a87fb79ef73155758102f8e020831ed77ec44fd2b5d157277e56bc5563445b8"
   },
   "inputs": [
     {
@@ -25,6 +25,22 @@
     {
       "path": "research/P40_SHARPNESS_PILOT_CONTRACT.md",
       "sha256": "30dbbdae5aa2d0c89eb936f7700e5808cde49f215c5118011f10f8fd2e70c4a2"
+    },
+    {
+      "path": "research/local_lab/certificate040/lucy_audit/PROVENANCE.json",
+      "sha256": "536faf3dc580c3ed30bfa6cc693a3b8c55388439d0bb748d42d1828849f7196e"
+    },
+    {
+      "path": "research/local_lab/certificate040/lucy_audit/sources_publics/01-identity-SJob105058.json",
+      "sha256": "fb2910d6fc079e995658ef5ccbe18f734de98438395392c0823a705b446a6aae"
+    },
+    {
+      "path": "research/local_lab/certificate040/lucy_audit/sources_publics/02-hom-SJob105078.json",
+      "sha256": "96fca741cc76819e759e57015732cdfeca9aed7859bde7caeee54e1c891f7d99"
+    },
+    {
+      "path": "research/local_lab/certificate040/lucy_audit/sources_publics/03-pair_mixing-SJob105083.json",
+      "sha256": "6d46a50b0d7ef733c423e91dc5eb8abcdc97033e244c14843f3cd8a50f1d1f1b"
     },
     {
       "path": "results/P33_density_supervised/20261122T014822Z/audit/manifest.json",
@@ -98,11 +114,11 @@
     },
     {
       "path": "paper/tables/table_e05b.tex",
-      "sha256": "fbc882ed1547115e7f7a647b229c96e279c96b5530cc75b69e3b6ab1f7266525"
+      "sha256": "ad8361238ff4607998ccd0a60548905a8d3547c946df8c774960e6282992d687"
     },
     {
       "path": "paper/tables/table_losses.tex",
-      "sha256": "e9a94941926a3d16ead688047c8d3cfed99a838088ad0f04689661a7a065774f"
+      "sha256": "06ad2497de91caa384af4a65ab44a5e197a7e048e122ebc479685a35c01bc28e"
     },
     {
       "path": "paper/figures/fig_e05b.pdf",
@@ -115,6 +131,10 @@
     {
       "path": "paper/figures/fig_loss_source.pdf",
       "sha256": "02d3a2f15f64425bab1d76122c0495fed7d9b69828b3fa6e38ec0e9f0a47ac0b"
+    },
+    {
+      "path": "paper/tables/table_tgcc_pilot.tex",
+      "sha256": "1c44fb4e3271ddcda711c8803196961ca4e1ae03389043bb97353836418cfa9f"
     }
   ],
   "pdf_metadata": {
@@ -129,7 +149,8 @@
     "Exact rational source selection and computed four-vertex graph controls",
     "E05b intervals are descriptive graph-cluster intervals; same graphs trained and evaluated",
     "Only supervised preserved P33 captures; no root P33 data",
-    "Artifact generation reruns no experiment; P40 is a registered local prediction check, never hardware"
+    "TGCC threshold counts are bound to three published acquisition records; denominators are returned nonempty detections",
+    "Artifact generation reruns no experiment; P40 is a local prediction check"
   ],
   "software": {
     "matplotlib": "3.11.2",

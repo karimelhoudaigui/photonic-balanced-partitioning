@@ -1,6 +1,6 @@
 # Photonic balanced partitioning
 
-This repository studies collision-aware photonic graph bisection, sufficient classical-replacement certificates and physical resource accounting. The tested generic bosonic optimizer **has not demonstrated the sought benefit** over distinguishable and serious classical controls. No QPU measurement is reported.
+This repository studies collision-aware photonic graph bisection, sufficient classical-replacement certificates and physical resource accounting. The tested generic bosonic optimizer **has not demonstrated the sought benefit** over distinguishable and serious classical controls. The article reports three two-photon threshold acquisitions on the Quandela processor at TGCC.
 
 Start with the [rebuilt article PDF](paper/main.pdf), [scientific overview](docs/SCIENTIFIC_OVERVIEW.md), [integrity audit](reports/SCIENTIFIC_INTEGRITY_AUDIT.md) and [publication assessment](reports/PUBLICATION_READINESS.md). The single primary thesis is the density-qualified certificate, supported by a loss/source theorem and an honest negative benchmark. Originality of the full certificate composition remains unresolved.
 
@@ -8,7 +8,7 @@ Start with the [rebuilt article PDF](paper/main.pdf), [scientific overview](docs
 
 | Besoin | Point d'entrée |
 | --- | --- |
-| **Dernier article PDF** | **[paper/main.pdf](paper/main.pdf)** — 16 pages, version du 24 novembre 2026 |
+| **Dernier article PDF** | **[paper/main.pdf](paper/main.pdf)** — 20 pages, version anglaise révisée du 2 décembre 2026 |
 | **Sources LaTeX complètes** | **[paper/main.tex](paper/main.tex)** et [guide de construction](paper/README.md) |
 | Résultats, preuves et reproductions | [Catalogue des résultats](results/README.md), [état scientifique](STATUS.md) |
 | **Laurent : accès Lucy via TGCC** | **[docs/LUCY_TGCC.md](docs/LUCY_TGCC.md)** — environnement, plan local, specs, lancement autorisé et analyse |
@@ -16,11 +16,10 @@ Start with the [rebuilt article PDF](paper/main.pdf), [scientific overview](docs
 | Archives PDF, LaTeX et dossier Lucy | [Téléchargements et empreintes](deliverables/README.md) |
 | Reprendre dans VS Code | Ouvrir ce dossier ; `Terminal → Run Task` : tests, vérification de l'article, pilote local, plan Lucy |
 
-Le PDF livré et ses sources sont préservés. La partie QPU du manuscrit décrit
-une expérience à réaliser ; aucun résultat Lucy n'est revendiqué. Le nouveau
-lanceur emploie la passerelle officielle CEA et nécessite une autorisation
-explicite pour un plan précis. Sa validation locale utilise un transport simulé ;
-l'accès réel au compte TGCC et les capacités PNR restent à vérifier.
+La section 6 présente les trois acquisitions de Laurent sur TGCC et leurs
+limites de calibration. Le protocole complémentaire P40 a été vérifié en
+simulation locale. Son acquisition QPU reste à réaliser. Le supplément en
+annexe C documente les relevés, les identifiants et la reproduction des tableaux.
 
 ## Reproduce locally
 
@@ -53,7 +52,7 @@ Use a new output directory. This executes all seven local preparation/analysis c
 - `optimization`: optimum-blind loss interface; success-to-known-optimum belongs to retrospective evaluation.
 - `noise`: bounded internal-state Gram interference and full loss sectors, with numerical diagnostics.
 - `hardware`: offline circuit/reference/export/count-analysis pipeline and separately guarded Lucy/TGCC adapter.
-- `results/validated/recovery_2026-11-24/`: the single publication dataset; all756 E05b runs reconstructed, with source hashes and documented provenance gaps.
+- `results/validated/recovery_2026-11-24/`: all 756 E05b runs reconstructed, with source hashes and documented provenance gaps.
 - `experiments/`, prior `results/`, `theory/`, `research/`: unchanged historical captures, proofs, contracts, counterexamples and source audits.
 - `paper/`: new LaTeX, generated tables/figures and PDF; historical unsupported article is retained in Git6154b46.
 - `reports/` and root registers: execution evidence, negative results, reviews, decisions and open obligations.
@@ -63,6 +62,6 @@ Historical manifests refer to their recorded source commits or frozen snapshots,
 
 The original algorithmic goal remains open. Tests, PDF compilation, local circuit export and novelty are different standards of evidence.
 
-Current delivery validation: **505 tests pass in the pinned Python venv**, including21 Lucy adapter tests with a mock transport; [commands and receipts](reports/LUCY_TGCC_DELIVERY.md). The [portable P40 replay](docs/P40_REPRODUCTION.md) also reproduces all45 physical-model cells. The [original recovery report](reports/RECOVERY_EXECUTION_REPORT.md) preserves the earlier484-test snapshot and its scientific/hardware limitations.
+The 24 November delivery passed **505 tests in the pinned Python venv**, including21 Lucy adapter tests with a mock transport; [commands and receipts](reports/LUCY_TGCC_DELIVERY.md). The [portable P40 replay](docs/P40_REPRODUCTION.md) also reproduces all45 physical-model cells. The [original recovery report](reports/RECOVERY_EXECUTION_REPORT.md) preserves the earlier484-test snapshot and its scientific/hardware limitations.
 
 [GitHub Linux verification](https://github.com/karimelhoudaigui/photonic-balanced-partitioning/actions/runs/45400833067) passed tests, archive checks and a fresh TeX/PDF build of the delivery commit. The separately extracted Laurent v2 packet passed46 local tests. No QPU client was used by either validation.

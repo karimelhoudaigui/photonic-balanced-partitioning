@@ -1,29 +1,45 @@
-\section{Physical and optimization model}\label{sec:model}
-Let $G=([n],E,w)$ be a simple undirected graph with even $n$, finite nonnegative edge weights and no self-loops. A balanced binary partition $x$ obeys $\sum_i x_i=n/2$ and has cost
+\section{Models and observables}\label{sec:model}
+
+\subsection{Graph bisection and full optical output laws}
+
+Let $G=([n],E,w)$ be a simple undirected graph with even $n$, finite nonnegative edge weights and no self-loops. A binary string $x$ describes a balanced bisection when $\sum_i x_i=n/2$. Its cut cost is
 \begin{equation}
  C_G(x)=\sum_{\{i,j\}\in E}w_{ij}|x_i-x_j|.\label{eq:cut}
 \end{equation}
-The strings $x$ and $1-x$ have the same cost but are distinct detection events. Exact enumeration uses both strings consistently when computing success probabilities. Symmetry reduction for classical search must not divide physical event counts by two.
+Complementary strings $x$ and $1-x$ have equal cost and represent two detection events. Both are counted when a classical enumeration identifies the optimal cut value and the optical success probability.
 
-For the direct encoding set $m=n$ modes and $k=n/2$ injected single photons in distinct inputs. More generally let $V\in\mathbb C^{m\times k}$ be the occupied columns of a passive lossless unitary, so $V^\dagger V=I_k$. The normalized bosonic input after the interferometer is $\prod_{a=1}^k(\sum_iV_{ia}a_i^\dagger)|0\rangle$. An output is a Fock occupation $t\in\mathbb N^m$ with $|t|=k$. Choose any list $y=(y_1,\ldots,y_k)$ with these multiplicities and write $t!=\prod_i t_i!$. The full laws for indistinguishable bosons and independent distinguishable particles with labels forgotten are
+The direct optical encoding uses $m=n$ modes and $k=n/2$ single photons injected in distinct inputs. We also consider arbitrary $m$ and $k$ with occupied columns $V\in\mathbb C^{m\times k}$ of a passive lossless unitary, so $V^\dagger V=I_k$. The state after the interferometer is $\prod_{a=1}^k(\sum_iV_{ia}a_i^\dagger)|0\rangle$. Write $t\in\mathbb N^m$ for an occupation with $|t|=k$, $y=(y_1,\ldots,y_k)$ for any ordered list with these multiplicities, and $t!=\prod_i t_i!$. For indistinguishable photons and independent distinguishable particles with labels forgotten, respectively, the probabilities are
 \begin{equation}
  p_b(t)=\frac{\left|\sum_{\sigma\in S_k}\prod_jV_{y_j,\sigma(j)}\right|^2}{t!},\qquad
  p_d(t)=\frac{\sum_{\sigma\in S_k}\prod_j|V_{y_j,\sigma(j)}|^2}{t!}.\label{eq:laws}
 \end{equation}
-Repeated output rows and their factorials are retained. The full Fock space has dimension $\binom{m+k-1}{k}$, whereas the collision-free sector has $\binom{m}{k}$ occupations. At $m=8,k=4$ these are $330$ and $70$. Photon-number conservation does not restrict the law to the latter sector; Hong--Ou--Mandel bunching gives the elementary counterexample~\cite{hom1987}.
+The repeated rows and factorials encode all occupations. There are $\binom{m+k-1}{k}$ Fock occupations and $\binom{m}{k}$ collision-free occupations. At $m=8,k=4$ the two counts are $330$ and $70$. A Hong--Ou--Mandel interferometer illustrates how number conservation can coexist with bunching~\cite{hom1987}.
 
-Let $F=\{t:|t|=k,\ t_i\le1\}$ denote valid direct encodings, and let $O_G\subset F$ be the set with minimum cut cost $C^*$. For an ideal injected attempt,
+\subsection{Validity, success and accessible objectives}
+
+A valid direct encoding lies in $F=\{t:|t|=k,\ t_i\le1\}$. Let $O_G\subset F$ be the set of strings of minimum cost $C^*$. For an ideal injected trial the success probability factors as
 \begin{equation}
  P_F=p(F)=P_{\CF},\quad P_{\opt\mid F}=p(O_G)/p(F),\quad
  \succp=p(O_G)=P_F P_{\opt\mid F}.\label{eq:success}
 \end{equation}
-The conditional probability is undefined if $P_F=0$. Under loss, having no collision does not imply having $k$ photons: vacuum and one-photon outcomes are also collision-free. Then $F$ must retain the condition $|t|=k$. In experiments, the denominator must specify emission attempts, successful injection, triggered acquisitions, or postselected detections. Without a measured attempt count, success per emission attempt is unidentified.
+The conditional quantity is undefined when $P_F=0$. With loss, the equality $P_F=P_{\CF}$ need not hold because the collision-free outcomes include states with fewer than $k$ photons. A reported rate must specify whether its denominator counts emission attempts, successful injections, triggers or retained detections. Estimating success per emission attempt requires the corresponding attempt count.
 
-Conditional energy $\E[C_G\mid F]$ is a valid accessible training statistic, but its acceptance cost must be reported. The subnormalized moment $\sum_{t\in F}p(t)C_G(t)$ alone can reward rejecting costly states. Examples of optimum-blind losses are
+Training can use the conditional cost $\E[C_G\mid F]$ and account explicitly for acceptance. Examples include
 \begin{equation}
  L_\mu=\E[C_G\mid F]+\mu(1-P_F),\qquad
  L_\gamma=\E[C_G\mid F]-\gamma\log P_F,\label{eq:train}
 \end{equation}
-and conditional lower-tail CVaR. An unconditional alternative assigns every rejected event an explicit cost $R\ge\max_{t\in F}C_G(t)$; $R=\sum_Ew_{ij}$ is available without solving the graph. With finite shots, normalization and no-valid-event handling require an explicit estimator. Our safe API accepts costs and feasibility but no $C^*$ or optimal-state mask. It does not make exact distribution access free.
+as well as conditional lower-tail CVaR with separately reported $P_F$. The subnormalized moment $\sum_{t\in F}p(t)C_G(t)$ can favor rejecting high-cost outcomes. An alternative is to assign each rejected trial a cost $R\ge\max_{t\in F}C_G(t)$, for example $R=\sum_Ew_{ij}$. Finite-shot training specifies how to estimate conditional costs and score a batch with zero feasible events. Its information consists of costs and feasibility. Exact access to a complete output distribution would incur additional classical computation.
 
-By contrast, optimizing $p(O_G)$ requires knowledge of $C^*$. Such runs diagnose oracle-assisted state preparation. Once an optimal string is known, a permutation of occupied modes prepares it deterministically and gives $p(O_G)=1$. Identity gives $P_F=1$ and $P_{\opt\mid F}\in\{0,1\}$ according to whether its particular string is optimal, not a uniform average.
+A procedure trained directly on $p(O_G)$ uses information about $C^*$ and serves as a state-preparation control. In particular, a mode permutation that routes the occupied inputs to the vertices of a known optimal string prepares that string deterministically, giving $p(O_G)=1$. Identity has $P_F=1$ and $P_{\opt\mid F}\in\{0,1\}$, depending on the cost of its specific output.
+
+\subsection{Optical loss and partial distinguishability}
+We model independent uniform loss with all surviving photon-number sectors, including vacuum. This is equivalent to averaging over independently surviving input subsets before the passive interferometer. Uniform loss gives \cref{eq:all_detected} for a valid direct event. Specified output-mode losses can be applied after the unitary. They generally cannot be moved to the input. Loss inside components, dark counts and detector saturation require additional models.
+
+Partial distinguishability is specified by normalized pure internal states $|\phi_a\rangle$ with Hermitian positive-semidefinite Gram matrix $S_{ab}=\langle\phi_a|\phi_b\rangle$, $S_{aa}=1$. For distinct occupied inputs the double-permutation expression is
+\begin{equation}
+ p_S(t)=\frac1{t!}\sum_{\sigma,\tau\in S_k}
+ \prod_{j=1}^k V_{y_j,\sigma(j)}\overline{V_{y_j,\tau(j)}}
+ S_{\tau(j),\sigma(j)}.\label{eq:partial}
+\end{equation}
+This convention recovers $p_b$ for $S_{ab}=1$ and $p_d$ for $S=I_k$, while retaining multiphoton phases~\cite{tichy2015}. A single global mixture $\xi p_b+(1-\xi)p_d$ is not the general form for $k\ge3$. For a balanced two-port coupler, the coincidence probability is $(1-|S_{12}|^2)/2$. Pair overlaps alone do not determine every higher-order internal phase. The implemented small-system model assumes product pure internal states and distinct inputs. Device calibration and a systematic optimization benchmark under these noise models are outside the scope of these calculations.

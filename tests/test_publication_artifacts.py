@@ -66,7 +66,17 @@ def test_fraction_selection_preserves_ties_and_tiny_differences():
     assert all(r['per_attempt']==[7] and r['per_photon']==[6,7] for r in chosen)
 
 
-@pytest.mark.parametrize('logical',[m.GENERATOR,*m.OUTPUTS,*(f'{m.VALIDATED}/{name}' for name in ('summary.json','benchmark.csv','campaigns.json','source_hashes.json')),f'{m.LOSS}/data/raw.json',f'{m.DENSITY}/primary/data/raw.json',f'{m.CALIBRATION}/raw.jsonl',f'{m.CALIBRATION}/summary.json'])
+def test_tgcc_pilot_table_keeps_all_returned_patterns_and_the_nonempty_denominator(published_copy):
+    root,_=published_copy
+    table=(root/'paper/tables/table_tgcc_pilot.tex').read_text()
+    # Mode 2 is outside ideal HOM support, but both observed clicks must remain.
+    assert r'\texttt{0010} & 0 & 2 & 243' in table
+    assert 'Nonempty records & 1000 & 1000 & 1000' in table
+    assert 'Two-click records & 14 & 1 & 15' in table
+    assert r'Two-click rate (\%) & 1.40 & 0.10 & 1.50' in table
+
+
+@pytest.mark.parametrize('logical',[m.GENERATOR,*m.OUTPUTS,*(f'{m.VALIDATED}/{name}' for name in ('summary.json','benchmark.csv','campaigns.json','source_hashes.json')),f'{m.LOSS}/data/raw.json',f'{m.DENSITY}/primary/data/raw.json',f'{m.CALIBRATION}/raw.jsonl',f'{m.CALIBRATION}/summary.json',*m.HARDWARE_INPUTS])
 def test_check_detects_changed_generator_inputs_tables_and_figures(published_copy,logical):
     root,_=published_copy;path=root/logical;original=path.read_bytes()
     try:

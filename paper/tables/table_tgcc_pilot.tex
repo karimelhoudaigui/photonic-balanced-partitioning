@@ -1,0 +1,26 @@
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Observable & Identity & HOM & Pair mixing \\
+\midrule
+\texttt{1000} & 463 & 466 & 224 \\
+\texttt{0100} & 523 & 531 & 281 \\
+\texttt{0010} & 0 & 2 & 243 \\
+\texttt{0001} & 0 & 0 & 237 \\
+\texttt{1100} & 14 & 1 & 5 \\
+\texttt{1001} & 0 & 0 & 3 \\
+\texttt{0110} & 0 & 0 & 6 \\
+\texttt{0011} & 0 & 0 & 1 \\
+\midrule
+Nonempty records & 1000 & 1000 & 1000 \\
+Two-click records & 14 & 1 & 15 \\
+Two-click rate (\%) & 1.40 & 0.10 & 1.50 \\
+95\% Wilson interval (\%) & [0.84, 2.34] & [0.02, 0.56] & [0.91, 2.46] \\
+Provider transmittance (\%) & 2.82 & 2.25 & 2.45 \\
+\bottomrule
+\end{tabular}
+\caption{TGCC threshold detections on 30 November 2026. Bits follow logical output order $0,1,2,3$. Unlisted nonempty patterns have zero recorded counts. The denominator is the returned nonempty sample for each acquisition. Job identifiers are given in \cref{app:tgcc-provenance}. The intervals describe within-acquisition counting uncertainty under independent Bernoulli sampling. Transmittances are provider values recorded at submission.}
+\label{tab:tgcc-pilot}
+\end{table}

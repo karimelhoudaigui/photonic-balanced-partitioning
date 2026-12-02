@@ -1,38 +1,52 @@
-\section{Noise model and a prospective hardware pilot}\label{sec:pilot}
-\subsection{Physical noise scenarios}
-The recovered simulator retains all loss sectors, including vacuum, under uniform independent survival. It can equivalently average over independently surviving input subsets before applying the passive unitary. Uniform loss gives \cref{eq:all_detected} for a direct valid event; specified output-mode losses can also be applied after the unitary and cannot generally be commuted through it. Internal component losses, dark counts and detector saturation need additional models. A direct-sum matrix $\sqrt\eta U\oplus\sqrt{1-\eta}I$ is not a unitary dilation and is not used.
+\section{Threshold measurements and a prepared low-collision protocol}\label{sec:pilot}
 
-Partial distinguishability is specified by normalized pure internal states $|\phi_a\rangle$ with Hermitian positive-semidefinite Gram matrix $S_{ab}=\langle\phi_a|\phi_b\rangle$, $S_{aa}=1$. For distinct occupied inputs the double-permutation expression is
-\begin{equation}
- p_S(t)=\frac1{t!}\sum_{\sigma,\tau\in S_k}
- \prod_{j=1}^k V_{y_j,\sigma(j)}\overline{V_{y_j,\tau(j)}}
- S_{\tau(j),\sigma(j)}.\label{eq:partial}
-\end{equation}
-This convention yields $p_b$ for $S_{ab}=1$ and $p_d$ for $S=I_k$, and retains multiphoton phases~\cite{tichy2015}. A single global mixture $\xi p_b+(1-\xi)p_d$ is not its general $k\ge3$ form. For a balanced two-port coupler, the coincidence probability is $(1-|S_{12}|^2)/2$. Pair overlaps alone do not determine every higher-order internal phase. The implemented small-system model assumes product pure internal states and distinct inputs; it is not a calibration of a particular device. Tests include independent internal-mode creation calculations and local Perceval controls. No broad noise-optimization campaign is asserted.
+\subsection{TGCC hardware pilot}\label{sec:tgcc-results}
 
-\subsection{A calibration prediction tied to the certificate}
-The sharp family in \cref{eq:sharp} provides a second-stage target beyond identity and HOM. Let $M_0=2\cos^2\theta\sin^2\theta$, let $x=|S_{12}|^2$ and let $\eta$ be uniform transmission. Its complete detected law $p_{x,\eta}$ obeys
+\paragraph{Acquisition and readout.}
+Three four-mode, two-photon acquisitions were performed on 30 November 2026 with threshold readout on the Quandela processor accessed through TGCC. The physical input was $\lvert1,0,1,0\rangle$. An input permutation $(0,2,1,3)$ routed it to $\lvert1,1,0,0\rangle$ in the logical circuit without changing the output labels. Identity checks routing. A balanced coupler on logical modes 0 and 1 probes Hong--Ou--Mandel (HOM) interference~\cite{hom1987}. Pair mixing uses disjoint output supports $\{0,2\}$ and $\{1,3\}$ for the two inputs, so its ideal bosonic and distinguishable output laws coincide.
+
+Each acquisition returned 1{,}000 nonempty threshold records under the provider filter for the four requested modes~\cite{tgccpilot2026}. The settings and records for each acquisition are given in \cref{app:tgcc-provenance}. Threshold readout records one bit per mode and does not resolve photon multiplicity. No emission-attempt count was provided. The reported proportions are therefore conditional on a returned nonempty record, and a one-click event can result from either bunching or loss.
+
+\input{tables/table_tgcc_pilot}
+
+\paragraph{Measured coincidences.}
+
+All 986 one-click identity records were on modes 0 or 1, and all 14 identity coincidences joined those two modes. All 15 pair-mixing coincidences lay on the four predicted cross-support pairs. The HOM acquisition yielded one coincidence and two single clicks in mode 2, outside its ideal support. \Cref{tab:tgcc-pilot} retains both events. Its observed two-click rate was $0.10\%$, compared with $1.40\%$ for identity and $1.50\%$ for pair mixing. The lower rate is consistent with HOM suppression, although the single HOM coincidence leaves substantial counting uncertainty.
+
+Interpreting this reduction requires a calibration model. Consider two photons with independent uniform transmission $\eta$ and no detector background. If $P_{\rm sep}$ is the probability that the photons exit in distinct modes before loss, the two-click fraction conditional on a nonempty record is $\eta P_{\rm sep}/(2-\eta)$. Ideally, $P_{\rm sep}=1$ for the disjoint-support controls and $(1-x)/2$ for the balanced HOM coupler with squared internal overlap $x$. At matched transmission, the coincidence-rate ratio would cancel the efficiency factor in this model. Here, however, the provider reported different transmittances across acquisitions, and a calibration occurred between identity and HOM. The single-click asymmetry and the two out-of-support events provide further reasons to qualify the comparison. The marginal Wilson intervals quantify counting uncertainty within each acquisition under independent Bernoulli sampling. Calibration differences and drift fall outside those intervals. A calibrated visibility or an indistinguishability test under matched conditions would require interleaved settings and independent characterization of losses, source contamination and detector background.
+
+These acquisitions demonstrated the submission, routing and threshold-readout workflow. Identity and pair mixing have identical ideal bosonic and independent-particle laws, whereas ideal balanced HOM makes the certificate bound trivial. The pilot therefore characterizes the measurement workflow and an interference-sensitive control. The informative low-collision regime requires a different circuit family.
+
+\subsection{Prepared four-mode follow-up}\label{sec:p40-protocol}
+
+\paragraph{Predictions and local validation.}
+The sharp family in \cref{eq:sharp} provides a tunable follow-up in the low-collision regime. The protocol is prepared and checked locally. Its QPU acquisition remains pending. Let $M_0=2\cos^2\theta\sin^2\theta$, let $x=|S_{12}|^2$ and let $\eta$ be uniform transmission. The complete detected law $p_{x,\eta}$ obeys
 \begin{equation}
  \TV(p_{x,\eta},p_{0,\eta})=\eta^2 xM_0,\qquad
  P_{\rm collision}(x,\eta)=\succp^{\rm path}(x,\eta)
  =\frac{\eta^2(1+x)M_0}{2}.\label{eq:calibration}
 \end{equation}
-Here the natural path has vertices $0$--$1$--$2$--$3$, and its two optimal strings put both photons in one of the two mode groups. The two-photon law interpolates linearly in $x$, while its zero- and one-photon loss sectors are identical for all $x$. These facts and \cref{eq:sharp} prove \cref{eq:calibration}; this two-photon interpolation is not a general multiphoton noise ansatz.
+Here the natural path has vertices $0$--$1$--$2$--$3$, and its two optimal strings put both photons in one of the two mode groups. The two-photon law interpolates linearly in $x$, while the zero- and one-photon loss sectors are identical for all $x$. Together with \cref{eq:sharp}, these facts prove \cref{eq:calibration}. This interpolation is specific to the two-photon model and is not a general multiphoton noise ansatz.
 
-The registered P40 local check fixes five rational rotation parameters:
+The local validation used five rotation parameters specified in advance:
 \begin{gather*}
  r\in\{0,1/20,1/10,1/5,1/3\},\\
  \cos\theta=(1-r^2)/(1+r^2),\qquad \sin\theta=2r/(1+r^2).
 \end{gather*}
-It tests transmissions $\eta\in\{1,0.9,0.5\}$ and overlaps $x\in\{0,1/2,1\}$. All \CalibrationCellCount{} cells are retained without fitting, sampling or optimization. Its exported circuit first mixes the occupied inputs by $\mathrm{BS.Rx}(4\arctan r)$, permutes modes $(0,2,1,3)$, and splits each mode group by $\mathrm{BS.Rx}(\pi/2)$. Output phases do not affect the displayed laws. The script, complete loss-sector laws, unitary/circuit exports, advance contract and execution receipt are supplied separately.
+It covered transmissions $\eta\in\{1,0.9,0.5\}$ and overlaps $x\in\{0,1/2,1\}$. All \CalibrationCellCount{} cells were evaluated and retained without fitting, sampling or optimization. The exported circuit first mixes the occupied inputs by $\mathrm{BS.Rx}(4\arctan r)$, permutes modes $(0,2,1,3)$, and splits each mode group by $\mathrm{BS.Rx}(\pi/2)$. Output phases do not affect the displayed laws. \Cref{app:repro} identifies the complete loss-sector laws, circuit exports, advance specification and execution records.
 
-This family can display a same-circuit twofold success ratio. A uniformly selected feasible Fock string that is then optically prepared and transmitted has success $\eta^2/3$, while a standalone classical uniform balanced sampler succeeds with probability $1/3$ per classical draw and incurs no optical loss. These resource units differ. An optically prepared known-optimum identity control has success $\eta^2$. The latter is a state-preparation diagnostic, not an unknown-optimum search. A measurable interference effect therefore does not establish optimization benefit. Under loss, the fixed-$k$ theorem must not be applied directly to uncorrected lower-sector moments. The proposed device test needs independently supported uniform-loss/internal-overlap assumptions and actual detector/attempt calibration.
+The predicted success ratio between identical and distinguishable photons can reach two for the same circuit. Preparing a uniformly selected feasible Fock string in the optical device gives success $\eta^2/3$ per trial. A standalone classical uniform balanced sampler succeeds with probability $1/3$ per classical draw. Preparing a known optimum with identity gives $\eta^2$ and measures state-preparation performance. The resource units and information supplied to these controls determine how the probabilities can be compared. Applying the full-law identities to measured success would require independent support for the uniform-loss and internal-overlap assumptions, along with detector and attempt calibration. The fixed-$k$ theorem applies to moments in the fixed-photon-number model.
 
-\subsection{A falsifiable four-mode measurement}
-The proposed initial device question is modest: can a calibrated processor reproduce a predicted two-photon occupation law and the resulting change in valid-cut probability under controlled overlap? Identity, a balanced Hong--Ou--Mandel circuit, and a fixed pair-mixing circuit form a four-mode/two-photon pilot. Paths, $K_4$ and $K_{2,2}$ separate graph decoding from optical interference. The $K_4$ control is deliberately uninformative about quality enrichment because every balanced cut is optimal.
+\paragraph{Threshold coincidence observable.}
+For a threshold measurement, let $\nu=(1+x)M_0/2$ and let $p_{ij}$ denote the ideal probability of one photon in each of two distinct modes. The within-group pairs have $p_{01}=p_{23}=\nu/2$, and the four cross-group pairs have probability $(1-2\nu)/4$ each. Under independent, positive output efficiencies $\eta_i$ applied after the interferometer, and in the absence of spurious coincidences, the observed pair probabilities $q_{ij}$ are proportional to $\eta_i\eta_j p_{ij}$. The factor of proportionality is common to all pairs even after conditioning on a nonempty return. This gives a detector-matched prediction,
+\begin{equation}
+ \frac{q_{01}q_{23}}{q_{02}q_{13}}=\frac{q_{01}q_{23}}{q_{03}q_{12}}
+ =\left(\frac{2\nu}{1-2\nu}\right)^2.\label{eq:p40-threshold}
+\end{equation}
+Ratios of rare counts need not be formed directly. The corresponding multinomial comparison can instead condition on the four per-mode totals of the two-click sample, allowing zero counts. Within a stationary acquisition block, conditioning fixes the factors in $\eta_i$ and leaves the within-group pair count as the statistic for the modeled enrichment. The $r=0$ setting provides a structural control because its ideal within-group coincidences vanish for every $x$. A quantitative comparison across nonzero $r$ will require separately calibrated overlap, a coincidence budget fixed before acquisition, and checks for drift and spurious events.
 
-The offline pipeline performs graph validation, generates full complex unitaries and parameters, constructs serializable Perceval circuits, checks local compilation and reference distributions, prepares a non-submitting job bundle and analyzes supplied counts. Circuit equivalence is checked up to global phase with mode ordering retained. It does not imply acceptance by a remote backend's gate set. The manifest seals circuit, reference, graph, convention and software hashes. Synthetic demonstration counts are explicitly labeled \texttt{local\_synthetic}; they are never called QPU data.
+The circuits and predicted patterns have been verified locally with Perceval using the TGCC input mapping. Compilation and detector settings for this circuit family still need verification on the target backend. The protocol calls for reporting all pair and nonempty counts by stationary acquisition block, the setting and overlap characterization, the stopping rule and any filter or calibration changes. The measured comparison would use the conditional count analysis for \cref{eq:p40-threshold} with its uncertainty, including the zero-setting control. Agreement would assess the threshold model. Inferring the full occupation law and the values of $M$ and $c$ would require additional measurements or assumptions.
 
-To estimate success per injected attempt, retain a trustworthy number of attempts together with all recorded occupancies and filter metadata. PNR data can separate bunching from loss directly under a calibrated model. Threshold data cannot generally reconstruct an arbitrary number distribution; the observable and event definition must match the detector. If only postselected counts are supplied, the analysis reports conditional probabilities and leaves attempt-normalized success unidentified. Per-event Wilson intervals are marginal binomial intervals, not a simultaneous goodness-of-fit test. Finite-shot density certification additionally needs controlled uncertainty in $M$, $c$ and model assumptions; the offline pilot does not solve that inference problem.
-
-The handoff includes commands, fixed inputs, local references, expected schemas and explicit questions for the hardware operator. Public documentation and a local Perceval version do not establish this account's backend availability, mode count, native Clements mesh, detector resolution, shot API, calibration or credit cost. These remain verification items. No remote processor was instantiated, no device job was submitted, and no hardware measurements enter this paper.
+% After a documented QPU acquisition, add the measured comparison here.
+% Link the immutable count records in the reproducibility supplement and
+% update the abstract and discussion only after the acquisition analysis.

@@ -1,0 +1,131 @@
+{
+  "acquisition": 2,
+  "analysis_file": "results/qpu/lucy-pilot-analysis-02/analysis.json",
+  "analysis_sha256": "e85a56edb06f561f35a2b0b4ec565e0bd2c4b5b44a35bbd409c2bace7ac06876",
+  "authorization_sha256": "45f0143f2cdc2a1227764465c8d984e37b33bf210325737951792abf82dedcb9",
+  "budget": {
+    "ledger_entry": "entry-02",
+    "max_samples": 1000,
+    "max_shots": 1000,
+    "pilot_cumulative_shots_reserved": 2000,
+    "wall_seconds": 3600
+  },
+  "circuit_id": "hom",
+  "command": "python3 -m photonic_balanced_partitioning.hardware.lucy_threshold run --execute-qpu --plan results/qpu/lucy-hom-plan-01/plan.json --authorization qpu/lucy-tgcc-hom.local.json --output results/qpu/lucy-hom-capture-01",
+  "evidence_kind": "hardware_threshold_capture",
+  "job_id": "SJob105078",
+  "jobs_listed_before_submit": [
+    "SJob104356",
+    "SJob105058"
+  ],
+  "limits": [
+    "shots are provider nonempty detections, not emission attempts",
+    "no unconditional/physical TV or per-attempt rate is computed",
+    "events with photons on omitted modes are discarded by the provider",
+    "Wilson intervals assume iid Bernoulli; no drift correction",
+    "calibrations may change between acquisitions (declared values recorded)"
+  ],
+  "native_files_sha256": {
+    "job-identifiers.json": "fe7746300df59ec08c3cefbb271ca88c972bcc6b1e00ccca84137f3fb06224e3",
+    "jobs-before-submit.json": "09e808d0fe16a7914be8749f50a39c7e2ec05bacb78b5158ec05af3339f77634",
+    "live-specs.json": "3131bfab3e7079196272e81e15465a2bdca86acdec7c4235a635a1607221ff5f",
+    "perceval-result.json": "1776119751e53597d4abfc68053d5389ef7ad655c3ab3b543cf0ad46a0d7731a",
+    "receipt.json": "2f5517d7140f358a99de4dbe52da5611935af4bfbf8d2d66a0a0e921b0e7e40d",
+    "request.job": "1f320d943046d21afc7edf6668a87f8888800931da0249bf7c82ce64243a3b82",
+    "request.json": "92dc2d921f1895f694a5e2e1abacb7999c564271a22ba811a4f35e4236e68443",
+    "threshold-counts.json": "82682b6acd09775982040e18af9fb633f7ba50246b9099713664d025f5140f85",
+    "vendor-metadata.json": "709a76e2ab471b7685b73a0da065e936b87d716c7b88ab01e582a06058ef4d64",
+    "vendor-result.res": "7a95f536eb9ab105fe41ca6bb5b54f2a0472f5da300f22105da73d8f7b2d3470"
+  },
+  "native_location": "TGCC ~/photonic-balanced-partitioning/results/qpu/lucy-hom-capture-01 (copy on operator Mac); git-ignored",
+  "parameters": {
+    "final_mode_number": 4,
+    "min_detected_photons": 1,
+    "use_photon_recycling": false
+  },
+  "physical_input": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "plan_sha256": "0d210db03aa01cb1d8473f9b71a6caec6fc702f586ca6afc4621568f99c49243",
+  "platform": {
+    "detector": "threshold",
+    "provider_name": "qpu:bellatrix",
+    "provider_type": "PHYSICAL",
+    "route": "qlmaas.qpus.QuandelaQPU"
+  },
+  "platform_queue_at_submission": 1,
+  "provider_declared_at_submission": {
+    "Clock (MHz)": 5,
+    "HOM (%)": 90.35,
+    "Transmittance (%)": 2.25,
+    "g2 (%)": 1.98
+  },
+  "provider_extra_fields": {
+    "logical_perf": 1,
+    "physical_perf": 0.001920898199833623,
+    "semantics": "provider-defined, undocumented here; NOT converted to emission attempts"
+  },
+  "schema": "pbp.lucy-acquisition-record.v1",
+  "source": {
+    "adapter_sha256": "7416462a633ddec8340d1e027c0b9bb4a21a327908a05ccd86de3fc290a1b816",
+    "git_commit": "fe236d0c8c0515f4645626dc3add200bdfc029b0",
+    "git_commit_source": "git",
+    "packages": {
+      "myqlm": "1.14.1",
+      "numpy": "2.5.5",
+      "perceval-interop": "1.2.5",
+      "perceval-quandela": "1.2.3",
+      "qlmaas": "1.14.1"
+    },
+    "python": "3.12.3"
+  },
+  "threshold_counts": [
+    {
+      "count": 2,
+      "state": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "count": 531,
+      "state": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "count": 466,
+      "state": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "count": 1,
+      "state": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "timeline_utc": {
+    "ended": "2026-11-30T14:48:58.65Z",
+    "live_specs_checked": "2026-11-30T14:29:38.903202+00:00",
+    "note": null,
+    "relayed_to_qaptiva": "2026-11-30T14:42:17Z",
+    "started": "2026-11-30T14:42:18.36Z",
+    "submitted": "2026-11-30T14:29:39Z"
+  }
+}

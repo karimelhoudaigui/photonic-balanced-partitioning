@@ -1,5 +1,7 @@
 # Publication readiness — 24 November 2026
 
+**Update, 2 December 2026.** The revised English manuscript includes the three TGCC threshold acquisitions and explains the limits of their nonempty-event denominators and calibration changes. The prepared P40 protocol has been checked locally and its hardware acquisition is pending. The assessment below records the 24 November manuscript and its validation. [Current manuscript](../paper/main.pdf) · [Reproducibility supplement](../paper/appendices/reproducibility.tex)
+
 **A coherent, internally checked research draft is delivered. Submission readiness is not certified.** The original optimization-benefit goal remains open.
 
 Primary thesis: density-qualified replacement of the full photonic output law by independent particles, with explicit resource accounting. The manuscript contains the exact bound/proof and its limitations, a source-selection theorem under loss, the full negative E05b comparison, physical noise assumptions and a prospective QPU pilot.

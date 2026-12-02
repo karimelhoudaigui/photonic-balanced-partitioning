@@ -1,11 +1,12 @@
-\section{A density-qualified certificate for independent particles}\label{sec:certificate}
-Define $q_{ia}=|V_{ia}|^2$, row intensity $a_i=\sum_aq_{ia}$, dominant-support leakage $\delta$, and the bosonic collision-pair moment $M$ by
+\section{A collision certificate for independent-particle simulation}\label{sec:certificate}
+
+The certificate controls the full-law discrepancy through the extent to which two or more occupied orbitals share an output mode. Write $q_{ia}=|V_{ia}|^2$ and let $a_i=\sum_aq_{ia}$ be the intensity of row $i$. We quantify the intensity outside the dominant orbital in each row by $\delta$ and the mean number of bosonic collision pairs by $M$:
 \begin{equation}
  \delta=\sum_i(a_i-\max_aq_{ia}),\qquad
  M=\sum_i\left(a_i^2-\sum_aq_{ia}^2\right)
    =\E_b\sum_i\binom{t_i}{2}.\label{eq:moment}
 \end{equation}
-The last identity follows by applying two annihilation operators to the occupied single-photon state: $\E_b[t_i(t_i-1)]=4\sum_{a<b}q_{ia}q_{ib}$. For distinguishable particles the pair moment is $M/2$. In general $M$ is not the probability of at least one collision. If $k\ge2$, then $1-P_{\CF}\le M\le\binom{k}{2}(1-P_{\CF})$ in the bosonic law.
+Applying two annihilation operators to the occupied single-photon state gives $\E_b[t_i(t_i-1)]=4\sum_{a<b}q_{ia}q_{ib}$ and hence the moment identity. The distinguishable-particle moment is $M/2$. For the bosonic law with $k\ge2$, the probability of one or more collisions and the pair moment satisfy $1-P_{\CF}\le M\le\binom{k}{2}(1-P_{\CF})$.
 
 For $0\le s<1$ and $x\ge0$ put
 \begin{equation}
@@ -13,7 +14,7 @@ For $0\le s<1$ and $x\ge0$ put
  \rho(x)=2\sqrt{x}+x,\quad
  \Phi(x)=\begin{cases}\min\{1,f(\rho(x))\},&\rho(x)<1,\\1,&\rho(x)\ge1.\end{cases}\label{eq:envelope}
 \end{equation}
-Throughout, $\TV(p,d)=\tfrac12\sum_t|p(t)-d(t)|$ on the complete unconditioned output space.
+We use $\TV(p,d)=\tfrac12\sum_t|p(t)-d(t)|$, with the sum over the complete unconditioned output space.
 
 \begin{theorem}[Density and expected-collision certificate]\label{thm:density}
 Let $V^\dagger V=I_k$, with one identical photon in each distinct occupied input. Suppose $c>0$ satisfies $a_i\ge c$ for every $a_i>0$. Then
@@ -27,58 +28,59 @@ If $M<c^2/2$, define
 \end{equation}
 Then $\delta\le d_c(M)$ and $\TV(p_b,p_d)\le\Phi(d_c(M))$. At fixed $c>0$, the latter upper envelope is $M/(2c)+O(M^{3/2})$ as $M\to0$.
 \end{theorem}
-The floor applies to every positive row, including tiny ones. Average density $k/m$ is not a substitute. Exact zero rows may be removed. The asymptotic is an upper-envelope expansion, not an equivalence for every circuit or a uniform statement as $c\to0$.
+The floor constrains every positive row intensity. Exact zero rows may be removed. The expansion describes the upper envelope at fixed $c$ and need not be tight for an individual circuit. Its error term need not be uniform as $c\to0$. The construction below shows why a fixed average density $k/m$ is insufficient.
 
-\subsection{Proof of the certificate}
-The spatial magnitude Gram matrix and its Frobenius deviation are
+\subsection{From spatial overlap to total variation}
+The proof first bounds the effect of spatial overlap on the full output distribution and then controls spatial overlap by the pair moment. Define the spatial magnitude Gram matrix and its Frobenius deviation:
 \begin{equation}
  B_{ab}=\sum_i\sqrt{q_{ia}q_{ib}},\qquad \sigma=\norm{B-I_k}_F.\label{eq:gram}
 \end{equation}
-This $B$ is not the internal-state distinguishability Gram matrix. In particular $B_{aa}=1$, and it generally has nonzero off-diagonal entries even for perfectly identical photons. We first record the permanent and cycle bounds; their complete elementary derivations are in \cref{app:gram}.
+The spatial matrix $B$ measures overlap of orbital magnitudes. Its diagonal satisfies $B_{aa}=1$, and its off-diagonal entries can be nonzero even for identical internal states. The permanent expansion and cycle argument in \cref{app:gram} give the following bounds.
 \begin{lemma}[Spatial overlap bounds]\label{lem:gram}
 For the full laws in \cref{eq:laws},
 \begin{equation}
  \TV(p_b,p_d)\le\min\{1,(\per B-1)/2\}.
 \end{equation}
-For real symmetric nonnegative $A=B-I_k$ and $\sigma=\norm A_F<1$,
+For real symmetric, entrywise nonnegative $A=B-I_k$ and $\sigma=\norm A_F<1$,
 \begin{equation}
  \per(I_k+A)-1\le e^{-\sigma}/(1-\sigma)-1.
 \end{equation}
 Without $\sigma<1$, the finite bound $\per(I_k+A)-1\le\sum_{r=2}^k(!r/r!)\sigma^r$ remains valid, where $!r$ counts derangements.
 \end{lemma}
 
-Assign each row to one maximizer $g(i)$ of $q_{ia}$, using any fixed tie rule, and let $S_g$ be the resulting partition. Define $C_{ga}=\sqrt{\sum_{i\in S_g}q_{ia}}$. Each column of $C$ has norm one. Write $C=D+E$ with $D$ diagonal and $E$ zero-diagonal. The discarded mass is $\norm E_F^2=\delta$, and $\norm D_{\mathrm{op}}\le1$. Groupwise Cauchy--Schwarz gives $B_{ab}\le(C^TC)_{ab}$ with equal diagonals. Consequently
+\subsection{Proof of the collision certificate}
+Assign row $i$ to a maximizer $g(i)$ of $q_{ia}$ using a fixed tie rule. The sets $S_g$ partition the outputs by their dominant orbital. Let $C_{ga}=\sqrt{\sum_{i\in S_g}q_{ia}}$ be the norm of orbital $a$ on group $g$. Each column of $C$ has unit norm. Write $C=D+E$, where $D$ contains the diagonal and $E$ the off-diagonal entries. Then $\norm E_F^2=\delta$ and $\norm D_{\mathrm{op}}\le1$. Cauchy--Schwarz within each group yields $B_{ab}\le(C^TC)_{ab}$, with equality on the diagonal. It follows that
 \begin{align}
  \sigma&\le\norm{\off(C^TC)}_F\nonumber\\
  &\le\norm{DE}_F+\norm{E^TD}_F+\norm{\off(E^TE)}_F
  \le2\sqrt\delta+\delta.\label{eq:support}
 \end{align}
-The last step uses $\norm{E^TE}_F\le\norm E_F^2$. No dimension factor is introduced. Since $f$ is increasing on $[0,1)$, \cref{lem:gram} gives $\TV\le\Phi(\delta)$, with the trivial cap used when the majorant does not converge.
+The last step uses $\norm{E^TE}_F\le\norm E_F^2$. This estimate is independent of dimension. Monotonicity of $f$ on $[0,1)$ and \cref{lem:gram} give $\TV\le\Phi(\delta)$, using the universal cap of one when the series majorant does not converge.
 
-For each row put $h_i=\max_aq_{ia}$ and $d_i=a_i-h_i$. Then $\sum_aq_{ia}^2\le h_ia_i$, so $M\ge\sum_i a_id_i\ge c\delta$. For the refinement the off-maximum squared sum is at most $d_i^2$, whence
+To relate this bound to collisions, put $h_i=\max_aq_{ia}$ and $d_i=a_i-h_i$. The estimate $\sum_aq_{ia}^2\le h_ia_i$ yields $M\ge\sum_i a_id_i\ge c\delta$. A sharper estimate bounds the sum of squares outside the dominant entry by $d_i^2$, giving
 \begin{equation}
  M\ge\sum_i2d_i(a_i-d_i)\ge2c\delta-2\sum_i d_i^2
  \ge2c\delta-2\delta^2.\label{eq:quadratic}
 \end{equation}
-This quadratic alone does not select its small branch. The independent coarse bound and $M<c^2/2$ imply $\delta<c/2$, where $2\delta(c-\delta)$ is increasing. Inversion gives $\delta\le d_c(M)$. Finally $f(s)=s^2/4+O(s^3)$, $\Phi(x)=x+O(x^{3/2})$ near zero, and $d_c(M)=M/(2c)+O(M^2)$ at fixed $c$. This proves \cref{thm:density}.
+The coarse estimate, together with $M<c^2/2$, places $\delta<c/2$ on the increasing branch of $2\delta(c-\delta)$. Inverting on that branch gives $\delta\le d_c(M)$. Finally, $f(s)=s^2/4+O(s^3)$ and $\Phi(x)=x+O(x^{3/2})$ near zero. Since $d_c(M)=M/(2c)+O(M^2)$ at fixed $c$, substitution proves the expansion in \cref{thm:density}.
 
-\subsection{Sharpness and the need for a density hypothesis}
-Let $m=4,k=2$, $w_1=(1,1,0,0)^T/\sqrt2$, $w_2=(0,0,1,1)^T/\sqrt2$, and take occupied columns $v_1=\cos\theta\,w_1+\sin\theta\,w_2$, $v_2=-\sin\theta\,w_1+\cos\theta\,w_2$, with $0\le\theta<\pi/4$. Direct enumeration of all ten Fock occupations gives
+\subsection{Sharpness and the intensity floor}
+For a balanced four-mode example, let $m=4,k=2$, $w_1=(1,1,0,0)^T/\sqrt2$, $w_2=(0,0,1,1)^T/\sqrt2$. Take occupied columns $v_1=\cos\theta\,w_1+\sin\theta\,w_2$ and $v_2=-\sin\theta\,w_1+\cos\theta\,w_2$ with $0\le\theta<\pi/4$. Summing over the ten Fock occupations gives
 \begin{equation}
  a_i=1/2,\quad\delta=2\sin^2\theta,\quad
  M=\TV(p_b,p_d)=2\cos^2\theta\sin^2\theta
  =\delta(1-\delta/2).\label{eq:sharp}
 \end{equation}
-For example, the probabilities of photon totals $(2,0),(1,1),(0,2)$ in the two disjoint mode groups are $(2u,(1-2\epsilon)^2,2u)$ for bosons and $(u,(1-\epsilon)^2+\epsilon^2,u)$ for distinguishable particles, where $\epsilon=\sin^2\theta$ and $u=\epsilon(1-\epsilon)$. Within each grouped outcome the physical splitting laws agree. Their positive probability differences sum to $2u$, proving the full-law identity. Thus the leading coefficient $1/(2c)=1$ at $c=1/2$ cannot be reduced uniformly. This family has an elementary classical sampler.
+To see the equality, group the outcomes by photon totals $(2,0),(1,1),(0,2)$ on the two disjoint supports. Their probabilities are $(2u,(1-2\epsilon)^2,2u)$ for bosons and $(u,(1-\epsilon)^2+\epsilon^2,u)$ for distinguishable particles, with $\epsilon=\sin^2\theta$ and $u=\epsilon(1-\epsilon)$. Conditional on a group total the two splitting laws coincide. The positive probability differences then sum to $2u$. The leading coefficient $1/(2c)=1$ at $c=1/2$ is thus attained asymptotically. The same group probabilities also give a simple classical sampler for the family.
 
-Now take two flat occupied columns on even $L$ modes, one with all entries $1/\sqrt L$ and the other with half $+1/\sqrt L$ and half $-1/\sqrt L$. They are orthonormal. Their bosonic collision probability is $2/L$, but $\TV(p_b,p_d)=1/2$: same-sign distinct outputs have twice the distinguishable probability, and opposite-sign outputs are suppressed. For even $k$ choose $L=k+2$ and add $k-2$ deterministic spectator photons on isolated modes, yielding $m=2k$. Then
+To test the need for an intensity floor, take two flat occupied columns on even $L$ modes. The first has entries $1/\sqrt L$, and the second has half $+1/\sqrt L$ and half $-1/\sqrt L$. The columns are orthonormal. The bosonic collision probability is $2/L$. Same-sign pairs of distinct outputs have twice their distinguishable probability, and opposite-sign pairs are suppressed, giving $\TV(p_b,p_d)=1/2$. For even $k$, choose $L=k+2$ and add $k-2$ deterministic spectator photons on isolated modes so that $m=2k$. This gives
 \begin{equation}
  1-P_{\CF}=M=2/(k+2)\longrightarrow0,\qquad
  \TV(p_b,p_d)=1/2.\label{eq:spectator}
 \end{equation}
-Here $c=2/(k+2)$ also tends to zero. Balanced average density alone therefore does not rescue a collision-only certificate. This is a counterexample to a particular independent-particle approximation, not evidence of classical hardness.
+The floor $c=2/(k+2)$ tends to zero despite fixed average density. This construction rules out a bound tending to zero with collision probability alone at this density. It leaves the complexity of other classical sampling procedures unconstrained.
 
-\subsection{Operational and numerical scope}
-For any fixed event $E$, including optimal valid bisections, $|p_b(E)-p_d(E)|\le\TV(p_b,p_d)$. This compares the \emph{same} interferometer. It does not order separately optimized models or bound relative gains when both event probabilities vanish. An exact toy family with a twofold rare-event ratio and diverging waiting times is retained in the archive; a disclosed correlated classical control solves that toy case.
+\subsection{Operational interpretation}
+For any fixed event $E$, including the event of an optimal valid bisection, $|p_b(E)-p_d(E)|\le\TV(p_b,p_d)$. This is an absolute error bound for the same interferometer. A relative success ratio can remain large as both probabilities tend to zero, and a comparison of separately optimized circuits requires a separate analysis. An exact example with a twofold rare-event ratio, diverging waiting times and a correlated classical control is documented in \cref{app:repro}.
 
-The quantities $a_i$ and $M$ are low-order number moments; inferring the minimum positive intensity with finite data is difficult without structural assumptions. Certifying the absence of tiny unobserved rows is an additional statistical problem. Current floating implementations are numerical diagnostics, not outward-rounded certificates: a retained tiny-angle cancellation witness refutes a literal exact-upper-bound interpretation of their returned floats. The exact theorem is independent of this numerical limitation.
+The intensities $a_i$ and pair moment $M$ are low-order number moments. Certification with finite data needs joint control of these moments and the minimum positive intensity, including a way to distinguish zero rows from weakly populated rows. The numerical evaluations in this article are floating-point diagnostics. Verified finite-precision bounds would require outward rounding or an exact alternative. \Cref{app:repro} documents the corresponding numerical limitation.
