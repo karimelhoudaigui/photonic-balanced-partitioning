@@ -70,10 +70,14 @@ def run(experiment, report):
     OUTPUT.mkdir(parents=True, exist_ok=False)
     tgcc.write_json(OUTPUT / "live-specs.json", threshold.serializable_snapshot(snapshot))
     job.dump(str(OUTPUT / "request.job"))
+    provenance = threshold.metadata() | {"runner_sha256": tgcc.sha(__file__)}
+    stamp = ROOT / ".tgcc-sync-stamp"
+    if stamp.is_file():
+        provenance["tgcc_sync_stamp"] = stamp.read_text().strip()
     tgcc.write_json(OUTPUT / "request.json", report | {
         "project_confirmed_by_operator": "qss", "cost_eur": 0,
         "request_sha256": tgcc.sha(OUTPUT / "request.job"),
-        "provenance": threshold.metadata() | {"runner_sha256": tgcc.sha(__file__)},
+        "provenance": provenance,
     })
     tgcc.write_json(OUTPUT / "submission-claim.json", {
         "status": "submission_may_have_occurred_do_not_retry",
@@ -87,6 +91,15 @@ def run(experiment, report):
                     json.loads(json.dumps(dict(result.meta_data or {}), default=str)))
     decoded = helper.retrieve_results(result)
     tgcc.write_json(OUTPUT / "perceval-result.json", serialize(decoded))
+    if "results" not in decoded:
+        failure = {
+            "status": "NO_COUNTS_RETURNED",
+            "provider_error": decoded.get("error"),
+            "provider_details": decoded.get("details"),
+            "physical_attempts": None,
+        }
+        tgcc.write_json(OUTPUT / "receipt.json", failure)
+        raise SystemExit(json.dumps(failure, indent=2))
     counts = {}
     for state, count in decoded["results"].items():
         occupation = tuple(state)

@@ -1,0 +1,81 @@
+{
+  "job_id": "SJob105479",
+  "provider_status": "CANCELED",
+  "provider_response": {
+    "details": "Execution: {Computer: qpu:bellatrix, name: sample_count, status: CANCELED, getters: [Remote: {id: 03f893f0-478f-4341-a2cd-216827649060, status: CANCELED, platform: qpu:bellatrix}]}",
+    "error": "Cancel requested from web interface",
+    "job_duration": null
+  },
+  "request": {
+    "blocks": {
+      "hom": [
+        5,
+        7
+      ],
+      "identity": [
+        0,
+        2
+      ]
+    },
+    "cost_eur": 0,
+    "ideal_lossless_threshold_law": {
+      "10100001": 0.5,
+      "10100100": 0.5
+    },
+    "input_state": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "max_samples": 1000,
+    "max_shots": 1000,
+    "parameters": {
+      "final_mode_number": 8,
+      "min_detected_photons": 1,
+      "use_photon_recycling": false
+    },
+    "project_confirmed_by_operator": "qss",
+    "provenance": {
+      "adapter_sha256": "7416462a633ddec8340d1e027c0b9bb4a21a327908a05ccd86de3fc290a1b816",
+      "created_utc": "2026-12-03T15:33:58.289163+00:00",
+      "credential_values_recorded": false,
+      "git_commit": "fe236d0c8c0515f4645626dc3add200bdfc029b0",
+      "git_commit_source": "git",
+      "packages": {
+        "myqlm": "1.14.1",
+        "numpy": "2.5.5",
+        "perceval-interop": "1.2.5",
+        "perceval-quandela": "1.2.3",
+        "qlmaas": "1.14.1"
+      },
+      "python": "3.12.3",
+      "runner_sha256": "88bfd628294fa9f36cca8e7122347ecdb9ad52ba761eae809c625ca203da6276",
+      "threshold_module_sha256": "b1cc81ee07e8e0ebbb3f19fdabae4afe20780f53942e6c429256b7939dee3dac"
+    },
+    "request_sha256": "4c7731238dc17917a5006351875f842c5533835d9053627a8adae9489281f851",
+    "scientific_clearance": false,
+    "shot_unit": "provider nonempty detections",
+    "target": "qpu:bellatrix"
+  },
+  "reported_tgcc_sync_commit_before_run": "a8edaa7",
+  "provenance_note": "The TGCC sync status reported a8edaa7 before the run. The runner's git lookup returned fe236d0, so that lookup is not evidence of the deployed revision.",
+  "threshold_counts": null,
+  "physical_attempts": null,
+  "scientific_clearance": false,
+  "limitations": "The gateway created a job ID. Execution, shots consumed, and output click patterns could not be verified.",
+  "capture_sha256": {
+    "job-identifiers.json": "1d235192e32c212e1ab099fd9050279458e8e64403cfe93bbfefb7bcb99a0700",
+    "live-specs.json": "3e595095e7b9c1ea3c6b79978817d6ec3f3424f0bdd1169791fafb6145797717",
+    "perceval-result.json": "521a107c08375638930a066a88a583e27052e0a4168dc803848436a96dd4a424",
+    "request.job": "4c7731238dc17917a5006351875f842c5533835d9053627a8adae9489281f851",
+    "request.json": "1bf204b99fb7962283d2819206b04d6dca9f9ea8a25bbaa2bd6b0a6b3ed219f9",
+    "submission-claim.json": "7454af7cf4c5959d6bf43699d4073c3b7a021382b8b6b208e75c181cb866d97b",
+    "vendor-metadata.json": "6307785937dddcbc6ba84a146a2269b859404d15650c4198038ebb30cf5f9363",
+    "vendor-result.res": "f0e34a3f08e973ce4492e93ba62fafa69adfad0b108180b9450d0873bab11857"
+  }
+}
