@@ -250,3 +250,34 @@ dark counts ou faible diaphonie, non corrigés.
   contraindre V à quelques %, identité et HOM entrelacés dans la même fenêtre
   de calibration, et estimation des efficacités par mode.
 
+
+## Mini-test identité + HOM dans une acquisition
+
+Le script [lucy_multiplex_mini.py](../qpu/tgcc/lucy_multiplex_mini.py)
+prépare un circuit de 8 modes avec quatre photons injectés sur les entrées
+0, 2, 5 et 7. Le bloc identité occupe les modes 0 et 2, le bloc HOM les
+modes 5 et 7. Le calcul SLOS local vérifie les deux motifs de clics idéaux.
+
+Dans le conteneur `ccc-quantum`, depuis la racine du dépôt :
+
+```sh
+export PYTHONPATH="$PWD/src"
+python3 qpu/tgcc/lucy_multiplex_mini.py
+python3 qpu/tgcc/lucy_multiplex_mini.py --execute-qpu --authorized-project qss
+```
+
+La première commande est hors ligne. La seconde est réservée au compte TGCC
+rattaché à `qss`, avec un seul job, au plus 1 000 tirs fournisseur et un coût
+de 0 € d'après l'opérateur. Le projet est consigné par déclaration opérateur :
+l'interface QLMaaS utilisée hérite du compte et n'expose pas de champ
+d'imputation observé sur le pilote. Les capacités et le statut sont relus
+avant soumission. Le dossier exclusif
+`results/qpu/lucy-multiplex-mini-20261203/` conserve la requête, le résultat
+natif et les clics. En cas d'interruption après création du dossier,
+rechercher le job existant dans QLMaaS.
+
+Le test vérifie l'acceptation d'un seul circuit sur la QPU et la présence de
+clics dans chacun des deux blocs. Les sorties sont lues en détection seuil.
+Une visibilité HOM et une stabilité de calibration demandent des mesures
+supplémentaires. Le filtre fournisseur sur les modes omis est reconnu et le
+nombre de tentatives physiques reste inconnu.
