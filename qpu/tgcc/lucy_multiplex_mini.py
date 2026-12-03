@@ -11,7 +11,7 @@ from photonic_balanced_partitioning.hardware import lucy_tgcc as tgcc
 from photonic_balanced_partitioning.hardware import lucy_threshold as threshold
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "results/qpu/lucy-multiplex-mini-20261203"
+OUTPUT = ROOT / "results/qpu/lucy-multiplex-mini-20261203-repeat-01"
 INPUT = [1, 0, 1, 0, 0, 1, 0, 1]
 MODES = {"identity": [0, 2], "hom": [5, 7]}
 TARGET = "qpu:bellatrix"
@@ -76,6 +76,7 @@ def run(experiment, report):
         provenance["tgcc_sync_stamp"] = stamp.read_text().strip()
     tgcc.write_json(OUTPUT / "request.json", report | {
         "project_confirmed_by_operator": "qss", "cost_eur": 0,
+        "approval_reference": "2026-12-03 session: one repeat of SJob105479",
         "request_sha256": tgcc.sha(OUTPUT / "request.job"),
         "provenance": provenance,
     })

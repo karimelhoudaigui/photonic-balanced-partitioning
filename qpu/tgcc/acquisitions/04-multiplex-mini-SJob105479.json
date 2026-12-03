@@ -77,5 +77,16 @@
     "submission-claim.json": "7454af7cf4c5959d6bf43699d4073c3b7a021382b8b6b208e75c181cb866d97b",
     "vendor-metadata.json": "6307785937dddcbc6ba84a146a2269b859404d15650c4198038ebb30cf5f9363",
     "vendor-result.res": "f0e34a3f08e973ce4492e93ba62fafa69adfad0b108180b9450d0873bab11857"
+  },
+  "qlmaas_job_info": {
+    "source": "Operator transcript of QLMaaSConnection.get_status and get_job_info",
+    "status": "done",
+    "submission_date": "2026-12-03 15:33:58.877977",
+    "starting_date": "2026-12-03 15:43:06.074597",
+    "ending_date": "2026-12-03 15:43:20.839241",
+    "timezone_explicit_in_transcript": false,
+    "message": null,
+    "queue_seconds": 547.19662,
+    "processing_seconds": 14.764644
   }
 }

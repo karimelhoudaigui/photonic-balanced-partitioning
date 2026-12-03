@@ -272,8 +272,10 @@ de 0 € d'après l'opérateur. Le projet est consigné par déclaration opérat
 l'interface QLMaaS utilisée hérite du compte et n'expose pas de champ
 d'imputation observé sur le pilote. Les capacités et le statut sont relus
 avant soumission. Le dossier exclusif
-`results/qpu/lucy-multiplex-mini-20261203/` conserve la requête, le résultat
-natif et les clics. En cas d'interruption après création du dossier,
+`results/qpu/lucy-multiplex-mini-20261203-repeat-01/` conserve la requête, le
+résultat natif et la réponse décodée du nouvel essai autorisé le 3 décembre.
+Le premier dossier reste celui de SJob105479, annulé côté Bellatrix.
+En cas d'interruption après création du dossier,
 rechercher le job existant dans QLMaaS.
 
 Le test vérifie l'acceptation d'un seul circuit sur la QPU et la présence de
