@@ -3,3 +3,8 @@
 __pycache__
 offline_packages
 .pytest_cache
+.ruff_cache
+*.egg-info/
+/qpu/authorization.local.json
+/qpu/lucy-tgcc-*.local.json
+/qpu/lucy-p40-*.local.json
