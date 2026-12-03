@@ -19,6 +19,17 @@ Source : inventaire de la passerelle produit dans le dépôt Pasqal (`quantum-ma
 - **Le modèle de bruit** : simulation idéale, ou modèle de la machine (pertes, distinguabilité, g2, détection seuil) ? L'inventaire ne le dit pas. Faute de preuve, on le traite comme un simulateur **idéal**.
 - L'adaptateur `hardware/lucy_tgcc.py` ne cible aujourd'hui que `QuandelaQPU`. Utiliser le simulateur demanderait une option explicite, qui reste à écrire et à tester avant tout emploi.
 
+## Ce que dit la documentation officielle du TGCC
+
+Source : [CEA/TGCC, *Quantum Software Stack*](https://www-hpc.cea.fr/tgcc-public/en/html/toc/QuantumSoftwareStack.html#quantum-computing-at-tgcc), mise à jour du 8/9/2026, lue le 3/12/2026.
+
+- **`QuandelaSimQPU` n'y figure pas.** Pour simuler du photonique, la page ne documente que **Perceval en local**, avec le processeur `pcvl.Processor("SLOS", experiment)`. Le calcul tourne dans le conteneur `ccc-quantum` (`pcocc-rs run ccc-quantum`) sur un nœud de calcul (`ccc_mprun -C ccc-quantum -p <partition> -c <cœurs>`), jamais sur un nœud de connexion.
+- **Elle documente un modèle de bruit** : `pcvl.NoiseModel(transmittance=0.02, indistinguishability=0.87, g2=0.03)`, passé en `noise=` à `pcvl.Experiment`. On peut donc obtenir en local, et sans passer par la passerelle, une simulation « à la Lucy », avec des valeurs indicatives. C'est sans doute la voie la plus simple pour les comparaisons, en plus de [NOISE_MODEL.md](NOISE_MODEL.md).
+- Valeurs moyennes annoncées pour Lucy, « indicatives et susceptibles de changer » : indistinguabilité 90 %, transmittance 2 %, et 2 % pour ce que la page appelle « purity », dont la clé dans le code est `'g2 (%)'`. Elles diffèrent de l'inventaire de la passerelle (HOM 91,8 %, transmittance 3,65 %, g2 2,05 %) : seule la lecture de `get_specs()` au moment de la mesure fait foi.
+- Route QPU officielle : `from qlmaas.qpus import QuandelaQPU`, `MyQLMHelper.retrieve_perf / retrieve_specs`, `MyQLMHelper.make_job("sample_count", experiment, max_shots=..., max_samples=...)`, soumission asynchrone. Elle concorde avec l'adaptateur.
+- L'appliance Qaptiva (24 To de RAM, 16 GPU A30, file interne) et Qaptiva-HPC sur Irène (`qat.qpus.DLinAlg`, etc.) n'y sont décrits que pour la simulation de portes. Rien n'y concerne le photonique.
+- **La page ne dit rien** des règles de décompte des heures pour les émulateurs, ni de la route, du bruit ou des quotas de `QuandelaSimQPU`. L'existence de ce simulateur ne repose que sur l'inventaire de la passerelle : à confirmer par découverte ou auprès du support avant de s'en servir.
+
 ## Quand s'en servir
 
 - **Valider la chaîne de bout en bout** (conteneur `ccc-quantum`, `MyQLMHelper`, sérialisation, soumission, récupération, décodage) sans consommer de tirs QPU.
