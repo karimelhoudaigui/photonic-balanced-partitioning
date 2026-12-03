@@ -4,7 +4,7 @@ En plus de la QPU photonique (`QuandelaQPU`, plateforme `qpu:bellatrix`), la pas
 
 ## Ce que l'on sait (inventaire, pas une vérification)
 
-Source : inventaire de la passerelle produit dans le dépôt Pasqal (`quantum-maxcut-pasqal-ising-tgcc`, `tgcc-tools/qlmaas_QPUs_infos.txt`, état au 1/12/2026), où il apparaît sous le nom `qat.qpus:QuandelaSimQPU`. Rien de ceci n'a été vérifié depuis ce dépôt.
+Source : inventaire de la passerelle produit dans le dépôt Pasqal (`quantum-maxcut-pasqal-ising-tgcc`, `tgcc-tools/qlmaas_QPUs_infos.txt`, relevé du 19/11/2026), où il apparaît sous le nom `qat.qpus:QuandelaSimQPU`. Cet inventaire liste 28 cibles : 2 matériels (`PasqalQPU`, `QuandelaQPU`), des simulateurs analogiques et de portes, et `QuandelaSimQPU`, seul simulateur photonique. Le classement complet figure dans `tgcc-tools/docs/QAPTIVA_EMULATORS.md` du dépôt Pasqal. Rien de ceci n'a été vérifié depuis ce dépôt.
 
 | élément | `QuandelaSimQPU` (simulateur) | `QuandelaQPU` (Bellatrix, pour comparaison) |
 |---|---|---|
