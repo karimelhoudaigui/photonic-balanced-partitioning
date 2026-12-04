@@ -73,10 +73,8 @@ Lecture :
    disparaît à l'intérieur d'un job.
 3. **Efficacités absolues mesurées** par les coïncidences entre blocs (§1).
    Le circuit identity, qui servait surtout de référence de taux de
-   coïncidences, devient probablement en grande partie redondant. Environ
-   10 % des tirs pourraient alors passer aux circuits P40. **À confirmer** par
-   un calcul de Fisher sur le modèle multiplexé (petit calcul, quelques
-   secondes).
+   coïncidences, devient redondant. Le calcul de Fisher le confirme (§5 bis) :
+   environ 10 % des tirs passent aux circuits P40.
 
 ## 4. Ce qu'il exige
 
@@ -125,17 +123,59 @@ B = 4–7 (entrées 5, 7), C = 8–11 (entrées 8, 10).
 * Critères pré-enregistrés, `checkpoint` entre jobs et autorisation par
   étapes : inchangés dans leur principe.
 
+## 5 bis. Calcul de Fisher : plan multiplexé contre plan actuel (4/12)
+
+Script `scripts/lucy_multiplex_fisher.py`, sorties
+`qpu/tgcc/p40-multiplex-fisher-2026-12-04/`. Hypothèses du budget P40 :
+x = 0,88, asymétrie mode 1 × 1,13 dans chaque bloc, clics parasites 10⁻⁵.
+Même total de 56 000 tirs. Dérive non modélisée (comme dans le budget).
+
+Pour la calibration, les événements où un bloc P40 a deux clics ou plus sont
+écartés : aucune information à deux photons des P40 n'y entre. **Contrôle** :
+avec un seul bloc, le script retrouve exactement le budget pré-enregistré
+(σ(x) = 0,04176 et séparation de 5,388 σ pour r = 1/5).
+
+Plans multiplexés comparés : 7 jobs de 8 000 tirs sur 3 blocs, avec un
+premier job HOM | HOM | HOM, puis des rotations HOM / P40.
+
+| η déclarée 2,82 % | Jobs | σ(x) calibration | Séparation r = 1/3 | Séparation r = 1/5 | Écart min. détectable r = 1/5 | C₂ r = 1/3 | C₂ r = 1/5 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| plan actuel (recommandé) | 20 | 0,042 | 10,0 σ | 5,4 σ | 0,090 | 84 | 226 |
+| multiplexé, sans identity | 7 | 0,038 | 11,8 σ | 5,7 σ | 0,084 | 118 | 255 |
+| multiplexé, avec 2 identity | 7 | 0,038 | 11,8 σ | 4,9 σ | 0,097 | 118 | 190 |
+| multiplexé, x propre à chaque paire | 7 | 0,053 / 0,075 / 0,075 | 11,8 σ | 5,7 σ | 0,085 | 118 | 255 |
+
+À η = 1,25 %, le classement est le même : 3,6 σ contre 3,7 σ pour r = 1/5,
+et 6,6 σ contre 7,7 σ pour r = 1/3.
+
+Lecture :
+
+* **À tirs égaux, le plan multiplexé est au moins aussi précis**, un peu
+  meilleur (+5 % sur r = 1/5, +18 % sur r = 1/3), avec **7 jobs au lieu
+  de 20**. Le gain vient de la suppression d'identity et des environ 5 %
+  d'efficacité par tir du §2. La répartition n'est pas optimisée.
+* **Identity est bien redondant en multiplexé** : remplacer deux créneaux
+  r = 1/5 par identity ne change pas σ(x) (0,038 dans les deux cas). Les
+  coïncidences entre blocs fixent déjà les efficacités. On perd seulement des
+  tirs P40.
+* **Si x diffère d'une paire d'entrées à l'autre**, chaque x n'est connu qu'à
+  0,05–0,08 près. La prédiction de q regroupée sur les blocs reste aussi
+  bonne (σ_q de prédiction 0,008), mais une comparaison bloc par bloc devient
+  peu précise. Le job HOM | HOM | HOM sert à trancher ce point en premier.
+* Le principal avantage attendu, la calibration dans la même fenêtre que la
+  mesure, **n'apparaît pas dans un calcul de Fisher sans dérive**. Il s'ajoute
+  à ces chiffres.
+
 ## 6. Recommandation
 
 * **Garder le plan non multiplexé prêt**
   ([LUCY_P40_READINESS.md](LUCY_P40_READINESS.md)) : il ne dépend d'aucune
   réponse du support.
 * **Ne pas basculer avant la réponse aux questions 8 et 9.**
-* **Étape hors ligne suivante, si tu es d'accord** : le calcul de Fisher du
-  plan multiplexé contre le plan actuel, à tirs égaux. Il dira si le gain du
-  §3.3 est réel et donnera la répartition des tirs. Il ne prend que quelques
-  secondes. Ensuite seulement viendrait le code de plan et d'analyse
-  multiplexés.
+* Le calcul de Fisher (§5 bis) confirme l'intérêt du multiplexage : même
+  précision ou un peu mieux, avec 7 jobs au lieu de 20, sans identity.
+  **Étape suivante, si les réponses du support le permettent** : le code de
+  plan et d'analyse multiplexés, puis une répartition optimisée des tirs.
 
 ## 7. Limites
 
