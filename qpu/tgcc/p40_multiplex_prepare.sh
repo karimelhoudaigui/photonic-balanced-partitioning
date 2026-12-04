@@ -12,8 +12,8 @@ set -eu
 C=${1:-results/qpu/lucy-p40-mux-campaign-01}
 LEVEL=${2:-multiplex3}
 case "$LEVEL" in
-  multiplex3) ;;
-  *) echo "LEVEL must be multiplex3" >&2; exit 2 ;;
+  multiplex3|multiplex3_frugal9) ;;
+  *) echo "LEVEL must be multiplex3 or multiplex3_frugal9" >&2; exit 2 ;;
 esac
 case "$C" in
   results/qpu/lucy-p40-mux-campaign-*) ;;

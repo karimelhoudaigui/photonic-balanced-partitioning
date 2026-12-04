@@ -1,0 +1,5279 @@
+{
+  "created_utc": "2026-12-04T02:13:51.061676+00:00",
+  "evidence_kind": "local planning calculation",
+  "network_used": false,
+  "provenance": {
+    "adapter_sha256": "7416462a633ddec8340d1e027c0b9bb4a21a327908a05ccd86de3fc290a1b816",
+    "created_utc": "2026-12-04T02:14:09.244282+00:00",
+    "credential_values_recorded": false,
+    "git_commit": "48287a66cdfae1085f66acbb01f92f754e4e16aa",
+    "git_commit_source": "git",
+    "p40_campaign_module_sha256": "01422a662940397b6c7b2af9ec40a3156bc29c95cef8edc1ca8661723238d244",
+    "p40_threshold_module_sha256": "f82ab9edd9db4aed8bde69c243aa0f5a6455eb27e47310d93248c7d1cb7ade86",
+    "packages": {
+      "myqlm": null,
+      "numpy": "2.4.6",
+      "perceval-interop": null,
+      "perceval-quandela": "1.3.0",
+      "qlmaas": null
+    },
+    "python": "3.11.12",
+    "threshold_module_sha256": "b1cc81ee07e8e0ebbb3f19fdabae4afe20780f53942e6c429256b7939dee3dac"
+  },
+  "results": [
+    {
+      "eta": 0.0282,
+      "frugal_same_targets_as_recommended": {
+        "binding_target": "MDD r=1/5",
+        "jobs": 7,
+        "metrics": {
+          "circuits": {
+            "p40_r0": {
+              "expected_two_click_events": 40.325224128307546,
+              "min_detectable_deviation_80pct": 0.011385802344835844,
+              "q": 0.0006664643999856214,
+              "q_if_x0": 0.0006664643999856214,
+              "separation_from_x0_in_sigma": 0.0,
+              "sigma_q_measurement": 0.00406401510923732,
+              "sigma_q_prediction": 1.2928768413001017e-05,
+              "slots": 1
+            },
+            "p40_r1_10": {
+              "expected_two_click_events": 37.4747792223901,
+              "min_detectable_deviation_80pct": 0.12188689791865424,
+              "q": 0.07678032366061527,
+              "q_if_x0": 0.03976070254297625,
+              "separation_from_x0_in_sigma": 0.8511851061907529,
+              "sigma_q_measurement": 0.04349185723339339,
+              "sigma_q_prediction": 0.0011160450730575838,
+              "slots": 1
+            },
+            "p40_r1_20": {
+              "expected_two_click_events": 39.57980155284907,
+              "min_detectable_deviation_80pct": 0.06159636608615401,
+              "q": 0.019510443399912602,
+              "q_if_x0": 0.010602279630026433,
+              "separation_from_x0_in_sigma": 0.40520047236493567,
+              "sigma_q_measurement": 0.021984583872506472,
+              "sigma_q_prediction": 0.0002614677518911481,
+              "slots": 1
+            },
+            "p40_r1_3": {
+              "expected_two_click_events": 45.787793660357146,
+              "min_detectable_deviation_80pct": 0.18328892499787655,
+              "q": 0.7626143564635995,
+              "q_if_x0": 0.2994647679488984,
+              "separation_from_x0_in_sigma": 7.365740723370647,
+              "sigma_q_measurement": 0.06287888834386755,
+              "sigma_q_prediction": 0.018066744030732596,
+              "slots": 2
+            },
+            "p40_r1_5": {
+              "expected_two_click_events": 215.5232285521748,
+              "min_detectable_deviation_80pct": 0.08963142908709539,
+              "q": 0.31061828695703275,
+              "q_if_x0": 0.14465831119975006,
+              "separation_from_x0_in_sigma": 5.265104741388669,
+              "sigma_q_measurement": 0.03152073584646501,
+              "sigma_q_prediction": 0.005476459896950947,
+              "slots": 7
+            }
+          },
+          "sigma_x_calibration": 0.025296074772543406
+        },
+        "shots_per_job": 7800,
+        "total_shots": 54600
+      },
+      "frugal_search_free": {
+        "best": {
+          "binding_target": "MDD r=1/5",
+          "design": [
+            [
+              "hom",
+              "hom",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "p40_r1_3"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r0",
+              "p40_r1_5"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_20",
+              "p40_r1_10"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "p40_r1_5"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "p40_r1_5"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_3",
+              "p40_r1_5"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "p40_r1_5"
+            ]
+          ],
+          "jobs": 8,
+          "metrics": {
+            "circuits": {
+              "p40_r0": {
+                "expected_two_click_events": 20.88028838860322,
+                "min_detectable_deviation_80pct": 0.015822803959291306,
+                "q": 0.0006664643999856214,
+                "q_if_x0": 0.0006664643999856214,
+                "separation_from_x0_in_sigma": 0.0,
+                "sigma_q_measurement": 0.005647749977654785,
+                "sigma_q_prediction": 1.6511776176416798e-05,
+                "slots": 1
+              },
+              "p40_r1_10": {
+                "expected_two_click_events": 19.404335376563665,
+                "min_detectable_deviation_80pct": 0.16949903849375475,
+                "q": 0.07678032366061527,
+                "q_if_x0": 0.03976070254297625,
+                "separation_from_x0_in_sigma": 0.6124968513474448,
+                "sigma_q_measurement": 0.06044050844702103,
+                "sigma_q_prediction": 0.0027002997920888777,
+                "slots": 1
+              },
+              "p40_r1_20": {
+                "expected_two_click_events": 20.494310024125475,
+                "min_detectable_deviation_80pct": 0.0856126289135838,
+                "q": 0.019510443399912602,
+                "q_if_x0": 0.010602279630026433,
+                "separation_from_x0_in_sigma": 0.2915746665243008,
+                "sigma_q_measurement": 0.03055191274357072,
+                "sigma_q_prediction": 0.0006333552110688764,
+                "slots": 1
+              },
+              "p40_r1_3": {
+                "expected_two_click_events": 23.708793794553685,
+                "min_detectable_deviation_80pct": 0.2739627052403181,
+                "q": 0.7626143564635997,
+                "q_if_x0": 0.29946476794889837,
+                "separation_from_x0_in_sigma": 5.30024931613028,
+                "sigma_q_measurement": 0.0873826042682927,
+                "sigma_q_prediction": 0.0438949035296567,
+                "slots": 2
+              },
+              "p40_r1_5": {
+                "expected_two_click_events": 255.07948970793916,
+                "min_detectable_deviation_80pct": 0.08934586459721316,
+                "q": 0.3106182869570327,
+                "q_if_x0": 0.1446583111997501,
+                "separation_from_x0_in_sigma": 5.727930540827367,
+                "sigma_q_measurement": 0.028973810798569956,
+                "sigma_q_prediction": 0.013324978672785898,
+                "slots": 16
+              }
+            },
+            "sigma_x_calibration": 0.06144615167285701
+          },
+          "shots_per_job": 4000,
+          "total_shots": 32000,
+          "within_job_ceiling": true
+        },
+        "by_job_count": [
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r0",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ]
+            ],
+            "jobs": 4,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 72.03699494068113,
+                  "min_detectable_deviation_80pct": 0.008518751959711636,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.003040646375318744,
+                  "sigma_q_prediction": 1.2934557195560885e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 66.94495704914463,
+                  "min_detectable_deviation_80pct": 0.091255281056048,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 1.137662408424108,
+                  "sigma_q_measurement": 0.0325400758990698,
+                  "sigma_q_prediction": 0.0014543227801625406,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 70.70536958323288,
+                  "min_detectable_deviation_80pct": 0.04609231296106138,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.5415759062658829,
+                  "sigma_q_measurement": 0.01644859689439871,
+                  "sigma_q_prediction": 0.00034138227606873264,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 81.79563324377267,
+                  "min_detectable_deviation_80pct": 0.14751516494930808,
+                  "q": 0.7626143564635994,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 9.844793895268134,
+                  "sigma_q_measurement": 0.04704512795715431,
+                  "sigma_q_prediction": 0.02364717894781255,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 220.00560773580952,
+                  "min_detectable_deviation_80pct": 0.08968661201062247,
+                  "q": 0.3106182869570327,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 5.319573924341896,
+                  "sigma_q_measurement": 0.031197982792919667,
+                  "sigma_q_prediction": 0.007176000595453398,
+                  "slots": 4
+                }
+              },
+              "sigma_x_calibration": 0.03310368860830041
+            },
+            "shots_per_job": 13800,
+            "total_shots": 55200,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r0",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_20"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_10"
+              ]
+            ],
+            "jobs": 5,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 42.804591196636615,
+                  "min_detectable_deviation_80pct": 0.011051156941066656,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.003944559687326059,
+                  "sigma_q_prediction": 1.4869796707517471e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 39.77904707570122,
+                  "min_detectable_deviation_80pct": 0.1183829919900595,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.8769637906938014,
+                  "sigma_q_measurement": 0.04221339753189959,
+                  "sigma_q_prediction": 0.0018856940333941807,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 42.01346371391917,
+                  "min_detectable_deviation_80pct": 0.059794386064532544,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.4174720269495147,
+                  "sigma_q_measurement": 0.02133834890682015,
+                  "sigma_q_prediction": 0.000442758905984674,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 48.60320236224173,
+                  "min_detectable_deviation_80pct": 0.19136036412849675,
+                  "q": 0.7626143564635997,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 7.588815798525594,
+                  "sigma_q_measurement": 0.061030548218693755,
+                  "sigma_q_prediction": 0.030670876056652096,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 228.7739261827233,
+                  "min_detectable_deviation_80pct": 0.08959267103275652,
+                  "q": 0.31061828695703275,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 5.424543996121005,
+                  "sigma_q_measurement": 0.030594272233013076,
+                  "sigma_q_prediction": 0.00930880776657551,
+                  "slots": 7
+                }
+              },
+              "sigma_x_calibration": 0.04293378529169133
+            },
+            "shots_per_job": 8200,
+            "total_shots": 41000,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ]
+            ],
+            "jobs": 6,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 30.798425373189747,
+                  "min_detectable_deviation_80pct": 0.013028309736595928,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.00465028373911795,
+                  "sigma_q_prediction": 1.575945009917901e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 28.621394680431404,
+                  "min_detectable_deviation_80pct": 0.1395633896598112,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.7438748413160895,
+                  "sigma_q_measurement": 0.04976592709082969,
+                  "sigma_q_prediction": 0.002224111347501926,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 30.229107285585073,
+                  "min_detectable_deviation_80pct": 0.07049233890172084,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.35411620209214784,
+                  "sigma_q_measurement": 0.02515604684918679,
+                  "sigma_q_prediction": 0.0005217688348903907,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 34.970470846966684,
+                  "min_detectable_deviation_80pct": 0.2255893640486656,
+                  "q": 0.7626143564635995,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 6.437130428178438,
+                  "sigma_q_measurement": 0.07194969772358052,
+                  "sigma_q_prediction": 0.036152066452444356,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 235.1513926302177,
+                  "min_detectable_deviation_80pct": 0.08996225957927839,
+                  "q": 0.3106182869570328,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 5.499633525046067,
+                  "sigma_q_measurement": 0.03017655176503648,
+                  "sigma_q_prediction": 0.0109769724337334,
+                  "slots": 10
+                }
+              },
+              "sigma_x_calibration": 0.050607284175749466
+            },
+            "shots_per_job": 5900,
+            "total_shots": 35400,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r0"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ]
+            ],
+            "jobs": 7,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 24.534338856608752,
+                  "min_detectable_deviation_80pct": 0.014597039590428348,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.00521022560953098,
+                  "sigma_q_prediction": 1.6310335028834487e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 22.800094067462304,
+                  "min_detectable_deviation_80pct": 0.1563679570738563,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.6639307657202499,
+                  "sigma_q_measurement": 0.05575825527151034,
+                  "sigma_q_prediction": 0.0024895455279640146,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 24.080814278347432,
+                  "min_detectable_deviation_80pct": 0.07898034903136501,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026435,
+                  "separation_from_x0_in_sigma": 0.3160594069736569,
+                  "sigma_q_measurement": 0.028185092970919385,
+                  "sigma_q_prediction": 0.0005847557355408863,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 27.85783270860058,
+                  "min_detectable_deviation_80pct": 0.25274345328887093,
+                  "q": 0.7626143564635994,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 5.745333350245123,
+                  "sigma_q_measurement": 0.0806131794763381,
+                  "sigma_q_prediction": 0.040497843792012385,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 243.52119557307728,
+                  "min_detectable_deviation_80pct": 0.08993398838914671,
+                  "q": 0.31061828695703275,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 5.596652689300882,
+                  "sigma_q_measurement": 0.029653434824452887,
+                  "sigma_q_prediction": 0.012294065022716986,
+                  "slots": 13
+                }
+              },
+              "sigma_x_calibration": 0.056691403919494975
+            },
+            "shots_per_job": 4700,
+            "total_shots": 32900,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ]
+            ],
+            "jobs": 8,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 20.88028838860322,
+                  "min_detectable_deviation_80pct": 0.015822803959291306,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.005647749977654785,
+                  "sigma_q_prediction": 1.6511776176416798e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 19.404335376563665,
+                  "min_detectable_deviation_80pct": 0.16949903849375475,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.6124968513474448,
+                  "sigma_q_measurement": 0.06044050844702103,
+                  "sigma_q_prediction": 0.0027002997920888777,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 20.494310024125475,
+                  "min_detectable_deviation_80pct": 0.0856126289135838,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.2915746665243008,
+                  "sigma_q_measurement": 0.03055191274357072,
+                  "sigma_q_prediction": 0.0006333552110688764,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 23.708793794553685,
+                  "min_detectable_deviation_80pct": 0.2739627052403181,
+                  "q": 0.7626143564635997,
+                  "q_if_x0": 0.29946476794889837,
+                  "separation_from_x0_in_sigma": 5.30024931613028,
+                  "sigma_q_measurement": 0.0873826042682927,
+                  "sigma_q_prediction": 0.0438949035296567,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 255.07948970793916,
+                  "min_detectable_deviation_80pct": 0.08934586459721316,
+                  "q": 0.3106182869570327,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 5.727930540827367,
+                  "sigma_q_measurement": 0.028973810798569956,
+                  "sigma_q_prediction": 0.013324978672785898,
+                  "slots": 16
+                }
+              },
+              "sigma_x_calibration": 0.06144615167285701
+            },
+            "shots_per_job": 4000,
+            "total_shots": 32000,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "separation r=1/3",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r0"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ]
+            ],
+            "jobs": 9,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 18.792259549742873,
+                  "min_detectable_deviation_80pct": 0.016678693517848397,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.0059532511948514,
+                  "sigma_q_prediction": 1.6616787749588218e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 17.463901838907297,
+                  "min_detectable_deviation_80pct": 0.17862199248066768,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.5810655329818492,
+                  "sigma_q_measurement": 0.06370988987707761,
+                  "sigma_q_prediction": 0.00245404456899513,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 18.444879021712925,
+                  "min_detectable_deviation_80pct": 0.09023876174293688,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.2766120162662524,
+                  "sigma_q_measurement": 0.032204543714802435,
+                  "sigma_q_prediction": 0.0005776339049887108,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 21.337914415098318,
+                  "min_detectable_deviation_80pct": 0.28130963467957426,
+                  "q": 0.7626143564635994,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 5.02825800171645,
+                  "sigma_q_measurement": 0.09210935245498539,
+                  "sigma_q_prediction": 0.03997631101859584,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 257.992174807907,
+                  "min_detectable_deviation_80pct": 0.08757891811587347,
+                  "q": 0.31061828695703275,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 5.760540574240999,
+                  "sigma_q_measurement": 0.028809792001013603,
+                  "sigma_q_prediction": 0.012132749746741068,
+                  "slots": 18
+                }
+              },
+              "sigma_x_calibration": 0.05596575602335941
+            },
+            "shots_per_job": 3600,
+            "total_shots": 32400,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "separation r=1/3",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r0"
+              ]
+            ],
+            "jobs": 10,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 18.792259549742873,
+                  "min_detectable_deviation_80pct": 0.016678686713810422,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.0059532511948514,
+                  "sigma_q_prediction": 1.5722629861392057e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 17.463901838907297,
+                  "min_detectable_deviation_80pct": 0.17862195502943637,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.5810655329818492,
+                  "sigma_q_measurement": 0.06370988987707761,
+                  "sigma_q_prediction": 0.002453697243217685,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 18.444879021712925,
+                  "min_detectable_deviation_80pct": 0.09023875923173652,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.2766120162662524,
+                  "sigma_q_measurement": 0.032204543714802435,
+                  "sigma_q_prediction": 0.0005775839212954087,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 21.337914415098318,
+                  "min_detectable_deviation_80pct": 0.28130556363153636,
+                  "q": 0.7626143564635994,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 5.02825800171645,
+                  "sigma_q_measurement": 0.09210935245498539,
+                  "sigma_q_prediction": 0.03997266102127775,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 301.036842340142,
+                  "min_detectable_deviation_80pct": 0.08208667466118365,
+                  "q": 0.31061828695703275,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 6.222570103946173,
+                  "sigma_q_measurement": 0.026670647816733423,
+                  "sigma_q_prediction": 0.01213104488687358,
+                  "slots": 21
+                }
+              },
+              "sigma_x_calibration": 0.055960545295206644
+            },
+            "shots_per_job": 3600,
+            "total_shots": 36000,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "separation r=1/3",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ]
+            ],
+            "jobs": 11,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 18.792259549742898,
+                  "min_detectable_deviation_80pct": 0.016678681537452913,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.005953251194851396,
+                  "sigma_q_prediction": 1.5006733387422479e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 17.463901838907297,
+                  "min_detectable_deviation_80pct": 0.1785953337602886,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.5810655329818492,
+                  "sigma_q_measurement": 0.06370988987707761,
+                  "sigma_q_prediction": 0.00219295665363829,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 18.444879021712925,
+                  "min_detectable_deviation_80pct": 0.09023581106691633,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.2766120162662524,
+                  "sigma_q_measurement": 0.032204543714802435,
+                  "sigma_q_prediction": 0.0005155722694780752,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 21.23537112917002,
+                  "min_detectable_deviation_80pct": 0.2773427685872026,
+                  "q": 0.7626143564635995,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 5.016161340098068,
+                  "sigma_q_measurement": 0.09233147762062341,
+                  "sigma_q_prediction": 0.03570425098791401,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 329.59532911538486,
+                  "min_detectable_deviation_80pct": 0.07758279964869681,
+                  "q": 0.31061828695703275,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 6.511042008424223,
+                  "sigma_q_measurement": 0.025489003993916428,
+                  "sigma_q_prediction": 0.010824748590768747,
+                  "slots": 23
+                }
+              },
+              "sigma_x_calibration": 0.04998530113808973
+            },
+            "shots_per_job": 3600,
+            "total_shots": 39600,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "separation r=1/3",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r0"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ]
+            ],
+            "jobs": 12,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 18.792259549742873,
+                  "min_detectable_deviation_80pct": 0.016678676510898563,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.0059532511948514,
+                  "sigma_q_prediction": 1.4277242739526739e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 17.46397188689322,
+                  "min_detectable_deviation_80pct": 0.17859489872177337,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.5810666983121927,
+                  "sigma_q_measurement": 0.06370976210677504,
+                  "sigma_q_prediction": 0.002192154560971457,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 18.267655803647738,
+                  "min_detectable_deviation_80pct": 0.09067231853708607,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.2752799285099098,
+                  "sigma_q_measurement": 0.03236038245907015,
+                  "sigma_q_prediction": 0.0005147944852408843,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 21.337914415098318,
+                  "min_detectable_deviation_80pct": 0.27675884448925425,
+                  "q": 0.7626143564635994,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 5.02825800171645,
+                  "sigma_q_measurement": 0.09210935245498539,
+                  "sigma_q_prediction": 0.035700701137914376,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 372.64000685514736,
+                  "min_detectable_deviation_80pct": 0.0736963712416279,
+                  "q": 0.3106182869570327,
+                  "q_if_x0": 0.14465831119975006,
+                  "separation_from_x0_in_sigma": 6.923165485487081,
+                  "sigma_q_measurement": 0.023971689844072316,
+                  "sigma_q_prediction": 0.010831270927196887,
+                  "slots": 26
+                }
+              },
+              "sigma_x_calibration": 0.04998335230875344
+            },
+            "shots_per_job": 3600,
+            "total_shots": 43200,
+            "within_job_ceiling": true
+          }
+        ]
+      },
+      "frugal_search_hom_each_job": {
+        "best": {
+          "binding_target": "MDD r=1/5",
+          "design": [
+            [
+              "hom",
+              "hom",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            [
+              "p40_r0",
+              "hom",
+              "p40_r1_5"
+            ],
+            [
+              "hom",
+              "p40_r1_20",
+              "p40_r1_10"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_3",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "hom",
+              "p40_r1_3"
+            ]
+          ],
+          "jobs": 11,
+          "metrics": {
+            "circuits": {
+              "p40_r0": {
+                "expected_two_click_events": 19.128631958299742,
+                "min_detectable_deviation_80pct": 0.01653138457643229,
+                "q": 0.0006664643999856214,
+                "q_if_x0": 0.0006664643999856214,
+                "separation_from_x0_in_sigma": 0.0,
+                "sigma_q_measurement": 0.005900675790505922,
+                "sigma_q_prediction": 1.4697537239964169e-05,
+                "slots": 1
+              },
+              "p40_r1_10": {
+                "expected_two_click_events": 17.77649783626197,
+                "min_detectable_deviation_80pct": 0.17695341383071422,
+                "q": 0.07678032366061527,
+                "q_if_x0": 0.03976070254297625,
+                "separation_from_x0_in_sigma": 0.5862428737201301,
+                "sigma_q_measurement": 0.06314724285298866,
+                "sigma_q_prediction": 0.0013445484841339889,
+                "slots": 1
+              },
+              "p40_r1_20": {
+                "expected_two_click_events": 18.775034069941224,
+                "min_detectable_deviation_80pct": 0.08943181958239392,
+                "q": 0.019510443399912602,
+                "q_if_x0": 0.010602279630026433,
+                "separation_from_x0_in_sigma": 0.2790766516287461,
+                "sigma_q_measurement": 0.03192013275885452,
+                "sigma_q_prediction": 0.00031576983461221894,
+                "slots": 1
+              },
+              "p40_r1_3": {
+                "expected_two_click_events": 21.71985083888736,
+                "min_detectable_deviation_80pct": 0.2629657479819849,
+                "q": 0.7626143564635997,
+                "q_if_x0": 0.2994647679488984,
+                "separation_from_x0_in_sigma": 5.07305987539037,
+                "sigma_q_measurement": 0.09129590422566461,
+                "sigma_q_prediction": 0.021800569632719327,
+                "slots": 2
+              },
+              "p40_r1_5": {
+                "expected_two_click_events": 219.075762159676,
+                "min_detectable_deviation_80pct": 0.08952717408266957,
+                "q": 0.31061828695703286,
+                "q_if_x0": 0.14465831119975014,
+                "separation_from_x0_in_sigma": 5.308320529869727,
+                "sigma_q_measurement": 0.03126412107622966,
+                "sigma_q_prediction": 0.006612369774115713,
+                "slots": 15
+              }
+            },
+            "sigma_x_calibration": 0.03052436399123076
+          },
+          "shots_per_job": 3700,
+          "total_shots": 40700,
+          "within_job_ceiling": true
+        },
+        "by_job_count": [
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "hom",
+                "p40_r0"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ]
+            ],
+            "jobs": 4,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 274.0057037648562,
+                  "min_detectable_deviation_80pct": 0.004367917405266492,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.001559063869834458,
+                  "sigma_q_prediction": 7.0033265599547195e-06,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 254.63632035726607,
+                  "min_detectable_deviation_80pct": 0.04676692997993972,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 2.2187820782816825,
+                  "sigma_q_measurement": 0.016684658434914238,
+                  "sigma_q_prediction": 0.0005256338632990826,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 268.939677218077,
+                  "min_detectable_deviation_80pct": 0.023630878631827505,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 1.0562350535220848,
+                  "sigma_q_measurement": 0.008433883859640253,
+                  "sigma_q_prediction": 0.00012292506545298723,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 311.1215185999946,
+                  "min_detectable_deviation_80pct": 0.07165835825079113,
+                  "q": 0.7626143564635995,
+                  "q_if_x0": 0.2994647679488985,
+                  "separation_from_x0_in_sigma": 19.20023719635211,
+                  "sigma_q_measurement": 0.024122076398238233,
+                  "sigma_q_prediction": 0.008505402141436174,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 209.20819022144417,
+                  "min_detectable_deviation_80pct": 0.08992281541090463,
+                  "q": 0.31061828695703275,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 5.187394944453871,
+                  "sigma_q_measurement": 0.03199293239369013,
+                  "sigma_q_prediction": 0.002581953295638305,
+                  "slots": 1
+                }
+              },
+              "sigma_x_calibration": 0.01190870998995936
+            },
+            "shots_per_job": 53000,
+            "total_shots": 212000,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "hom",
+                "p40_r0"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "hom",
+                "p40_r1_5",
+                "p40_r1_5"
+              ]
+            ],
+            "jobs": 5,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 92.54154900737598,
+                  "min_detectable_deviation_80pct": 0.007515964314394672,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.002682719873496909,
+                  "sigma_q_prediction": 1.0385308863400269e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 85.99981385651061,
+                  "min_detectable_deviation_80pct": 0.08046719450800256,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 1.2894462099675374,
+                  "sigma_q_measurement": 0.028709705632909657,
+                  "sigma_q_prediction": 0.0008358772998229906,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 90.83057023025619,
+                  "min_detectable_deviation_80pct": 0.040661616262034954,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.6138314798601892,
+                  "sigma_q_measurement": 0.014512393160277734,
+                  "sigma_q_prediction": 0.0001956738862827754,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 105.07689024414913,
+                  "min_detectable_deviation_80pct": 0.12231624419471242,
+                  "q": 0.7626143564635995,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 11.158226544937367,
+                  "sigma_q_measurement": 0.041507455207999706,
+                  "sigma_q_prediction": 0.01353796609148981,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 211.97081405032253,
+                  "min_detectable_deviation_80pct": 0.08978380131319545,
+                  "q": 0.31061828695703275,
+                  "q_if_x0": 0.14465831119975006,
+                  "separation_from_x0_in_sigma": 5.2215327584458,
+                  "sigma_q_measurement": 0.03178376607689444,
+                  "sigma_q_prediction": 0.004101659464663159,
+                  "slots": 3
+                }
+              },
+              "sigma_x_calibration": 0.018955118788038586
+            },
+            "shots_per_job": 17900,
+            "total_shots": 89500,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ]
+            ],
+            "jobs": 6,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 55.834925716118164,
+                  "min_detectable_deviation_80pct": 0.009676080500671926,
+                  "q": 0.0006664643999856215,
+                  "q_if_x0": 0.0006664643999856215,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.003453748724256168,
+                  "sigma_q_prediction": 1.196607718218541e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 51.88815584638629,
+                  "min_detectable_deviation_80pct": 0.1035879546396345,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 1.0015867998798913,
+                  "sigma_q_measurement": 0.0369609714525774,
+                  "sigma_q_prediction": 0.0010026954768785883,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 54.80280215009871,
+                  "min_detectable_deviation_80pct": 0.052347304533429055,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.4767981035782663,
+                  "sigma_q_measurement": 0.01868330369402129,
+                  "sigma_q_prediction": 0.00023558154312490308,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 63.398483529725276,
+                  "min_detectable_deviation_80pct": 0.15651233523668004,
+                  "q": 0.7626143564635995,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 8.6672436185843,
+                  "sigma_q_measurement": 0.05343677977640043,
+                  "sigma_q_prediction": 0.016292535969173787,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 213.15487578303362,
+                  "min_detectable_deviation_80pct": 0.08986931181444469,
+                  "q": 0.3106182869570328,
+                  "q_if_x0": 0.14465831119975012,
+                  "separation_from_x0_in_sigma": 5.236096101073055,
+                  "sigma_q_measurement": 0.031695364743834976,
+                  "sigma_q_prediction": 0.004938874416516232,
+                  "slots": 5
+                }
+              },
+              "sigma_x_calibration": 0.02281222913448092
+            },
+            "shots_per_job": 10800,
+            "total_shots": 64800,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ]
+            ],
+            "jobs": 7,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 40.32522412830756,
+                  "min_detectable_deviation_80pct": 0.011385802174801894,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.0040640151092373195,
+                  "sigma_q_prediction": 1.2909676447555339e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 37.474779222390104,
+                  "min_detectable_deviation_80pct": 0.12188661705685788,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.851185106190753,
+                  "sigma_q_measurement": 0.04349185723339338,
+                  "sigma_q_prediction": 0.0011121302009348456,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 39.57980155284907,
+                  "min_detectable_deviation_80pct": 0.06159635839487872,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.40520047236493567,
+                  "sigma_q_measurement": 0.021984583872506472,
+                  "sigma_q_prediction": 0.00026123680353592766,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 45.78779366035714,
+                  "min_detectable_deviation_80pct": 0.18328853172627524,
+                  "q": 0.7626143564635997,
+                  "q_if_x0": 0.2994647679488985,
+                  "separation_from_x0_in_sigma": 7.365740723370649,
+                  "sigma_q_measurement": 0.06287888834386754,
+                  "sigma_q_prediction": 0.018066235704754068,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 215.52322855217477,
+                  "min_detectable_deviation_80pct": 0.08963150971151922,
+                  "q": 0.3106182869570327,
+                  "q_if_x0": 0.14465831119975006,
+                  "separation_from_x0_in_sigma": 5.265104741388667,
+                  "sigma_q_measurement": 0.03152073584646501,
+                  "sigma_q_prediction": 0.005476628012663273,
+                  "slots": 7
+                }
+              },
+              "sigma_x_calibration": 0.025295788163097445
+            },
+            "shots_per_job": 7800,
+            "total_shots": 54600,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ]
+            ],
+            "jobs": 8,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 31.536393228548224,
+                  "min_detectable_deviation_80pct": 0.012874954983199578,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.004595552138704282,
+                  "sigma_q_prediction": 1.356771866848755e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 29.307199135458927,
+                  "min_detectable_deviation_80pct": 0.137823800112991,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.7527341716315123,
+                  "sigma_q_measurement": 0.04918020532720191,
+                  "sigma_q_prediction": 0.0011930650954231163,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 30.953434547740937,
+                  "min_detectable_deviation_80pct": 0.06965212172771762,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.3583336217844537,
+                  "sigma_q_measurement": 0.02485997190418443,
+                  "sigma_q_prediction": 0.0002802194970123471,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 35.808402734381865,
+                  "min_detectable_deviation_80pct": 0.20646388667202642,
+                  "q": 0.7626143564635997,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 6.5137943574595125,
+                  "sigma_q_measurement": 0.0711028876716546,
+                  "sigma_q_prediction": 0.019373462707196462,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 216.70740270985047,
+                  "min_detectable_deviation_80pct": 0.08959105293459738,
+                  "q": 0.31061828695703275,
+                  "q_if_x0": 0.14465831119975012,
+                  "separation_from_x0_in_sigma": 5.279549263945091,
+                  "sigma_q_measurement": 0.03143449704895275,
+                  "sigma_q_prediction": 0.005873572274964523,
+                  "slots": 9
+                }
+              },
+              "sigma_x_calibration": 0.02712614690417938
+            },
+            "shots_per_job": 6100,
+            "total_shots": 48800,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ]
+            ],
+            "jobs": 9,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 25.849502646351002,
+                  "min_detectable_deviation_80pct": 0.014220845196242103,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.005075953244529582,
+                  "sigma_q_prediction": 1.4064142439578876e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 24.02229437332699,
+                  "min_detectable_deviation_80pct": 0.1522273059203769,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.6814934980035616,
+                  "sigma_q_measurement": 0.05432131227383412,
+                  "sigma_q_prediction": 0.0012566560141053702,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 25.371667662082736,
+                  "min_detectable_deviation_80pct": 0.07693283969288302,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026435,
+                  "separation_from_x0_in_sigma": 0.3244200178037318,
+                  "sigma_q_measurement": 0.027458736455884925,
+                  "sigma_q_prediction": 0.0002951398274645002,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 29.35114978228022,
+                  "min_detectable_deviation_80pct": 0.22732494212016421,
+                  "q": 0.7626143564635995,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 5.897312317201443,
+                  "sigma_q_measurement": 0.07853570636979385,
+                  "sigma_q_prediction": 0.020396642869942406,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 217.1021214906895,
+                  "min_detectable_deviation_80pct": 0.0896766297373004,
+                  "q": 0.3106182869570328,
+                  "q_if_x0": 0.14465831119975012,
+                  "separation_from_x0_in_sigma": 5.28435525844775,
+                  "sigma_q_measurement": 0.0314059081270082,
+                  "sigma_q_prediction": 0.006184653287923589,
+                  "slots": 11
+                }
+              },
+              "sigma_x_calibration": 0.028558751195818754
+            },
+            "shots_per_job": 5000,
+            "total_shots": 45000,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "hom"
+              ]
+            ],
+            "jobs": 10,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 22.23057227586185,
+                  "min_detectable_deviation_80pct": 0.015334724872656023,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.005473541150086159,
+                  "sigma_q_prediction": 1.4252534363130323e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 20.659173161061208,
+                  "min_detectable_deviation_80pct": 0.16414777378680281,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.6319910707645893,
+                  "sigma_q_measurement": 0.05857617746537511,
+                  "sigma_q_prediction": 0.0013055390206015154,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 21.819634189391152,
+                  "min_detectable_deviation_80pct": 0.08295842653343453,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.30085474774137333,
+                  "sigma_q_measurement": 0.029609517007004257,
+                  "sigma_q_prediction": 0.0003050995458025388,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 25.241988812760976,
+                  "min_detectable_deviation_80pct": 0.24448208664340756,
+                  "q": 0.7626143564635995,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 5.468942457851392,
+                  "sigma_q_measurement": 0.08468723013345816,
+                  "sigma_q_prediction": 0.021054265563912336,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 220.6546929554029,
+                  "min_detectable_deviation_80pct": 0.08908942306339195,
+                  "q": 0.31061828695703275,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 5.327415346755898,
+                  "sigma_q_measurement": 0.03115206248342231,
+                  "sigma_q_prediction": 0.006384037039730495,
+                  "slots": 13
+                }
+              },
+              "sigma_x_calibration": 0.029477276064828077
+            },
+            "shots_per_job": 4300,
+            "total_shots": 43000,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ]
+            ],
+            "jobs": 11,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 19.128631958299742,
+                  "min_detectable_deviation_80pct": 0.01653138457643229,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.005900675790505922,
+                  "sigma_q_prediction": 1.4697537239964169e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 17.77649783626197,
+                  "min_detectable_deviation_80pct": 0.17695341383071422,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.5862428737201301,
+                  "sigma_q_measurement": 0.06314724285298866,
+                  "sigma_q_prediction": 0.0013445484841339889,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 18.775034069941224,
+                  "min_detectable_deviation_80pct": 0.08943181958239392,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.2790766516287461,
+                  "sigma_q_measurement": 0.03192013275885452,
+                  "sigma_q_prediction": 0.00031576983461221894,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 21.71985083888736,
+                  "min_detectable_deviation_80pct": 0.2629657479819849,
+                  "q": 0.7626143564635997,
+                  "q_if_x0": 0.2994647679488984,
+                  "separation_from_x0_in_sigma": 5.07305987539037,
+                  "sigma_q_measurement": 0.09129590422566461,
+                  "sigma_q_prediction": 0.021800569632719327,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 219.075762159676,
+                  "min_detectable_deviation_80pct": 0.08952717408266957,
+                  "q": 0.31061828695703286,
+                  "q_if_x0": 0.14465831119975014,
+                  "separation_from_x0_in_sigma": 5.308320529869727,
+                  "sigma_q_measurement": 0.03126412107622966,
+                  "sigma_q_prediction": 0.006612369774115713,
+                  "slots": 15
+                }
+              },
+              "sigma_x_calibration": 0.03052436399123076
+            },
+            "shots_per_job": 3700,
+            "total_shots": 40700,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "separation r=1/3",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "hom",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_20"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_10",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ]
+            ],
+            "jobs": 12,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 18.61164190537271,
+                  "min_detectable_deviation_80pct": 0.01675941073721308,
+                  "q": 0.0006664643999856214,
+                  "q_if_x0": 0.0006664643999856214,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.005982068266987876,
+                  "sigma_q_prediction": 1.4358975275385086e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 17.29612052731314,
+                  "min_detectable_deviation_80pct": 0.1793909618571947,
+                  "q": 0.07678032366061527,
+                  "q_if_x0": 0.03976070254297625,
+                  "separation_from_x0_in_sigma": 0.5782675549339621,
+                  "sigma_q_measurement": 0.06401815353771083,
+                  "sigma_q_prediction": 0.001312724952163705,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 18.26765580364775,
+                  "min_detectable_deviation_80pct": 0.09066499856700821,
+                  "q": 0.019510443399912602,
+                  "q_if_x0": 0.010602279630026433,
+                  "separation_from_x0_in_sigma": 0.2752799285099099,
+                  "sigma_q_measurement": 0.032360382459070136,
+                  "sigma_q_prediction": 0.0003096732836079168,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 21.132827843241756,
+                  "min_detectable_deviation_80pct": 0.26607643236535117,
+                  "q": 0.7626143564635997,
+                  "q_if_x0": 0.2994647679488985,
+                  "separation_from_x0_in_sigma": 5.004035436321712,
+                  "sigma_q_measurement": 0.0925552175655946,
+                  "sigma_q_prediction": 0.021293368771758386,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 241.57533048990294,
+                  "min_detectable_deviation_80pct": 0.0853537276704394,
+                  "q": 0.31061828695703275,
+                  "q_if_x0": 0.1446583111997501,
+                  "separation_from_x0_in_sigma": 5.574247712854985,
+                  "sigma_q_measurement": 0.029772623016834365,
+                  "sigma_q_prediction": 0.006463128851553137,
+                  "slots": 17
+                }
+              },
+              "sigma_x_calibration": 0.029814615864252506
+            },
+            "shots_per_job": 3600,
+            "total_shots": 43200,
+            "within_job_ceiling": true
+          }
+        ]
+      },
+      "optimized_7x8000": {
+        "block_slots": {
+          "hom": 9,
+          "p40_r0": 1,
+          "p40_r1_10": 1,
+          "p40_r1_20": 1,
+          "p40_r1_3": 2,
+          "p40_r1_5": 7
+        },
+        "jobs": [
+          [
+            [
+              "hom",
+              "hom",
+              "hom"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_3",
+              "hom",
+              "p40_r1_5"
+            ],
+            8000
+          ],
+          [
+            [
+              "hom",
+              "p40_r1_5",
+              "p40_r1_3"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r0",
+              "hom"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_20",
+              "p40_r1_10",
+              "hom"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            8000
+          ]
+        ],
+        "metrics": {
+          "circuits": {
+            "p40_r0": {
+              "expected_two_click_events": 41.35920423416158,
+              "min_detectable_deviation_80pct": 0.011242579003937563,
+              "q": 0.0006664643999856214,
+              "q_if_x0": 0.0006664643999856214,
+              "separation_from_x0_in_sigma": 0.0,
+              "sigma_q_measurement": 0.004012893387308776,
+              "sigma_q_prediction": 1.2766135921260122e-05,
+              "slots": 1
+            },
+            "p40_r1_10": {
+              "expected_two_click_events": 38.43567099732317,
+              "min_detectable_deviation_80pct": 0.12035366835758116,
+              "q": 0.07678032366061527,
+              "q_if_x0": 0.03976070254297625,
+              "separation_from_x0_in_sigma": 0.8620286657146667,
+              "sigma_q_measurement": 0.04294476806864401,
+              "sigma_q_prediction": 0.0011020062114020519,
+              "slots": 1
+            },
+            "p40_r1_20": {
+              "expected_two_click_events": 40.59466825933237,
+              "min_detectable_deviation_80pct": 0.06082153818462681,
+              "q": 0.019510443399912602,
+              "q_if_x0": 0.010602279630026433,
+              "separation_from_x0_in_sigma": 0.41036246992486763,
+              "sigma_q_measurement": 0.02170803721772399,
+              "sigma_q_prediction": 0.0002581787184239547,
+              "slots": 1
+            },
+            "p40_r1_3": {
+              "expected_two_click_events": 46.96183965164836,
+              "min_detectable_deviation_80pct": 0.18098331214840024,
+              "q": 0.7626143564635994,
+              "q_if_x0": 0.2994647679488984,
+              "separation_from_x0_in_sigma": 7.459575598288776,
+              "sigma_q_measurement": 0.062087927444685644,
+              "sigma_q_prediction": 0.017839480342073062,
+              "slots": 2
+            },
+            "p40_r1_5": {
+              "expected_two_click_events": 221.0494651817177,
+              "min_detectable_deviation_80pct": 0.0885039448453578,
+              "q": 0.3106182869570328,
+              "q_if_x0": 0.14465831119975012,
+              "separation_from_x0_in_sigma": 5.332178843423172,
+              "sigma_q_measurement": 0.031124232819381408,
+              "sigma_q_prediction": 0.005407570866649752,
+              "slots": 7
+            }
+          },
+          "sigma_x_calibration": 0.024977872485975536
+        }
+      },
+      "reference_fisher_design_7x8000": {
+        "jobs": [
+          [
+            [
+              "hom",
+              "hom",
+              "hom"
+            ],
+            8000
+          ],
+          [
+            [
+              "hom",
+              "p40_r1_5",
+              "p40_r1_3"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_3",
+              "p40_r1_5",
+              "p40_r1_5"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r1_3",
+              "p40_r0"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r0",
+              "p40_r1_3"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_10",
+              "p40_r1_5",
+              "p40_r1_3"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r1_20",
+              "p40_r1_5"
+            ],
+            8000
+          ]
+        ],
+        "metrics": {
+          "circuits": {
+            "p40_r0": {
+              "expected_two_click_events": 83.52145442104666,
+              "min_detectable_deviation_80pct": 0.007911423907396898,
+              "q": 0.0006664643999856215,
+              "q_if_x0": 0.0006664643999856215,
+              "separation_from_x0_in_sigma": 0.0,
+              "sigma_q_measurement": 0.0028238699026460444,
+              "sigma_q_prediction": 1.187811358238644e-05,
+              "slots": 2
+            },
+            "p40_r1_10": {
+              "expected_two_click_events": 38.80896621581909,
+              "min_detectable_deviation_80pct": 0.11982273318395391,
+              "q": 0.07678032366061527,
+              "q_if_x0": 0.03976070254297625,
+              "separation_from_x0_in_sigma": 0.8662046514126105,
+              "sigma_q_measurement": 0.04273773069362679,
+              "sigma_q_prediction": 0.0016454198054139586,
+              "slots": 1
+            },
+            "p40_r1_20": {
+              "expected_two_click_events": 40.988745086750434,
+              "min_detectable_deviation_80pct": 0.06053385729738288,
+              "q": 0.019510443399912602,
+              "q_if_x0": 0.010602279630026433,
+              "separation_from_x0_in_sigma": 0.4123494767913309,
+              "sigma_q_measurement": 0.02160343172787421,
+              "sigma_q_prediction": 0.00038645144578925133,
+              "slots": 1
+            },
+            "p40_r1_3": {
+              "expected_two_click_events": 118.3158163600867,
+              "min_detectable_deviation_80pct": 0.13285514004079846,
+              "q": 0.7626143564635994,
+              "q_if_x0": 0.29946476794889837,
+              "separation_from_x0_in_sigma": 11.840307223190537,
+              "sigma_q_measurement": 0.03911634890753273,
+              "sigma_q_prediction": 0.026808175609283776,
+              "slots": 5
+            },
+            "p40_r1_5": {
+              "expected_two_click_events": 254.77311091571556,
+              "min_detectable_deviation_80pct": 0.08434880048905063,
+              "q": 0.3106182869570328,
+              "q_if_x0": 0.14465831119975012,
+              "separation_from_x0_in_sigma": 5.724489566952644,
+              "sigma_q_measurement": 0.02899122687118972,
+              "sigma_q_prediction": 0.008121720006128657,
+              "slots": 8
+            }
+          },
+          "sigma_x_calibration": 0.03753859876019126
+        }
+      },
+      "single_block_recommended": {
+        "jobs": 20,
+        "metrics": {
+          "blocks": 1,
+          "circuits": {
+            "p40_r0": {
+              "blocks_used": [
+                0
+              ],
+              "expected_two_click_events": 59.11212845470611,
+              "min_detectable_deviation_80pct": 0.009405936752978841,
+              "q": 0.0006664643999856214,
+              "q_if_x0": 0.0006664643999856214,
+              "separation_from_x0_in_sigma": 0.0,
+              "sigma_q_measurement": 0.0033566449819135142,
+              "sigma_q_prediction": 6.853845659161743e-05
+            },
+            "p40_r1_10": {
+              "blocks_used": [
+                0
+              ],
+              "expected_two_click_events": 54.93407975807226,
+              "min_detectable_deviation_80pct": 0.1007653271871417,
+              "q": 0.07678032366061527,
+              "q_if_x0": 0.03976070254297625,
+              "separation_from_x0_in_sigma": 1.0305650293109876,
+              "sigma_q_measurement": 0.035921674095995185,
+              "sigma_q_prediction": 0.0018063888016405824
+            },
+            "p40_r1_20": {
+              "blocks_used": [
+                0
+              ],
+              "expected_two_click_events": 29.009821621931334,
+              "min_detectable_deviation_80pct": 0.07195233864251757,
+              "q": 0.019510443399912602,
+              "q_if_x0": 0.010602279630026433,
+              "separation_from_x0_in_sigma": 0.3469010912173225,
+              "sigma_q_measurement": 0.025679261309401555,
+              "sigma_q_prediction": 0.0004133604312577646
+            },
+            "p40_r1_3": {
+              "blocks_used": [
+                0
+              ],
+              "expected_two_click_events": 83.90099850869383,
+              "min_detectable_deviation_80pct": 0.1547054759461081,
+              "q": 0.7626143564635994,
+              "q_if_x0": 0.2994647679488984,
+              "separation_from_x0_in_sigma": 9.97068816106952,
+              "sigma_q_measurement": 0.04645111561337013,
+              "sigma_q_prediction": 0.029859446826124278
+            },
+            "p40_r1_5": {
+              "blocks_used": [
+                0
+              ],
+              "expected_two_click_events": 225.66792429367055,
+              "min_detectable_deviation_80pct": 0.08992486371239557,
+              "q": 0.31061828695703275,
+              "q_if_x0": 0.14465831119975006,
+              "separation_from_x0_in_sigma": 5.38759436840503,
+              "sigma_q_measurement": 0.030804096301409994,
+              "sigma_q_prediction": 0.009020465115604982
+            }
+          },
+          "design": "single",
+          "eta": 0.0282,
+          "job_list": [
+            [
+              [
+                "identity"
+              ],
+              1500
+            ],
+            [
+              [
+                "hom"
+              ],
+              2500
+            ],
+            [
+              [
+                "p40_r1_3"
+              ],
+              5000
+            ],
+            [
+              [
+                "p40_r1_5"
+              ],
+              5000
+            ],
+            [
+              [
+                "p40_r0"
+              ],
+              2000
+            ],
+            [
+              [
+                "p40_r1_10"
+              ],
+              2000
+            ],
+            [
+              [
+                "p40_r1_20"
+              ],
+              1000
+            ],
+            [
+              [
+                "p40_r1_5"
+              ],
+              5000
+            ],
+            [
+              [
+                "hom"
+              ],
+              2500
+            ],
+            [
+              [
+                "identity"
+              ],
+              1500
+            ],
+            [
+              [
+                "identity"
+              ],
+              1500
+            ],
+            [
+              [
+                "hom"
+              ],
+              2500
+            ],
+            [
+              [
+                "p40_r1_3"
+              ],
+              5000
+            ],
+            [
+              [
+                "p40_r1_5"
+              ],
+              5000
+            ],
+            [
+              [
+                "p40_r0"
+              ],
+              2000
+            ],
+            [
+              [
+                "p40_r1_10"
+              ],
+              2000
+            ],
+            [
+              [
+                "p40_r1_20"
+              ],
+              1000
+            ],
+            [
+              [
+                "p40_r1_5"
+              ],
+              5000
+            ],
+            [
+              [
+                "hom"
+              ],
+              2500
+            ],
+            [
+              [
+                "identity"
+              ],
+              1500
+            ]
+          ],
+          "jobs": 20,
+          "sigma_x_calibration": [
+            0.04176171329456835
+          ],
+          "sigma_x_global": [
+            0.03344849990492888
+          ],
+          "total_shots": 56000,
+          "x_mode": "common"
+        },
+        "total_shots": 56000
+      }
+    },
+    {
+      "eta": 0.0125,
+      "frugal_same_targets_as_recommended": {
+        "binding_target": "MDD r=1/5",
+        "jobs": 7,
+        "metrics": {
+          "circuits": {
+            "p40_r0": {
+              "expected_two_click_events": 55.53656614968945,
+              "min_detectable_deviation_80pct": 0.0146714035578296,
+              "q": 0.001525332756395257,
+              "q_if_x0": 0.001525332756395257,
+              "separation_from_x0_in_sigma": 0.0,
+              "sigma_q_measurement": 0.005236743615713363,
+              "sigma_q_prediction": 2.309247441011921e-05,
+              "slots": 1
+            },
+            "p40_r1_10": {
+              "expected_two_click_events": 51.621096461405145,
+              "min_detectable_deviation_80pct": 0.10429149746439637,
+              "q": 0.07749292303185196,
+              "q_if_x0": 0.04054816928159174,
+              "separation_from_x0_in_sigma": 0.9927742725292227,
+              "sigma_q_measurement": 0.03721364943930166,
+              "sigma_q_prediction": 0.0009467878646374935,
+              "slots": 1
+            },
+            "p40_r1_20": {
+              "expected_two_click_events": 54.51268755485404,
+              "min_detectable_deviation_80pct": 0.053562002932957584,
+              "q": 0.020335877810042428,
+              "q_if_x0": 0.011443747297126692,
+              "separation_from_x0_in_sigma": 0.46514093526107886,
+              "sigma_q_measurement": 0.01911706719152696,
+              "sigma_q_prediction": 0.0002225015203611486,
+              "slots": 1
+            },
+            "p40_r1_3": {
+              "expected_two_click_events": 126.36679643765335,
+              "min_detectable_deviation_80pct": 0.11478749110554463,
+              "q": 0.7606660093429886,
+              "q_if_x0": 0.2995782299343711,
+              "separation_from_x0_in_sigma": 12.147891478947885,
+              "sigma_q_measurement": 0.03795619842403727,
+              "sigma_q_prediction": 0.015428597153045152,
+              "slots": 4
+            },
+            "p40_r1_5": {
+              "expected_two_click_events": 212.1849760667336,
+              "min_detectable_deviation_80pct": 0.08996720003235643,
+              "q": 0.3106950348249608,
+              "q_if_x0": 0.1452153103082203,
+              "separation_from_x0_in_sigma": 5.208698798979481,
+              "sigma_q_measurement": 0.03176987783381951,
+              "sigma_q_prediction": 0.004680418518668069,
+              "slots": 5
+            }
+          },
+          "sigma_x_calibration": 0.02172637708251834
+        },
+        "shots_per_job": 25200,
+        "total_shots": 176400
+      },
+      "frugal_search_free": {
+        "best": {
+          "binding_target": "MDD r=1/5",
+          "design": [
+            [
+              "hom",
+              "hom",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "p40_r1_3"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "p40_r1_5"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_20",
+              "p40_r1_10"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "p40_r1_5"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_3",
+              "p40_r1_5"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "p40_r1_5"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "p40_r1_5"
+            ],
+            [
+              "p40_r1_3",
+              "p40_r1_5",
+              "p40_r1_5"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r0",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "p40_r1_3"
+            ],
+            [
+              "p40_r1_5",
+              "hom",
+              "p40_r1_5"
+            ]
+          ],
+          "jobs": 12,
+          "metrics": {
+            "circuits": {
+              "p40_r0": {
+                "expected_two_click_events": 13.443375139408953,
+                "min_detectable_deviation_80pct": 0.029819838323984146,
+                "q": 0.001525332756395257,
+                "q_if_x0": 0.001525332756395257,
+                "separation_from_x0_in_sigma": 0.0,
+                "sigma_q_measurement": 0.010643799004062735,
+                "sigma_q_prediction": 3.60497594738687e-05,
+                "slots": 1
+              },
+              "p40_r1_10": {
+                "expected_two_click_events": 12.622147607596368,
+                "min_detectable_deviation_80pct": 0.21096525607204492,
+                "q": 0.07749292303185194,
+                "q_if_x0": 0.040548169281591745,
+                "separation_from_x0_in_sigma": 0.49091186503849243,
+                "sigma_q_measurement": 0.07525740643356289,
+                "sigma_q_prediction": 0.002582540907496055,
+                "slots": 1
+              },
+              "p40_r1_20": {
+                "expected_two_click_events": 13.329185855604367,
+                "min_detectable_deviation_80pct": 0.10832476200713366,
+                "q": 0.020335877810042428,
+                "q_if_x0": 0.01144374729712669,
+                "separation_from_x0_in_sigma": 0.23000515862788318,
+                "sigma_q_measurement": 0.03866056990183418,
+                "sigma_q_prediction": 0.0006060914427216389,
+                "slots": 1
+              },
+              "p40_r1_3": {
+                "expected_two_click_events": 30.898616079095703,
+                "min_detectable_deviation_80pct": 0.24525794551934893,
+                "q": 0.7606660093429887,
+                "q_if_x0": 0.29957822993437105,
+                "separation_from_x0_in_sigma": 6.006948793802872,
+                "sigma_q_measurement": 0.07675906608098663,
+                "sigma_q_prediction": 0.04209115027834729,
+                "slots": 4
+              },
+              "p40_r1_5": {
+                "expected_two_click_events": 248.72358901968164,
+                "min_detectable_deviation_80pct": 0.08965800651297245,
+                "q": 0.3106950348249608,
+                "q_if_x0": 0.14521531030822032,
+                "separation_from_x0_in_sigma": 5.639367761894204,
+                "sigma_q_measurement": 0.029343666081666855,
+                "sigma_q_prediction": 0.01277124721313064,
+                "slots": 24
+              }
+            },
+            "sigma_x_calibration": 0.059279728802462725
+          },
+          "shots_per_job": 6100,
+          "total_shots": 73200,
+          "within_job_ceiling": true
+        },
+        "by_job_count": [
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r0"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_20",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "p40_r1_10"
+              ]
+            ],
+            "jobs": 4,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 139.58009062105504,
+                  "min_detectable_deviation_80pct": 0.009254495877593607,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.003303232065778212,
+                  "sigma_q_prediction": 1.9480101823818074e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 129.7395726858739,
+                  "min_detectable_deviation_80pct": 0.06582878841596868,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 1.5738854957652353,
+                  "sigma_q_measurement": 0.023473596935523814,
+                  "sigma_q_prediction": 0.0010451949769700191,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 137.007188259847,
+                  "min_detectable_deviation_80pct": 0.033790477308113784,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.7374073152846687,
+                  "sigma_q_measurement": 0.012058641579224122,
+                  "sigma_q_prediction": 0.0002452623073267122,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 317.5969539224502,
+                  "min_detectable_deviation_80pct": 0.08231437757346378,
+                  "q": 0.7606660093429887,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 19.258505411382792,
+                  "sigma_q_measurement": 0.02394203338001974,
+                  "sigma_q_prediction": 0.017030387887486943,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 213.31331249184075,
+                  "min_detectable_deviation_80pct": 0.08994343040745692,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.222529589793333,
+                  "sigma_q_measurement": 0.03168574187499987,
+                  "sigma_q_prediction": 0.0051672409984504074,
+                  "slots": 2
+                }
+              },
+              "sigma_x_calibration": 0.023983300651369357
+            },
+            "shots_per_job": 62700,
+            "total_shots": 250800,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "p40_r0"
+              ],
+              [
+                "p40_r1_20",
+                "p40_r1_10",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ]
+            ],
+            "jobs": 5,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 58.10271714847745,
+                  "min_detectable_deviation_80pct": 0.014343816425328714,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.0051197953609433775,
+                  "sigma_q_prediction": 2.6883716888848838e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 54.00623812430584,
+                  "min_detectable_deviation_80pct": 0.10203047581616104,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 1.0154507507609867,
+                  "sigma_q_measurement": 0.036382615033347034,
+                  "sigma_q_prediction": 0.0016195760431381117,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 57.03143456250393,
+                  "min_detectable_deviation_80pct": 0.0523731586715071,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.4757654634997879,
+                  "sigma_q_measurement": 0.018690155539042616,
+                  "sigma_q_prediction": 0.0003799554199096608,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 132.2055969069496,
+                  "min_detectable_deviation_80pct": 0.1275640146980412,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 12.425370184935204,
+                  "sigma_q_measurement": 0.037108574838892974,
+                  "sigma_q_prediction": 0.026384986604524627,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 221.98887738580206,
+                  "min_detectable_deviation_80pct": 0.08986230479446494,
+                  "q": 0.31069503482496086,
+                  "q_if_x0": 0.14521531030822032,
+                  "separation_from_x0_in_sigma": 5.327672703585104,
+                  "sigma_q_measurement": 0.031060414879725197,
+                  "sigma_q_prediction": 0.008004923615008252,
+                  "slots": 5
+                }
+              },
+              "sigma_x_calibration": 0.03715888984844995
+            },
+            "shots_per_job": 26100,
+            "total_shots": 130500,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_3",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_20",
+                "p40_r0",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ]
+            ],
+            "jobs": 6,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 37.62199730986751,
+                  "min_detectable_deviation_80pct": 0.017825472060179138,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.006362530829484083,
+                  "sigma_q_prediction": 3.0565600106742093e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 34.9697347383282,
+                  "min_detectable_deviation_80pct": 0.1267958161892045,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.817114788328243,
+                  "sigma_q_measurement": 0.045213664319852125,
+                  "sigma_q_prediction": 0.002010855808227095,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 36.928438788909475,
+                  "min_detectable_deviation_80pct": 0.06508567374828503,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.3828390576772595,
+                  "sigma_q_measurement": 0.023226811200679452,
+                  "sigma_q_prediction": 0.00047208534684865263,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 85.60429197820682,
+                  "min_detectable_deviation_80pct": 0.15851424064138836,
+                  "q": 0.7606660093429888,
+                  "q_if_x0": 0.29957822993437117,
+                  "separation_from_x0_in_sigma": 9.998438636104744,
+                  "sigma_q_measurement": 0.04611597832321659,
+                  "sigma_q_prediction": 0.032781112497023944,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 229.9838352851204,
+                  "min_detectable_deviation_80pct": 0.08991881067111593,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.422762516582414,
+                  "sigma_q_measurement": 0.030515760926412602,
+                  "sigma_q_prediction": 0.009945389951669418,
+                  "slots": 8
+                }
+              },
+              "sigma_x_calibration": 0.046167435439877044
+            },
+            "shots_per_job": 16900,
+            "total_shots": 101400,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ]
+            ],
+            "jobs": 7,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 28.49477248669202,
+                  "min_detectable_deviation_80pct": 0.020482296618848143,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.007310855950372595,
+                  "sigma_q_prediction": 3.251653676261376e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 26.485817930694015,
+                  "min_detectable_deviation_80pct": 0.14569490611898353,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.7111211510781454,
+                  "sigma_q_measurement": 0.051952826454743334,
+                  "sigma_q_prediction": 0.0023104958802566324,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 27.969439172415722,
+                  "min_detectable_deviation_80pct": 0.07478662725962393,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.011443747297126692,
+                  "separation_from_x0_in_sigma": 0.3331790180800515,
+                  "sigma_q_measurement": 0.026688746980997647,
+                  "sigma_q_prediction": 0.0005422926410417934,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 64.83644029711886,
+                  "min_detectable_deviation_80pct": 0.18213173899880425,
+                  "q": 0.7606660093429884,
+                  "q_if_x0": 0.29957822993437105,
+                  "separation_from_x0_in_sigma": 8.70149744777839,
+                  "sigma_q_measurement": 0.052989474762914435,
+                  "sigma_q_prediction": 0.03766168887553759,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 239.50982411437417,
+                  "min_detectable_deviation_80pct": 0.08968435403013467,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.14521531030822032,
+                  "separation_from_x0_in_sigma": 5.533929158289962,
+                  "sigma_q_measurement": 0.02990275440531214,
+                  "sigma_q_prediction": 0.011427282819481363,
+                  "slots": 11
+                }
+              },
+              "sigma_x_calibration": 0.05304105253845777
+            },
+            "shots_per_job": 12800,
+            "total_shots": 89600,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ]
+            ],
+            "jobs": 8,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 23.152002645437268,
+                  "min_detectable_deviation_80pct": 0.022723039720209327,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.008110666460492124,
+                  "sigma_q_prediction": 3.37360072017357e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 21.519727068688887,
+                  "min_detectable_deviation_80pct": 0.16163395953265075,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.6409959433198068,
+                  "sigma_q_measurement": 0.057636486057802805,
+                  "sigma_q_prediction": 0.0025630521788539773,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 22.725169327587775,
+                  "min_detectable_deviation_80pct": 0.08296830939500152,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.3003235083990924,
+                  "sigma_q_measurement": 0.02960850637472977,
+                  "sigma_q_prediction": 0.0006015452212942041,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 52.679650864750606,
+                  "min_detectable_deviation_80pct": 0.20204797600222443,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.29957822993437105,
+                  "separation_from_x0_in_sigma": 7.843427015619916,
+                  "sigma_q_measurement": 0.05878652003650662,
+                  "sigma_q_prediction": 0.04177635205827679,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 247.6748452011698,
+                  "min_detectable_deviation_80pct": 0.08971121668061367,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.627465996468476,
+                  "sigma_q_measurement": 0.029405726239943083,
+                  "sigma_q_prediction": 0.01267575440022665,
+                  "slots": 14
+                }
+              },
+              "sigma_x_calibration": 0.05883647041888731
+            },
+            "shots_per_job": 10400,
+            "total_shots": 83200,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ]
+            ],
+            "jobs": 9,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 19.590156084600764,
+                  "min_detectable_deviation_80pct": 0.02470252472847636,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.008817224030444739,
+                  "sigma_q_prediction": 3.457194285344387e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 18.208999827352137,
+                  "min_detectable_deviation_80pct": 0.1757146146490649,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.5896305096529612,
+                  "sigma_q_measurement": 0.06265746623593949,
+                  "sigma_q_prediction": 0.0027861328765069527,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 19.22898943103581,
+                  "min_detectable_deviation_80pct": 0.09019605787230213,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.27625744774764227,
+                  "sigma_q_measurement": 0.03218783994934532,
+                  "sigma_q_prediction": 0.0006538837958693549,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 44.57505270426921,
+                  "min_detectable_deviation_80pct": 0.2196414042536962,
+                  "q": 0.7606660093429884,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 7.2149005371290125,
+                  "sigma_q_measurement": 0.06390771113694321,
+                  "sigma_q_prediction": 0.045410776106439996,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 254.47913967698054,
+                  "min_detectable_deviation_80pct": 0.08997561150088255,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.14521531030822027,
+                  "separation_from_x0_in_sigma": 5.704243068127694,
+                  "sigma_q_measurement": 0.02900993568127454,
+                  "sigma_q_prediction": 0.013778531325866076,
+                  "slots": 17
+                }
+              },
+              "sigma_x_calibration": 0.06395552810905016
+            },
+            "shots_per_job": 8800,
+            "total_shots": 79200,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ]
+            ],
+            "jobs": 10,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 17.14138657402567,
+                  "min_detectable_deviation_80pct": 0.026408088620053383,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.009426008978386932,
+                  "sigma_q_prediction": 3.49826421423014e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 15.93287484893312,
+                  "min_detectable_deviation_80pct": 0.18779994893779223,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.5515488379775715,
+                  "sigma_q_measurement": 0.06698364896521194,
+                  "sigma_q_prediction": 0.0025744963599951634,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 16.825365752156333,
+                  "min_detectable_deviation_80pct": 0.09641858588921799,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.2584151800040705,
+                  "sigma_q_measurement": 0.03441024831736151,
+                  "sigma_q_prediction": 0.0006036770370839803,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 38.90539750949742,
+                  "min_detectable_deviation_80pct": 0.22480757407981528,
+                  "q": 0.7606660093429884,
+                  "q_if_x0": 0.29957822993437105,
+                  "separation_from_x0_in_sigma": 6.740457026630129,
+                  "sigma_q_measurement": 0.06840601128186953,
+                  "sigma_q_prediction": 0.04194624042786339,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 248.7342596914755,
+                  "min_detectable_deviation_80pct": 0.08960745478734122,
+                  "q": 0.31069503482496075,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.639488729908036,
+                  "sigma_q_measurement": 0.02934303665492722,
+                  "sigma_q_prediction": 0.012727416239785452,
+                  "slots": 19
+                }
+              },
+              "sigma_x_calibration": 0.059075688385688725
+            },
+            "shots_per_job": 7700,
+            "total_shots": 77000,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "hom"
+              ]
+            ],
+            "jobs": 11,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 15.137847883555137,
+                  "min_detectable_deviation_80pct": 0.02810137746671007,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.010030411613356733,
+                  "sigma_q_prediction": 3.552930646671226e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 14.070639461944857,
+                  "min_detectable_deviation_80pct": 0.19984129509137902,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.5183150496378666,
+                  "sigma_q_measurement": 0.07127856653221348,
+                  "sigma_q_prediction": 0.0027379053200519412,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 14.709793005414621,
+                  "min_detectable_deviation_80pct": 0.10311911411524663,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.2416234302298172,
+                  "sigma_q_measurement": 0.036801606965260344,
+                  "sigma_q_prediction": 0.0006429162914675002,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 34.44434696903628,
+                  "min_detectable_deviation_80pct": 0.2389972302439705,
+                  "q": 0.7606660093429884,
+                  "q_if_x0": 0.29957822993437105,
+                  "separation_from_x0_in_sigma": 6.342250529740856,
+                  "sigma_q_measurement": 0.0727009721937707,
+                  "sigma_q_prediction": 0.04463095627056496,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 254.36311372781074,
+                  "min_detectable_deviation_80pct": 0.08971036115012901,
+                  "q": 0.31069503482496086,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.702942537810457,
+                  "sigma_q_measurement": 0.029016551266229935,
+                  "sigma_q_prediction": 0.013542218471236319,
+                  "slots": 22
+                }
+              },
+              "sigma_x_calibration": 0.06285709871910479
+            },
+            "shots_per_job": 6800,
+            "total_shots": 74800,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "p40_r1_5"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r0",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_5"
+              ]
+            ],
+            "jobs": 12,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 13.443375139408953,
+                  "min_detectable_deviation_80pct": 0.029819838323984146,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.010643799004062735,
+                  "sigma_q_prediction": 3.60497594738687e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 12.622147607596368,
+                  "min_detectable_deviation_80pct": 0.21096525607204492,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.040548169281591745,
+                  "separation_from_x0_in_sigma": 0.49091186503849243,
+                  "sigma_q_measurement": 0.07525740643356289,
+                  "sigma_q_prediction": 0.002582540907496055,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 13.329185855604367,
+                  "min_detectable_deviation_80pct": 0.10832476200713366,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.23000515862788318,
+                  "sigma_q_measurement": 0.03866056990183418,
+                  "sigma_q_prediction": 0.0006060914427216389,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 30.898616079095703,
+                  "min_detectable_deviation_80pct": 0.24525794551934893,
+                  "q": 0.7606660093429887,
+                  "q_if_x0": 0.29957822993437105,
+                  "separation_from_x0_in_sigma": 6.006948793802872,
+                  "sigma_q_measurement": 0.07675906608098663,
+                  "sigma_q_prediction": 0.04209115027834729,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 248.72358901968164,
+                  "min_detectable_deviation_80pct": 0.08965800651297245,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.14521531030822032,
+                  "separation_from_x0_in_sigma": 5.639367761894204,
+                  "sigma_q_measurement": 0.029343666081666855,
+                  "sigma_q_prediction": 0.01277124721313064,
+                  "slots": 24
+                }
+              },
+              "sigma_x_calibration": 0.059279728802462725
+            },
+            "shots_per_job": 6100,
+            "total_shots": 73200,
+            "within_job_ceiling": true
+          }
+        ]
+      },
+      "frugal_search_hom_each_job": {
+        "best": {
+          "binding_target": "MDD r=1/5",
+          "design": [
+            [
+              "hom",
+              "hom",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_3",
+              "hom"
+            ],
+            [
+              "p40_r1_3",
+              "hom",
+              "p40_r1_5"
+            ],
+            [
+              "hom",
+              "p40_r1_5",
+              "p40_r1_10"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "hom",
+              "p40_r1_3"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_3",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ],
+            [
+              "p40_r1_20",
+              "p40_r0",
+              "hom"
+            ],
+            [
+              "p40_r1_5",
+              "p40_r1_5",
+              "hom"
+            ]
+          ],
+          "jobs": 12,
+          "metrics": {
+            "circuits": {
+              "p40_r0": {
+                "expected_two_click_events": 18.952920938885907,
+                "min_detectable_deviation_80pct": 0.025114315593351824,
+                "q": 0.001525332756395257,
+                "q_if_x0": 0.001525332756395257,
+                "separation_from_x0_in_sigma": 0.0,
+                "sigma_q_measurement": 0.00896422499075521,
+                "sigma_q_prediction": 3.0235914679004112e-05,
+                "slots": 1
+              },
+              "p40_r1_10": {
+                "expected_two_click_events": 17.616755161853494,
+                "min_detectable_deviation_80pct": 0.17850464599003998,
+                "q": 0.07749292303185194,
+                "q_if_x0": 0.04054816928159174,
+                "separation_from_x0_in_sigma": 0.5799624299347038,
+                "sigma_q_measurement": 0.06370197765124148,
+                "sigma_q_prediction": 0.001300460766821851,
+                "slots": 1
+              },
+              "p40_r1_20": {
+                "expected_two_click_events": 18.60352535241711,
+                "min_detectable_deviation_80pct": 0.09168482850000458,
+                "q": 0.020335877810042428,
+                "q_if_x0": 0.01144374729712669,
+                "separation_from_x0_in_sigma": 0.2717273729423637,
+                "sigma_q_measurement": 0.032724456195297826,
+                "sigma_q_prediction": 0.00030538620254925384,
+                "slots": 1
+              },
+              "p40_r1_3": {
+                "expected_two_click_events": 43.125176562056296,
+                "min_detectable_deviation_80pct": 0.19142580396720363,
+                "q": 0.7606660093429886,
+                "q_if_x0": 0.2995782299343711,
+                "separation_from_x0_in_sigma": 7.096592350996887,
+                "sigma_q_measurement": 0.06497312464958574,
+                "sigma_q_prediction": 0.021145093134396237,
+                "slots": 4
+              },
+              "p40_r1_5": {
+                "expected_two_click_events": 217.23687680311104,
+                "min_detectable_deviation_80pct": 0.08978326138820589,
+                "q": 0.31069503482496086,
+                "q_if_x0": 0.1452153103082203,
+                "separation_from_x0_in_sigma": 5.2703408645609215,
+                "sigma_q_measurement": 0.031398296385242795,
+                "sigma_q_prediction": 0.006416075763168471,
+                "slots": 15
+              }
+            },
+            "sigma_x_calibration": 0.029776653805120953
+          },
+          "shots_per_job": 8600,
+          "total_shots": 103200,
+          "within_job_ceiling": true
+        },
+        "by_job_count": [
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "hom",
+                "p40_r0"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ]
+            ],
+            "jobs": 4,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 273.495992876211,
+                  "min_detectable_deviation_80pct": 0.0066113402119354426,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.0023598007776091676,
+                  "sigma_q_prediction": 1.4356864723784988e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 254.21341551033225,
+                  "min_detectable_deviation_80pct": 0.047004077374356586,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 2.203109759602037,
+                  "sigma_q_measurement": 0.016769365933422126,
+                  "sigma_q_prediction": 0.0005250405625423772,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 268.45335418878506,
+                  "min_detectable_deviation_80pct": 0.024137154338984567,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 1.032215038624441,
+                  "sigma_q_measurement": 0.008614610502832474,
+                  "sigma_q_prediction": 0.00012303977710225318,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 311.15285913204434,
+                  "min_detectable_deviation_80pct": 0.07186081620741303,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 19.06212502678787,
+                  "sigma_q_measurement": 0.02418868718784784,
+                  "sigma_q_prediction": 0.008533804208942399,
+                  "slots": 2
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 208.98551079384737,
+                  "min_detectable_deviation_80pct": 0.08997843232742983,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.16927953602968,
+                  "sigma_q_measurement": 0.03201214470282622,
+                  "sigma_q_prediction": 0.0025906676091507637,
+                  "slots": 1
+                }
+              },
+              "sigma_x_calibration": 0.012016543051467552
+            },
+            "shots_per_job": 124100,
+            "total_shots": 496400,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_3"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ]
+            ],
+            "jobs": 5,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 273.2756093203077,
+                  "min_detectable_deviation_80pct": 0.006613975080894175,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.0023607521184168556,
+                  "sigma_q_prediction": 1.2448152770178921e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 254.00856988945367,
+                  "min_detectable_deviation_80pct": 0.04701962643495712,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 2.2022219458405767,
+                  "sigma_q_measurement": 0.016776126411799326,
+                  "sigma_q_prediction": 0.0004849207745506475,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 268.2370340000753,
+                  "min_detectable_deviation_80pct": 0.02414652215547686,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 1.031799074457389,
+                  "sigma_q_measurement": 0.008618083436052706,
+                  "sigma_q_prediction": 0.00011365671793460656,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 621.8050707754405,
+                  "min_detectable_deviation_80pct": 0.05279575676114938,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.29957822993437105,
+                  "separation_from_x0_in_sigma": 26.947069682085964,
+                  "sigma_q_measurement": 0.01711086900536507,
+                  "sigma_q_prediction": 0.007896003403132061,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 208.8171098987677,
+                  "min_detectable_deviation_80pct": 0.08997226172573435,
+                  "q": 0.31069503482496075,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.167196408991219,
+                  "sigma_q_measurement": 0.03202505022429498,
+                  "sigma_q_prediction": 0.002396592127245319,
+                  "slots": 1
+                }
+              },
+              "sigma_x_calibration": 0.011118937127138007
+            },
+            "shots_per_job": 124000,
+            "total_shots": 620000,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "hom",
+                "p40_r1_3"
+              ]
+            ],
+            "jobs": 6,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 91.89979398579565,
+                  "min_detectable_deviation_80pct": 0.01140524517865352,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.004070929251141414,
+                  "sigma_q_prediction": 1.9421300748997418e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 85.42062390637273,
+                  "min_detectable_deviation_80pct": 0.08107726357257386,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 1.2770804926305717,
+                  "sigma_q_measurement": 0.028929072179436556,
+                  "sigma_q_prediction": 0.0007815933318590637,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 90.20551869196082,
+                  "min_detectable_deviation_80pct": 0.04163827994616022,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.5983458991463527,
+                  "sigma_q_measurement": 0.0148611873593551,
+                  "sigma_q_prediction": 0.00018360549141731422,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 209.10713009029072,
+                  "min_detectable_deviation_80pct": 0.09002785533279119,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 15.626756196831927,
+                  "sigma_q_measurement": 0.029506301474268574,
+                  "sigma_q_prediction": 0.012727945481976708,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 210.66926866161816,
+                  "min_detectable_deviation_80pct": 0.08997837623104961,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.14521531030822032,
+                  "separation_from_x0_in_sigma": 5.190061728216451,
+                  "sigma_q_measurement": 0.03188396076622524,
+                  "sigma_q_prediction": 0.003860145961728007,
+                  "slots": 3
+                }
+              },
+              "sigma_x_calibration": 0.017923341273619952
+            },
+            "shots_per_job": 41700,
+            "total_shots": 250200,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ]
+            ],
+            "jobs": 7,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 55.53656614968946,
+                  "min_detectable_deviation_80pct": 0.0146714044518897,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.005236743615713363,
+                  "sigma_q_prediction": 2.316473087960309e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 51.6210964614051,
+                  "min_detectable_deviation_80pct": 0.104291559133511,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.9927742725292219,
+                  "sigma_q_measurement": 0.03721364943930167,
+                  "sigma_q_prediction": 0.0009476529390048574,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 54.51268755485402,
+                  "min_detectable_deviation_80pct": 0.05356199442985275,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.46514093526107886,
+                  "sigma_q_measurement": 0.019117067191526962,
+                  "sigma_q_prediction": 0.00022224057846987976,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 126.36679643765335,
+                  "min_detectable_deviation_80pct": 0.11478739423037451,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 12.147891478947885,
+                  "sigma_q_measurement": 0.03795619842403727,
+                  "sigma_q_prediction": 0.01542850532624436,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 212.1849760667337,
+                  "min_detectable_deviation_80pct": 0.08996710083450273,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.208698798979482,
+                  "sigma_q_measurement": 0.0317698778338195,
+                  "sigma_q_prediction": 0.004680175577807474,
+                  "slots": 5
+                }
+              },
+              "sigma_x_calibration": 0.021726363116925305
+            },
+            "shots_per_job": 25200,
+            "total_shots": 176400,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "hom",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ]
+            ],
+            "jobs": 8,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 39.88935902021346,
+                  "min_detectable_deviation_80pct": 0.017311397458889207,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.006179058328895272,
+                  "sigma_q_prediction": 2.552012947135386e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 37.07705737902509,
+                  "min_detectable_deviation_80pct": 0.12305408081696197,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.8413748595316094,
+                  "sigma_q_measurement": 0.043909980589183786,
+                  "sigma_q_prediction": 0.0010605876978727416,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 39.15395415646261,
+                  "min_detectable_deviation_80pct": 0.0631996648179001,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.39420631647781973,
+                  "sigma_q_measurement": 0.022557047264908703,
+                  "sigma_q_prediction": 0.00024870994283037373,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 90.76352649003027,
+                  "min_detectable_deviation_80pct": 0.13447171300201474,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 10.295325843527355,
+                  "sigma_q_measurement": 0.044786127842520125,
+                  "sigma_q_prediction": 0.01726350035240836,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 213.36362763710594,
+                  "min_detectable_deviation_80pct": 0.0899647340266304,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.223145483940784,
+                  "sigma_q_measurement": 0.03168200560859901,
+                  "sigma_q_prediction": 0.005236930805289772,
+                  "slots": 7
+                }
+              },
+              "sigma_x_calibration": 0.024310472179227643
+            },
+            "shots_per_job": 18100,
+            "total_shots": 144800,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ]
+            ],
+            "jobs": 9,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 31.294414258952,
+                  "min_detectable_deviation_80pct": 0.019544601615654508,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.006976175700585336,
+                  "sigma_q_prediction": 2.712806701975583e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 29.088078164760017,
+                  "min_detectable_deviation_80pct": 0.1389247487099906,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.7452370118882854,
+                  "sigma_q_measurement": 0.04957450201869255,
+                  "sigma_q_prediction": 0.0011416540475766065,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 30.71746679678282,
+                  "min_detectable_deviation_80pct": 0.07135221848206622,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.3491631988183755,
+                  "sigma_q_measurement": 0.02546697516521827,
+                  "sigma_q_prediction": 0.00026767146230665,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 71.20668688153482,
+                  "min_detectable_deviation_80pct": 0.1509177171918105,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 9.118949389623525,
+                  "sigma_q_measurement": 0.05056369541136947,
+                  "sigma_q_prediction": 0.01857733896460021,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 215.21610350907977,
+                  "min_detectable_deviation_80pct": 0.0897768051618793,
+                  "q": 0.3106950348249608,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.245770801935971,
+                  "sigma_q_measurement": 0.031545359255053536,
+                  "sigma_q_prediction": 0.005635747954691787,
+                  "slots": 9
+                }
+              },
+              "sigma_x_calibration": 0.026160721181731666
+            },
+            "shots_per_job": 14200,
+            "total_shots": 127800,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_20",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ]
+            ],
+            "jobs": 10,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 25.78483428378439,
+                  "min_detectable_deviation_80pct": 0.021531670712729607,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.0076854384966136835,
+                  "sigma_q_prediction": 2.8323785851597347e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 23.966937642795227,
+                  "min_detectable_deviation_80pct": 0.15304574928306297,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.6764616405170109,
+                  "sigma_q_measurement": 0.05461470619682708,
+                  "sigma_q_prediction": 0.0012041951672921139,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 25.309462079039367,
+                  "min_detectable_deviation_80pct": 0.07860618505829807,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.31694012309234626,
+                  "sigma_q_measurement": 0.028056184323260496,
+                  "sigma_q_prediction": 0.00028230715233461983,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 58.670298346053336,
+                  "min_detectable_deviation_80pct": 0.16543048342439534,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 8.277392783090903,
+                  "sigma_q_measurement": 0.05570447017453729,
+                  "sigma_q_prediction": 0.01958943672059223,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 216.7316900739494,
+                  "min_detectable_deviation_80pct": 0.08962806995398176,
+                  "q": 0.31069503482496075,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.264209180045699,
+                  "sigma_q_measurement": 0.03143486872520212,
+                  "sigma_q_prediction": 0.005943123047617217,
+                  "slots": 11
+                }
+              },
+              "sigma_x_calibration": 0.027586013549146207
+            },
+            "shots_per_job": 11700,
+            "total_shots": 117000,
+            "within_job_ceiling": false
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r0",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_5",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "p40_r1_20",
+                "hom"
+              ]
+            ],
+            "jobs": 11,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 21.817936701663715,
+                  "min_detectable_deviation_80pct": 0.02340737868790531,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.00835495249705233,
+                  "sigma_q_prediction": 2.9283433516046473e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 20.27975303515693,
+                  "min_detectable_deviation_80pct": 0.16637501450032932,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.6222547671754456,
+                  "sigma_q_measurement": 0.05937239166195666,
+                  "sigma_q_prediction": 0.0012577986865987502,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 21.41576273343495,
+                  "min_detectable_deviation_80pct": 0.08545348067324886,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.29154294612512827,
+                  "sigma_q_measurement": 0.030500242352285538,
+                  "sigma_q_prediction": 0.0002951826838934332,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 49.64407622104248,
+                  "min_detectable_deviation_80pct": 0.17907484658498177,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 7.614092220195491,
+                  "sigma_q_measurement": 0.06055715718620218,
+                  "sigma_q_prediction": 0.020455825812589826,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 216.73162650524125,
+                  "min_detectable_deviation_80pct": 0.08976777281281728,
+                  "q": 0.31069503482496075,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.264208408033537,
+                  "sigma_q_measurement": 0.03143487333522116,
+                  "sigma_q_prediction": 0.006205922128098666,
+                  "slots": 13
+                }
+              },
+              "sigma_x_calibration": 0.0288060593472537
+            },
+            "shots_per_job": 9900,
+            "total_shots": 108900,
+            "within_job_ceiling": true
+          },
+          {
+            "binding_target": "MDD r=1/5",
+            "design": [
+              [
+                "hom",
+                "hom",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_3",
+                "hom",
+                "p40_r1_5"
+              ],
+              [
+                "hom",
+                "p40_r1_5",
+                "p40_r1_10"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "hom",
+                "p40_r1_3"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_3",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ],
+              [
+                "p40_r1_20",
+                "p40_r0",
+                "hom"
+              ],
+              [
+                "p40_r1_5",
+                "p40_r1_5",
+                "hom"
+              ]
+            ],
+            "jobs": 12,
+            "metrics": {
+              "circuits": {
+                "p40_r0": {
+                  "expected_two_click_events": 18.952920938885907,
+                  "min_detectable_deviation_80pct": 0.025114315593351824,
+                  "q": 0.001525332756395257,
+                  "q_if_x0": 0.001525332756395257,
+                  "separation_from_x0_in_sigma": 0.0,
+                  "sigma_q_measurement": 0.00896422499075521,
+                  "sigma_q_prediction": 3.0235914679004112e-05,
+                  "slots": 1
+                },
+                "p40_r1_10": {
+                  "expected_two_click_events": 17.616755161853494,
+                  "min_detectable_deviation_80pct": 0.17850464599003998,
+                  "q": 0.07749292303185194,
+                  "q_if_x0": 0.04054816928159174,
+                  "separation_from_x0_in_sigma": 0.5799624299347038,
+                  "sigma_q_measurement": 0.06370197765124148,
+                  "sigma_q_prediction": 0.001300460766821851,
+                  "slots": 1
+                },
+                "p40_r1_20": {
+                  "expected_two_click_events": 18.60352535241711,
+                  "min_detectable_deviation_80pct": 0.09168482850000458,
+                  "q": 0.020335877810042428,
+                  "q_if_x0": 0.01144374729712669,
+                  "separation_from_x0_in_sigma": 0.2717273729423637,
+                  "sigma_q_measurement": 0.032724456195297826,
+                  "sigma_q_prediction": 0.00030538620254925384,
+                  "slots": 1
+                },
+                "p40_r1_3": {
+                  "expected_two_click_events": 43.125176562056296,
+                  "min_detectable_deviation_80pct": 0.19142580396720363,
+                  "q": 0.7606660093429886,
+                  "q_if_x0": 0.2995782299343711,
+                  "separation_from_x0_in_sigma": 7.096592350996887,
+                  "sigma_q_measurement": 0.06497312464958574,
+                  "sigma_q_prediction": 0.021145093134396237,
+                  "slots": 4
+                },
+                "p40_r1_5": {
+                  "expected_two_click_events": 217.23687680311104,
+                  "min_detectable_deviation_80pct": 0.08978326138820589,
+                  "q": 0.31069503482496086,
+                  "q_if_x0": 0.1452153103082203,
+                  "separation_from_x0_in_sigma": 5.2703408645609215,
+                  "sigma_q_measurement": 0.031398296385242795,
+                  "sigma_q_prediction": 0.006416075763168471,
+                  "slots": 15
+                }
+              },
+              "sigma_x_calibration": 0.029776653805120953
+            },
+            "shots_per_job": 8600,
+            "total_shots": 103200,
+            "within_job_ceiling": true
+          }
+        ]
+      },
+      "optimized_7x8000": {
+        "block_slots": {
+          "hom": 9,
+          "p40_r0": 1,
+          "p40_r1_10": 1,
+          "p40_r1_20": 1,
+          "p40_r1_3": 4,
+          "p40_r1_5": 5
+        },
+        "jobs": [
+          [
+            [
+              "hom",
+              "hom",
+              "hom"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r1_3",
+              "hom"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_3",
+              "hom",
+              "p40_r1_5"
+            ],
+            8000
+          ],
+          [
+            [
+              "hom",
+              "p40_r1_5",
+              "p40_r1_3"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r0",
+              "hom"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_20",
+              "p40_r1_10",
+              "hom"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r1_3",
+              "hom"
+            ],
+            8000
+          ]
+        ],
+        "metrics": {
+          "circuits": {
+            "p40_r0": {
+              "expected_two_click_events": 17.630655920536334,
+              "min_detectable_deviation_80pct": 0.026039158193451446,
+              "q": 0.001525332756395257,
+              "q_if_x0": 0.001525332756395257,
+              "separation_from_x0_in_sigma": 0.0,
+              "sigma_q_measurement": 0.009294297910259345,
+              "sigma_q_prediction": 4.098507629983536e-05,
+              "slots": 1
+            },
+            "p40_r1_10": {
+              "expected_two_click_events": 16.38764967028735,
+              "min_detectable_deviation_80pct": 0.18509904590949003,
+              "q": 0.07749292303185194,
+              "q_if_x0": 0.04054816928159174,
+              "separation_from_x0_in_sigma": 0.5593649336087201,
+              "sigma_q_measurement": 0.06604767573096267,
+              "sigma_q_prediction": 0.0016803817634597803,
+              "slots": 1
+            },
+            "p40_r1_20": {
+              "expected_two_click_events": 17.30561509677906,
+              "min_detectable_deviation_80pct": 0.09506312480819783,
+              "q": 0.020335877810042428,
+              "q_if_x0": 0.01144374729712669,
+              "separation_from_x0_in_sigma": 0.2620772269895349,
+              "sigma_q_measurement": 0.03392942841718488,
+              "sigma_q_prediction": 0.00039490102389525575,
+              "slots": 1
+            },
+            "p40_r1_3": {
+              "expected_two_click_events": 40.11644331354074,
+              "min_detectable_deviation_80pct": 0.20372758664467186,
+              "q": 0.7606660093429887,
+              "q_if_x0": 0.2995782299343711,
+              "separation_from_x0_in_sigma": 6.844561446275401,
+              "sigma_q_measurement": 0.0673655694419293,
+              "sigma_q_prediction": 0.02738304350961562,
+              "slots": 4
+            },
+            "p40_r1_5": {
+              "expected_two_click_events": 67.36030986245513,
+              "min_detectable_deviation_80pct": 0.15967593997605092,
+              "q": 0.31069503482496075,
+              "q_if_x0": 0.14521531030822027,
+              "separation_from_x0_in_sigma": 2.9347693010378815,
+              "sigma_q_measurement": 0.05638593958926126,
+              "sigma_q_prediction": 0.008306918812421167,
+              "slots": 5
+            }
+          },
+          "sigma_x_calibration": 0.038560494065365686
+        }
+      },
+      "reference_fisher_design_7x8000": {
+        "jobs": [
+          [
+            [
+              "hom",
+              "hom",
+              "hom"
+            ],
+            8000
+          ],
+          [
+            [
+              "hom",
+              "p40_r1_5",
+              "p40_r1_3"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_3",
+              "p40_r1_5",
+              "p40_r1_5"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r1_3",
+              "p40_r0"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r0",
+              "p40_r1_3"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_10",
+              "p40_r1_5",
+              "p40_r1_3"
+            ],
+            8000
+          ],
+          [
+            [
+              "p40_r1_5",
+              "p40_r1_20",
+              "p40_r1_5"
+            ],
+            8000
+          ]
+        ],
+        "metrics": {
+          "circuits": {
+            "p40_r0": {
+              "expected_two_click_events": 35.61852392243832,
+              "min_detectable_deviation_80pct": 0.01832007236461807,
+              "q": 0.001525332756395257,
+              "q_if_x0": 0.001525332756395257,
+              "separation_from_x0_in_sigma": 0.0,
+              "sigma_q_measurement": 0.006539022998698676,
+              "sigma_q_prediction": 4.016189660464077e-05,
+              "slots": 2
+            },
+            "p40_r1_10": {
+              "expected_two_click_events": 16.55369348464101,
+              "min_detectable_deviation_80pct": 0.1842447944061664,
+              "q": 0.07749292303185194,
+              "q_if_x0": 0.04054816928159174,
+              "separation_from_x0_in_sigma": 0.5621916050612095,
+              "sigma_q_measurement": 0.06571559129958511,
+              "sigma_q_prediction": 0.002526305782683348,
+              "slots": 1
+            },
+            "p40_r1_20": {
+              "expected_two_click_events": 17.48092371902023,
+              "min_detectable_deviation_80pct": 0.09459342662635141,
+              "q": 0.020335877810042428,
+              "q_if_x0": 0.01144374729712669,
+              "separation_from_x0_in_sigma": 0.26340132402303923,
+              "sigma_q_measurement": 0.03375886794000306,
+              "sigma_q_prediction": 0.0005928355235287386,
+              "slots": 1
+            },
+            "p40_r1_3": {
+              "expected_two_click_events": 50.55183190136542,
+              "min_detectable_deviation_80pct": 0.20388277470109994,
+              "q": 0.7606660093429886,
+              "q_if_x0": 0.2995782299343711,
+              "separation_from_x0_in_sigma": 7.6833897663162185,
+              "sigma_q_measurement": 0.06001098387979929,
+              "sigma_q_prediction": 0.04116663721038201,
+              "slots": 5
+            },
+            "p40_r1_5": {
+              "expected_two_click_events": 108.73159845599389,
+              "min_detectable_deviation_80pct": 0.12916595362983405,
+              "q": 0.31069503482496075,
+              "q_if_x0": 0.14521531030822027,
+              "separation_from_x0_in_sigma": 3.728634517355817,
+              "sigma_q_measurement": 0.04438078437199348,
+              "sigma_q_prediction": 0.01248828599017953,
+              "slots": 8
+            }
+          },
+          "sigma_x_calibration": 0.057978040670606044
+        }
+      },
+      "single_block_recommended": {
+        "jobs": 20,
+        "metrics": {
+          "blocks": 1,
+          "circuits": {
+            "p40_r0": {
+              "blocks_used": [
+                0
+              ],
+              "expected_two_click_events": 26.033473805802327,
+              "min_detectable_deviation_80pct": 0.021436679030852165,
+              "q": 0.001525332756395257,
+              "q_if_x0": 0.001525332756395257,
+              "separation_from_x0_in_sigma": 0.0,
+              "sigma_q_measurement": 0.007648649546840467,
+              "sigma_q_prediction": 0.00021190776361089284
+            },
+            "p40_r1_10": {
+              "blocks_used": [
+                0
+              ],
+              "expected_two_click_events": 24.19812097862071,
+              "min_detectable_deviation_80pct": 0.1524634198442235,
+              "q": 0.07749292303185194,
+              "q_if_x0": 0.040548169281591745,
+              "separation_from_x0_in_sigma": 0.6797163605258452,
+              "sigma_q_measurement": 0.05435319185443592,
+              "sigma_q_prediction": 0.002698230666602878
+            },
+            "p40_r1_20": {
+              "blocks_used": [
+                0
+              ],
+              "expected_two_click_events": 12.77678047744507,
+              "min_detectable_deviation_80pct": 0.11064179340338517,
+              "q": 0.020335877810042428,
+              "q_if_x0": 0.01144374729712669,
+              "separation_from_x0_in_sigma": 0.22518864171742883,
+              "sigma_q_measurement": 0.039487473458247324,
+              "sigma_q_prediction": 0.0006211854500484758
+            },
+            "p40_r1_3": {
+              "blocks_used": [
+                0
+              ],
+              "expected_two_click_events": 37.02280963008108,
+              "min_detectable_deviation_80pct": 0.2331640995527739,
+              "q": 0.7606660093429887,
+              "q_if_x0": 0.2995782299343711,
+              "separation_from_x0_in_sigma": 6.575353448843526,
+              "sigma_q_measurement": 0.07012364932104354,
+              "sigma_q_prediction": 0.04482332263644493
+            },
+            "p40_r1_5": {
+              "blocks_used": [
+                0
+              ],
+              "expected_two_click_events": 99.46473541534087,
+              "min_detectable_deviation_80pct": 0.13542837482997236,
+              "q": 0.31069503482496086,
+              "q_if_x0": 0.1452153103082203,
+              "separation_from_x0_in_sigma": 3.566206565573229,
+              "sigma_q_measurement": 0.04640217033814515,
+              "sigma_q_prediction": 0.013548459066783343
+            }
+          },
+          "design": "single",
+          "eta": 0.0125,
+          "job_list": [
+            [
+              [
+                "identity"
+              ],
+              1500
+            ],
+            [
+              [
+                "hom"
+              ],
+              2500
+            ],
+            [
+              [
+                "p40_r1_3"
+              ],
+              5000
+            ],
+            [
+              [
+                "p40_r1_5"
+              ],
+              5000
+            ],
+            [
+              [
+                "p40_r0"
+              ],
+              2000
+            ],
+            [
+              [
+                "p40_r1_10"
+              ],
+              2000
+            ],
+            [
+              [
+                "p40_r1_20"
+              ],
+              1000
+            ],
+            [
+              [
+                "p40_r1_5"
+              ],
+              5000
+            ],
+            [
+              [
+                "hom"
+              ],
+              2500
+            ],
+            [
+              [
+                "identity"
+              ],
+              1500
+            ],
+            [
+              [
+                "identity"
+              ],
+              1500
+            ],
+            [
+              [
+                "hom"
+              ],
+              2500
+            ],
+            [
+              [
+                "p40_r1_3"
+              ],
+              5000
+            ],
+            [
+              [
+                "p40_r1_5"
+              ],
+              5000
+            ],
+            [
+              [
+                "p40_r0"
+              ],
+              2000
+            ],
+            [
+              [
+                "p40_r1_10"
+              ],
+              2000
+            ],
+            [
+              [
+                "p40_r1_20"
+              ],
+              1000
+            ],
+            [
+              [
+                "p40_r1_5"
+              ],
+              5000
+            ],
+            [
+              [
+                "hom"
+              ],
+              2500
+            ],
+            [
+              [
+                "identity"
+              ],
+              1500
+            ]
+          ],
+          "jobs": 20,
+          "sigma_x_calibration": [
+            0.06296204661897907
+          ],
+          "sigma_x_global": [
+            0.050749316592790576
+          ],
+          "total_shots": 56000,
+          "x_mode": "common"
+        },
+        "total_shots": 56000
+      }
+    }
+  ],
+  "rules": [
+    "job 1 = HOM|HOM|HOM",
+    "HOM in every job",
+    "r0, r1/10, r1/20 >= 1 slot",
+    "no identity",
+    "x common",
+    "drift not modelled"
+  ],
+  "schema": "pbp.lucy-multiplex-allocation.v1",
+  "seed": 20261204,
+  "targets": {
+    "mdd_r1_5": 0.09,
+    "min_separation_r1_3": 6.0,
+    "separation_r1_5": 5.0
+  }
+}

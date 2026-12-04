@@ -380,3 +380,13 @@ def test_checkpoint_go_on_synthetic_and_stop_on_silent_block(manifest, synthetic
     (folder / "threshold-counts.json").write_text(json.dumps(counts))
     job = x.checkpoint(manifest, [folder])["jobs"][0]
     assert job["verdict"] == "STOP" and any("block 1" in r for r in job["reasons"])
+
+
+def test_frugal_level_is_sealed_with_hom_in_every_job(tmp_path):
+    path = x.campaign_plan(tmp_path / "frugal", level="multiplex3_frugal9", campaign_id="UNIT")
+    man = x.read_manifest(path)
+    assert man["totals"]["shots"] == 45000 and man["totals"]["jobs"] == 9
+    assert all("hom" in e["circuits"] for e in man["entries"])
+    assert man["entries"][0]["circuits"] == ["hom", "hom", "hom"]
+    for cid in ("p40_r0", "p40_r1_10", "p40_r1_20", "p40_r1_3", "p40_r1_5"):
+        assert man["totals"]["block_slot_shots_by_circuit"][cid] >= 5000

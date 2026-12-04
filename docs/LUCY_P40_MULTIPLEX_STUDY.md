@@ -258,3 +258,72 @@ répartition des tirs optimisée.
 
 Règle commune ajoutée le 4/12 (plan simple et plan multiplexé) : le χ² global ne
 retient que les circuits où l'on attend au moins 5 réussites et 5 échecs.
+
+## 10. Répartition optimisée des tirs (4/12)
+
+Script `scripts/lucy_multiplex_allocation.py` (13 s sur un cœur), sorties
+`qpu/tgcc/p40-multiplex-allocation-2026-12-04/`. Même modèle et même étape 1
+que le §5 bis ; x commun aux paires ; dérive non modélisée.
+
+**Méthode.** L'information de Fisher s'additionne d'un job à l'autre.
+L'information par tir de chacune des 216 compositions possibles (6 circuits
+sur 3 blocs) est calculée une fois, puis une recherche locale assemble les
+jobs. Règles :
+* job 1 = HOM | HOM | HOM ;
+* au moins un créneau pour r = 0, 1/10 et 1/20 (contrôles) ;
+* pas d'identity ;
+* au plus 10 000 tirs par job.
+
+**Cibles** : celles du plan simple recommandé. r = 1/5 à au moins 5 σ de
+x = 0, écart minimal détectable sur q(1/5) d'au plus 0,09 (puissance 80 %,
+5 % bilatéral), et r = 1/3 à au moins 5 σ.
+
+Plus petit total de tirs qui atteint les cibles, à η = 2,82 % :
+
+| Jobs | HOM dans chaque job | Sans contrainte HOM par job |
+| --- | --- | --- |
+| 5 | (> 10 000 tirs par job) | 41 000 |
+| 7 | 54 600 (r = 1/3 à 7,4 σ) | 32 900 |
+| 8 | 48 800 (6,5 σ) | **32 000** (5,3 σ, σ(x) 0,061) |
+| 9 | **45 000 (5,9 σ, σ(x) 0,029)** | 32 400 |
+| 11 | 40 700 (5,1 σ) | 39 600 |
+| plan simple recommandé | 56 000 en 20 jobs | — |
+
+Lecture :
+
+* **Sans HOM dans chaque job**, 32 000 tirs suffisent (−43 %). Mais x n'est
+  alors calibré que par le premier job : on suppose qu'il ne change pas d'une
+  calibration du fournisseur à l'autre. C'est justement le risque que le
+  multiplexage devait couvrir.
+* **Avec un HOM dans chaque job**, x est suivi dans chaque fenêtre, et
+  l'économie reste nette : 40 700 tirs (−27 %) à l'optimum strict.
+  L'optimum strict laisse toutefois r = 1/3 à 5,1 σ sur 22 coïncidences
+  seulement, ce qui est fragile.
+* **Niveau retenu, `multiplex3_frugal9`** : 9 jobs de 5 000 tirs, soit
+  45 000 (−20 % par rapport au plan simple, 9 jobs au lieu de 20). r = 1/5 à
+  5,3 σ, écart minimal détectable de 0,090, r = 1/3 à 5,9 σ, σ(x) = 0,029.
+
+  | Job | A | B | C |
+  | --- | --- | --- | --- |
+  | 1 | HOM | HOM | HOM |
+  | 2 | r = 1/5 | r = 1/5 | HOM |
+  | 3 | r = 0 | HOM | r = 1/5 |
+  | 4 | HOM | r = 1/20 | r = 1/10 |
+  | 5, 6, 8 | r = 1/5 | r = 1/5 | HOM |
+  | 7 | r = 1/5 | r = 1/3 | HOM |
+  | 9 | r = 1/5 | HOM | r = 1/3 |
+
+  Il est scellé et testé comme `multiplex3`, et accepté par
+  `p40_multiplex_prepare.sh`.
+* **À η = 1,25 %, aucune variante n'atteint les cibles** sous 10 000 tirs par
+  job : la règle d'arrêt sous 2 % reste valable.
+
+**Limites** :
+* calcul asymptotique, non validé par Monte-Carlo (ce Monte-Carlo demanderait
+  un calcul long, donc ton accord) ;
+* l'analyse réelle ajuste une échelle d'efficacité par job, ce que ce calcul
+  ignore. Cela touche surtout les échelles absolues, auxquelles q est peu
+  sensible ;
+* modèle supposé correct, sans diaphonie entre blocs ;
+* avec des jobs de 5 000 tirs, les petits circuits ont peu de coïncidences
+  (r = 1/3 : 29 attendues ; r = 0, 1/10 et 1/20 : contrôles seulement).

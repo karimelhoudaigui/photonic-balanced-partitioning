@@ -56,7 +56,14 @@ H, R3, R5, R0, R10, R20 = "hom", "p40_r1_3", "p40_r1_5", "p40_r0", "p40_r1_10", 
 # Justification: scripts/lucy_multiplex_fisher.py (design multiplex3_no_identity).
 LEVELS = {"multiplex3": [
     ((H, H, H), 8000), ((H, R5, R3), 8000), ((R3, R5, R5), 8000), ((R5, R3, R0), 8000),
-    ((R5, R0, R3), 8000), ((R10, R5, R3), 8000), ((R5, R20, R5), 8000)]}
+    ((R5, R0, R3), 8000), ((R10, R5, R3), 8000), ((R5, R20, R5), 8000)],
+    # scripts/lucy_multiplex_allocation.py (4/12): fewest shots reaching the targets of the
+    # recommended single-block plan (r=1/5: 5 sigma, MDD 0.09; r=1/3: 5.9 sigma) with a HOM
+    # block in every job (x tracked in every calibration window). 45 000 shots, 9 jobs.
+    "multiplex3_frugal9": [
+        ((H, H, H), 5000), ((R5, R5, H), 5000), ((R0, H, R5), 5000), ((H, R20, R10), 5000),
+        ((R5, R5, H), 5000), ((R5, R5, H), 5000), ((R5, R3, H), 5000), ((R5, R5, H), 5000),
+        ((R5, H, R3), 5000)]}
 TOLERANCE = 1e-10
 POP = np.array([i.bit_count() for i in range(16)])
 TWO, LE1 = POP == 2, POP <= 1
