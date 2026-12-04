@@ -186,3 +186,53 @@ Lecture :
   nombre de photons injectés, dans la même proportion.
 * L'ajustement du mini-test repose sur 40 événements à deux clics ; il valide
   la structure du modèle, pas une précision.
+
+## 8. Code multiplexé — partie hors ligne (4/12)
+
+Module `src/photonic_balanced_partitioning/hardware/lucy_p40_multiplex.py`,
+tests `tests/test_lucy_p40_multiplex.py` (9 tests, réseau interdit).
+
+**Fait :**
+
+* **Conception d'un job** (`design_job`) :
+  * routage par bloc vers les modes logiques 0 et 1 : `[0, 2, 1, 3]` pour les
+    entrées (0, 2), comme au pilote, et `[2, 0, 3, 1]` pour les entrées (1, 3) ;
+  * vérifications à 10⁻¹⁰ : U_phys = U_log·P par bloc, compilation Perceval,
+    unitaires P40 identiques à l'archive scellée, absence d'amplitude hors
+    blocs, et loi SLOS du job complet (12 modes, 6 photons) égale au produit
+    des lois des blocs.
+* **Plans et manifeste scellés** (`plan`), niveau `multiplex3` : les 7 jobs du
+  calcul de Fisher. `read_plan` recalcule la conception et refuse toute
+  modification.
+* **`preflight`** : construit chaque job hors ligne dans `ccc-quantum`, sans
+  objet QPU ni soumission.
+* **Analyse** (`analyze`) :
+  * étape 1 sans information à deux photons des P40 ;
+  * prédictions regroupées par circuit, z, test binomial exact, statistique G ;
+  * x estimé sur les seuls P40 ;
+  * test d'uniformité de x entre paires d'entrées (rapport de vraisemblance,
+    commun contre un x par bloc) ;
+  * bootstrap paramétrique.
+
+  L'ajustement est vectorisé (environ 4 s). Il ne dépend pas du point de départ
+  et donne la même vraisemblance que l'implémentation de référence.
+* **`synthesize`** : captures étiquetées `local_synthetic`.
+
+**Contrôle sur données synthétiques** (7 × 8 000 tirs, η = 3,09 %, x = 0,88,
+efficacités différentes par bloc, dérive de 3 % par job) :
+* x de calibration : 0,902 ;
+* q prédit / vrai : 0,316 / 0,311 pour r = 1/5, et 0,778 / 0,763 pour r = 1/3 ;
+* x sur les seuls P40 : 0,86 [0,74 ; 0,95] ;
+* uniformité de x entre paires : p = 0,76.
+
+**Pas encore fait (étape suivante, à relire avec Laurent avant tout usage) :**
+
+* le chemin d'exécution : registre de campagne, autorisation liée au SHA du
+  manifeste, autorisation par étapes, contrôles en direct adaptés à 12 modes
+  et 6 photons, relevé des jobs avant soumission, `run`, `status` et `fetch` ;
+* l'enregistrement des comptes natifs au format `pbp.threshold-counts.multiplex.v1` ;
+* `checkpoint` multiplexé ;
+* une répartition des tirs optimisée.
+
+Règle commune ajoutée le 4/12 (plan simple et plan multiplexé) : le χ² global ne
+retient que les circuits où l'on attend au moins 5 réussites et 5 échecs.

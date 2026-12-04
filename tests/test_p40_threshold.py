@@ -99,6 +99,8 @@ def test_analysis_detects_wrong_model_and_accepts_right_one():
     assert abs(z) < 3
     assert res["x_from_p40_only_profile"]["llr_x0"] > 5
     assert "collision_probability" in res["not_measurable_with_threshold_detection"]
+    glob = res["global_success_fraction_test"]
+    assert glob["excluded_small_expected_counts"] == ["p40_r0"] and glob["dof"] == 1
     # P40 photons distinguishable while HOM is indistinguishable: must be flagged.
     bad = [dict(it) for it in data]
     for it in bad:

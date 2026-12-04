@@ -186,7 +186,11 @@ Points répétés au niveau recommandé :
    * z = (q_mes − q_préd) / √(q(1−q)/C₂ + σ_préd²) par circuit, plus un test
      binomial exact ;
    * statistique G de la loi des 6 motifs ;
-   * χ² global = Σ z² (corrélations ignorées, signalé) ;
+   * χ² global = Σ z² sur les seuls circuits où l'on attend au moins 5 réussites
+     et 5 échecs (corrélations ignorées, signalé). Règle ajoutée le 4/12, avant
+     tout tir : pour r = 0 et r = 1/20, q est presque nul, et une seule réussite
+     fortuite donnait z ≈ 3. Ces circuits sont jugés par leur test binomial
+     exact ;
    * c_r/c₀ par binomiale conditionnelle (Clopper-Pearson) ;
    * x ajusté sur les seules données P40 (profil de vraisemblance, IC 95 %,
      rapport de vraisemblance contre x = 0) ;

@@ -517,6 +517,17 @@ def predict_campaign(params, data):
     return out
 
 
+# Normal approximation of z only where at least this many successes and failures
+# are expected; other circuits (q ~ 0 at r = 0, r = 1/20) are judged by their
+# exact binomial test and left out of the global chi2 (fixed before any shot).
+MIN_EXPECTED_FOR_Z = 5
+
+
+def in_global_test(two_click_events, q):
+    return (two_click_events * q >= MIN_EXPECTED_FOR_Z
+            and two_click_events * (1 - q) >= MIN_EXPECTED_FOR_Z)
+
+
 def stage1_use(item):
     return "full" if item["circuit_id"] in CALIBRATION_CIRCUITS else "singles"
 
@@ -545,7 +556,7 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261201, global_fit=True,
         params_b, _ = fit(fake, use=stage1_use, start=cal, noise=noise)
         boot.append((params_b.x, predict_campaign(params_b, data)))
     p40 = [c for c in P40_CIRCUITS if any(it["circuit_id"] == c for it in data)]
-    rows, chi2_total, dof = {}, 0.0, 0
+    rows, chi2_total, dof, excluded = {}, 0.0, 0, []
     for cid in sorted({it["circuit_id"] for it in data}, key=_order):
         counts = pooled(data, cid)
         meas = measured_observables(counts)
@@ -579,9 +590,13 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261201, global_fit=True,
                     Params(0.0, cal.d, cal.tau_ratio, cal.dark, cal.block_scale, noise),
                     cid, data)
                 ["success_fraction_given_two_clicks"]}
-            if z is not None:
+            included = z is not None and in_global_test(c2, q)
+            row["comparison"]["included_in_global_test"] = included
+            if included:
                 chi2_total += z * z
                 dof += 1
+            else:
+                excluded.append(cid)
         rows[cid] = row
     p40_data = [it for it in data if it["circuit_id"] in P40_CIRCUITS]
     x_p40 = None
@@ -601,7 +616,10 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261201, global_fit=True,
         "global_success_fraction_test": {
             "chi2": chi2_total, "dof": dof,
             "p_value": float(chi2.sf(chi2_total, dof)) if dof else None,
-            "note": "sum of per-circuit z^2; correlations through shared calibration ignored"},
+            "excluded_small_expected_counts": excluded,
+            "min_expected_successes_and_failures": MIN_EXPECTED_FOR_Z,
+            "note": "sum of per-circuit z^2 over circuits with >= 5 expected successes and "
+                    "failures; correlations through shared calibration ignored"},
         "x_from_p40_only_profile": x_p40,
         "global_fit": {"params": glob.as_dict(), "fit": ginfo} if glob else None,
         "repetitions": repetitions,
