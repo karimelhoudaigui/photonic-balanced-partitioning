@@ -283,3 +283,40 @@ clics dans chacun des deux blocs. Les sorties sont lues en détection seuil.
 Une visibilité HOM et une stabilité de calibration demandent des mesures
 supplémentaires. Le filtre fournisseur sur les modes omis est reconnu et le
 nombre de tentatives physiques reste inconnu.
+
+### Résultat du mini-test multiplexé — SJob105597 (4 décembre 2026)
+
+Répétition de SJob105479, autorisée explicitement par Laurent le 4/12 (projet
+`qss`, un job, au plus 1 000 événements, 0 €). Code déployé : tampon
+`tgcc-sync` `603e476` ; le `git_commit` `fe236d0` des fichiers de capture vient
+du `.git` périmé de la copie TGCC et ne vaut pas preuve. Enregistrement :
+[05-multiplex-mini-repeat-SJob105597.json](../qpu/tgcc/acquisitions/05-multiplex-mini-repeat-SJob105597.json).
+
+Plateforme `running`, file vide ; valeurs déclarées : transmittance 3,09 %,
+HOM 91,0 %, g2 1,89 %. Durée d'exécution déclarée : 6 s.
+
+| Motif (modes 0…7) | Événements | Lecture |
+| --- | --- | --- |
+| `10000000` / `00100000` | 193 / 271 | simples, bloc identity |
+| `00000100` / `00000001` | 257 / 239 | simples, bloc HOM |
+| `10100000` | 8 | coïncidence identity |
+| `00000101` | 1 | coïncidence HOM |
+| `00100100`, `00100001`, `10000001`, `10000100` | 6, 16, 2, 7 | coïncidences entre blocs (31) |
+| ≥ 3 clics, ou clic sur les modes 1, 3, 4, 6 | 0 | — |
+
+* **Le multiplexage est accepté** : un job de 8 modes / 4 photons avec deux
+  blocs indépendants s'exécute et renvoie des comptes cohérents (réponse
+  empirique à la question 5 posée au support).
+* **Référence interne** : les coïncidences entre blocs viennent de photons
+  indépendants. En prenant leur taux proportionnel au produit des clics
+  simples, elles prédisent 7,0 coïncidences identity (observé : 8) et 4,1
+  coïncidences HOM pour des photons discernables.
+* **Creux HOM non significatif** : 1 observée contre 4,1 attendues, test
+  binomial conditionnel unilatéral p = 0,086 ; V = 0,76, IC 95 %
+  [−0,39 ; 0,99]. Hypothèses : efficacités constantes dans le job, survies
+  d'entrée égales dans le bloc HOM, g2 et clics parasites négligés.
+* **Asymétrie de détection** : mode 2 / mode 0 = 1,40 (contre ≈ 1,13 au
+  pilote). Les efficacités par mode changent entre fenêtres de calibration :
+  une campagne multiplexée doit calibrer chaque bloc sur ses propres modes.
+* Le premier essai SJob105479 reste annulé côté fournisseur (« Cancel
+  requested from web interface »), cause inconnue.

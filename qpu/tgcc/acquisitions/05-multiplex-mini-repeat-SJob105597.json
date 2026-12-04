@@ -1,0 +1,157 @@
+{
+  "job_id": "SJob105597",
+  "provider_status": "COMPLETED (counts returned)",
+  "circuit": "multiplex mini-test: identity on modes 0,2 and HOM on modes 5,7 in one 8-mode job",
+  "authorization": {
+    "by": "Laurent Facq (operator), explicit in the 2026-12-04 Claude session",
+    "scope": "one repeat of SJob105479, project qss, at most 1000 provider events, cost 0 EUR",
+    "note": "request.json says '2026-12-03 session: one repeat of SJob105479' (string hard-coded in the runner); the explicit go-ahead to run was given on 2026-12-04"
+  },
+  "request": {
+    "target": "qpu:bellatrix",
+    "input_state": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "blocks": {
+      "hom": [
+        5,
+        7
+      ],
+      "identity": [
+        0,
+        2
+      ]
+    },
+    "parameters": {
+      "final_mode_number": 8,
+      "min_detected_photons": 1,
+      "use_photon_recycling": false
+    },
+    "max_shots": 1000,
+    "max_samples": 1000,
+    "shot_unit": "provider nonempty detections",
+    "ideal_lossless_threshold_law": {
+      "10100001": 0.5,
+      "10100100": 0.5
+    },
+    "project_confirmed_by_operator": "qss",
+    "cost_eur": 0,
+    "request_sha256": "a334e9306313e4168d4af65c38b2a282d403e0fab825a5b9b2f33e6e69a0085c"
+  },
+  "provenance": {
+    "adapter_sha256": "7416462a633ddec8340d1e027c0b9bb4a21a327908a05ccd86de3fc290a1b816",
+    "created_utc": "2026-12-04T01:01:57.978062+00:00",
+    "credential_values_recorded": false,
+    "git_commit": "fe236d0c8c0515f4645626dc3add200bdfc029b0",
+    "git_commit_source": "git",
+    "packages": {
+      "myqlm": "1.14.1",
+      "numpy": "2.5.5",
+      "perceval-interop": "1.2.5",
+      "perceval-quandela": "1.2.3",
+      "qlmaas": "1.14.1"
+    },
+    "python": "3.12.3",
+    "runner_sha256": "020c61790a0709242afcb994483c438f4979517f38d86ea80029301b95ae07ed",
+    "tgcc_sync_stamp": "603e476ea3b11c7cb87286dd2ae0b8820e69f49a|2026-12-04 01:57|laurents-macbook-pro-22",
+    "threshold_module_sha256": "b1cc81ee07e8e0ebbb3f19fdabae4afe20780f53942e6c429256b7939dee3dac"
+  },
+  "provenance_note": "The deployed revision is the tgcc-sync stamp 603e476. git_commit fe236d0 comes from the stale .git of the TGCC copy and is not evidence of the deployed code.",
+  "provider_declared_at_submission": {
+    "Clock (MHz)": 5,
+    "HOM (%)": 91.02,
+    "Transmittance (%)": 3.09,
+    "g2 (%)": 1.89
+  },
+  "platform_at_submission": {
+    "status": "running",
+    "waiting_jobs": 0,
+    "provider_name": "qpu:bellatrix"
+  },
+  "provider_job_duration_seconds": 6.0,
+  "provider_extra_fields": {
+    "physical_perf": 0.0019657226890095214,
+    "logical_perf": 1
+  },
+  "threshold_counts": {
+    "00000001": 239,
+    "00000100": 257,
+    "00000101": 1,
+    "00100000": 271,
+    "00100001": 16,
+    "00100100": 6,
+    "10000000": 193,
+    "10000001": 2,
+    "10000100": 7,
+    "10100000": 8
+  },
+  "counts_check": "perceval-result.json decoded independently equals receipt.json threshold_counts",
+  "analysis": {
+    "events": 1000,
+    "single_clicks_by_mode": {
+      "0": 193,
+      "2": 271,
+      "5": 257,
+      "7": 239
+    },
+    "two_click_identity_0_2": 8,
+    "two_click_hom_5_7": 1,
+    "two_click_cross_block": {
+      "0+5": 7,
+      "0+7": 2,
+      "2+5": 6,
+      "2+7": 16
+    },
+    "three_or_more_clicks": 0,
+    "clicks_on_unused_modes": 0,
+    "cross_block_reference": {
+      "method": "independent photons: two-click rate between modes i,j proportional to singles s_i s_j; constant fitted on cross-block pairs",
+      "predicted_identity_coincidences": 7.045123922413793,
+      "observed_identity_coincidences": 8,
+      "predicted_hom_coincidences_if_distinguishable": 4.136786099137931
+    },
+    "hom_dip_test": {
+      "test": "exact conditional binomial, one-sided, HOM vs cross-block + identity references in the same job",
+      "n": 40,
+      "null_share": 0.09807014658711163,
+      "p_value": 0.0861412660592361,
+      "visibility_estimate": 0.7641850522041981,
+      "visibility_95_clopper_pearson": [
+        -0.39353624468628157,
+        0.9941770977764759
+      ],
+      "assumptions": "constant efficiencies within the job, equal input survival in the HOM block, g2 and stray clicks neglected"
+    },
+    "detection_asymmetry_identity_block": 1.4041450777202074
+  },
+  "conclusions": [
+    "The gateway accepts and executes a multiplexed 8-mode / 4-photon threshold job (two independent blocks).",
+    "Both blocks click; no click on unused modes; identity coincidences agree with the cross-block reference.",
+    "No significant HOM dip at this statistics (acceptance test only).",
+    "Mode-2/mode-0 single-click ratio 1.40 vs ~1.13 in the 30/11 pilot: per-mode efficiencies change between calibration windows."
+  ],
+  "physical_attempts": null,
+  "scientific_clearance": false,
+  "native_location": "TGCC and operator workstation: results/qpu/lucy-multiplex-mini-20261203-repeat-01/ (not in Git)",
+  "capture_sha256": {
+    "job-identifiers.json": "c75755572114d5e381af48f77ddfd52b57c7967c8873c80024e86dea07060df7",
+    "live-specs.json": "bc1e77f6af7f9ee099de62ad02fffc82f44ac20f868cfa11eb1a36b13dabb0f1",
+    "perceval-result.json": "88e506dddef166988f43480ce3446ec666f56d0595b1d0c109a3e93930ec550f",
+    "receipt.json": "73daf6d91b466119a764f6eb72e17dec9b1cea1e395fc4371e5bb9fd744c8f88",
+    "request.job": "a334e9306313e4168d4af65c38b2a282d403e0fab825a5b9b2f33e6e69a0085c",
+    "request.json": "c7aee713556b3ebdf14a1014fc27bc2eafa3ac4c0adf444333030e959fe9c58c",
+    "submission-claim.json": "7454af7cf4c5959d6bf43699d4073c3b7a021382b8b6b208e75c181cb866d97b",
+    "vendor-metadata.json": "f109dc15076da8e8af604c4edd5e7f447ea31627e3f1e53cc3c680dba170eb31",
+    "vendor-result.res": "66db1c1e327c4154d13b9ee342da67d67b94331bbef91b5d1053446c92886ddf",
+    "lucy-multiplex-mini-20261203-repeat-01.log": "a70a99024ebf4a36b656ff7b150eaf0e21dfe58fd54c4973dab2f1d30ee8ab01",
+    "lucy-multiplex-mini-20261203-repeat-01-jobs-before.txt": "5c90f7d922d765541cd4ac279ef3eaea48e647aaa9e196e4cb3ed1d5356aa301"
+  },
+  "previous_attempt": "SJob105479 (04-multiplex-mini-SJob105479.json), canceled from the provider web interface, cause unknown"
+}
