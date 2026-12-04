@@ -5,3 +5,7 @@ offline_packages
 .ruff_cache
 .pytest_cache
 tgcc-local
+*.egg-info/
+/qpu/authorization.local.json
+/qpu/lucy-tgcc-*.local.json
+/qpu/lucy-p40-*.local.json

@@ -29,6 +29,10 @@
 
 QPU experiments require explicit authorization. No automatic QPU calls.
 
+The TGCC Qaptiva gateway also exposes a Perceval simulator (`QuandelaSimQPU`): an option to
+consider for end-to-end/conversion checks or heavy simulation, under the same authorization
+rule and with no hardware claim. See `docs/QAPTIVA_EMULATORS.md`.
+
 ## Data Management
 
 - Raw QPU data is never modified
