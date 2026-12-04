@@ -540,6 +540,42 @@ def _declared_transmittance(directory):
     return float(value) if isinstance(value, (int, float)) else None
 
 
+def _declared_g2(directory):
+    path = Path(directory) / "live-specs.json"
+    if not path.is_file():
+        return None
+    value = (json.loads(path.read_text()).get("performances") or {}).get("g2 (%)")
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) \
+        else None
+
+
+def noise_setting(sources, *, g2_sensitivity=False, epsilon=None):
+    """Noise photon per input for the analysis, with its justification.
+
+    Primary pre-registered analysis: 0. Secondary g2 sensitivity analysis
+    (docs/LUCY_P40_CAMPAIGN.md §4): epsilon = mean declared g2 / 2 over the
+    analysed jobs, read from each capture's live-specs.json. An explicit
+    epsilon overrides (stated as such in the report).
+    """
+    declared = {s["slot"]: _declared_g2(s["directory"]) for s in sources}
+    if epsilon is not None and g2_sensitivity:
+        raise ValueError("Choose either --g2-sensitivity or --noise-epsilon")
+    if epsilon is not None:
+        eps, role = float(epsilon), "secondary: explicit noise photon probability"
+    elif g2_sensitivity:
+        values = [v for v in declared.values() if v is not None]
+        if len(values) != len(declared):
+            raise ValueError("g2 sensitivity needs a declared g2 for every analysed job")
+        eps, role = sum(values) / len(values) / 200.0, \
+            "secondary: g2 sensitivity, epsilon = mean declared g2 / 2"
+    else:
+        eps, role = 0.0, "primary: pre-registered, no noise photon"
+    if not 0.0 <= eps < 0.1:
+        raise ValueError(f"Noise photon probability {eps} outside [0, 0.1)")
+    return (eps, eps), {"analysis_role": role, "noise_photon_per_input": eps,
+                        "declared_g2_percent_by_job": declared}
+
+
 def checkpoint(manifest_path, capture_dirs, *, rules=CHECKPOINT_RULES):
     """Per-job technical checks on the captures so far: GO, CHECK or STOP (local).
 
@@ -641,11 +677,12 @@ def load_captures(manifest_path, capture_dirs):
 
 
 def analyze(manifest_path, capture_dirs, output, *, bootstrap=200, seed=20261201,
-            figure=True):
+            figure=True, g2_sensitivity=False, epsilon=None):
     manifest, data, sources = load_captures(manifest_path, capture_dirs)
     kinds = sorted({s["evidence_kind"] for s in sources})
     hardware = kinds == ["hardware_threshold_capture"]
-    result = m.analyze_campaign(data, bootstrap=bootstrap, seed=seed)
+    noise, role = noise_setting(sources, g2_sensitivity=g2_sensitivity, epsilon=epsilon)
+    result = m.analyze_campaign(data, bootstrap=bootstrap, seed=seed, noise=noise)
     missing = [e["slot"] for e in manifest["entries"]
                if e["slot"] not in {s["slot"] for s in sources}]
     report = {"schema": ANALYSIS_SCHEMA, "created_utc": _now(),
@@ -653,7 +690,7 @@ def analyze(manifest_path, capture_dirs, output, *, bootstrap=200, seed=20261201
               "label": "HARDWARE" if hardware else "SYNTHETIC OR MIXED: NOT QPU EVIDENCE",
               "manifest_sha256": v1.sha(manifest_path), "sources": sources,
               "missing_manifest_jobs": missing, "physical_attempts": None, "pnr": False,
-              "analysis": result, "provenance": metadata()}
+              "analysis_setting": role, "analysis": result, "provenance": metadata()}
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     v1.write_json(output / "analysis.json", report)
@@ -892,6 +929,10 @@ def main(argv=None):
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--bootstrap", type=int, default=200)
     p.add_argument("--no-figure", action="store_true")
+    p.add_argument("--g2-sensitivity", action="store_true",
+                   help="secondary analysis: noise photon = mean declared g2 / 2")
+    p.add_argument("--noise-epsilon", type=float, default=None,
+                   help="secondary analysis with an explicit noise photon probability")
     args = parser.parse_args(argv)
     if args.command == "plan":
         path = campaign_plan(args.output, args.level, args.campaign_id, args.wall_seconds)
@@ -931,8 +972,10 @@ def main(argv=None):
         result = checkpoint(args.manifest, args.capture)
     else:
         report = analyze(args.manifest, args.capture, args.output, bootstrap=args.bootstrap,
-                         figure=not args.no_figure)
-        result = {"label": report["label"], "rows": table_rows(report),
+                         figure=not args.no_figure, g2_sensitivity=args.g2_sensitivity,
+                         epsilon=args.noise_epsilon)
+        result = {"label": report["label"], "setting": report["analysis_setting"],
+                  "rows": table_rows(report),
                   "x_hom": report["analysis"]["stage1_calibration"]["params"]["x"]}
     print(json.dumps(result, indent=2, sort_keys=True, default=str))
 

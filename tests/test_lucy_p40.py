@@ -188,6 +188,15 @@ def test_synthetic_end_to_end_analysis_table_and_figure(tmp_path, manifest):
     assert 0.6 < x <= 1.0
     with pytest.raises(ValueError, match="twice"):
         c.load_captures(manifest, captures + captures[:1])
+    assert report["analysis_setting"]["analysis_role"].startswith("primary")
+    sens = c.analyze(manifest, captures, tmp_path / "sens", bootstrap=2, figure=False,
+                     epsilon=0.01)
+    assert sens["analysis_setting"]["noise_photon_per_input"] == 0.01
+    assert sens["analysis"]["stage1_calibration"]["params"]["noise_photon_per_input"] == \
+        [0.01, 0.01]
+    with pytest.raises(ValueError, match="declared g2"):   # synthetic captures declare none
+        c.analyze(manifest, captures, tmp_path / "sens2", bootstrap=2, figure=False,
+                  g2_sensitivity=True)
 
 
 def test_analysis_rejects_foreign_or_relabelled_counts(tmp_path, manifest):

@@ -347,10 +347,24 @@ def scenario(eta=0.0282, x=0.88, asymmetries=None, dark=1e-5, job_scale=None, bl
     return Params(x, eta * asym, np.ones(len(asym)), dark, job_scale)
 
 
-def batch_laws(circuit_id, x, tau0, tau1, d, dark):
-    """click_law for V parameter variants at once (no noise photon); shape (V, 16).
+def _or_single_batch(p, s):
+    """p40_threshold._or_single for V variants: p (V, 16), s (V, 4)."""
+    cube = p.reshape(-1, 2, 2, 2, 2)
+    out = (1 - s.sum(axis=1))[:, None, None, None, None] * cube
+    for i in range(4):
+        moved = np.zeros_like(cube)
+        on = [slice(None)] * 5
+        on[i + 1] = 1
+        moved[tuple(on)] = cube.sum(axis=i + 1)
+        out = out + s[:, i, None, None, None, None] * moved
+    return out.reshape(-1, 16)
 
-    Same formulas as p40_threshold.click_law, vectorized over the first axis.
+
+def batch_laws(circuit_id, x, tau0, tau1, d, dark, noise=(0.0, 0.0)):
+    """click_law for V parameter variants at once; shape (V, 16).
+
+    Same formulas as p40_threshold.click_law (noise photon included), vectorized
+    over the first axis.
     """
     direct, interference, bunched, cols = m._terms(np.asarray(m.logical_unitary(circuit_id)))
     x, tau0, tau1, dark = (np.asarray(v, float) for v in (x, tau0, tau1, dark))
@@ -366,6 +380,9 @@ def batch_laws(circuit_id, x, tau0, tau1, d, dark):
             + (tau1 * (1 - tau0))[:, None] * cols[None, :, 1]) * d
     out[:, m.SINGLE_PATTERN] = one
     out[:, 0] = 1.0 - out[:, 1:].sum(axis=1)
+    for k, (eps, tau) in enumerate(zip(noise, (tau0, tau1))):
+        if eps:
+            out = (1 - eps) * out + eps * _or_single_batch(out, tau[:, None] * cols[None, :, k] * d)
     transfer = (m._SUBSET[None] * dark[:, None, None] ** m._ADDED[None]
                 * (1 - dark[:, None, None]) ** m._ZEROS[None])
     return np.einsum("vnm,vm->vn", transfer, out)
@@ -411,7 +428,7 @@ def _saturated(data, stage1):
     return total
 
 
-def _unpack(theta, nblocks, jobs, x_mode, fixed_x=None):
+def _unpack(theta, nblocks, jobs, x_mode, fixed_x=None, noise=(0.0, 0.0)):
     k = 0
     if fixed_x is not None:
         x = fixed_x
@@ -424,11 +441,14 @@ def _unpack(theta, nblocks, jobs, x_mode, fixed_x=None):
     k += nblocks
     dark = math.exp(theta[k])
     scale = {j: math.exp(v) for j, v in zip(jobs[1:], theta[k + 1:])}
-    return Params(x, d, tau, dark, scale)
+    return Params(x, d, tau, dark, scale, noise)
 
 
-def fit(data, *, stage1=True, x_mode="common", start=None, fixed_x=None):
-    """Maximum likelihood over multiplexed captures; returns (Params, info)."""
+def fit(data, *, stage1=True, x_mode="common", start=None, fixed_x=None, noise=(0.0, 0.0)):
+    """Maximum likelihood over multiplexed captures; returns (Params, info).
+
+    ``noise`` (noise photon probability per input) is held fixed, never fitted.
+    """
     from scipy.optimize import minimize
     nblocks = len(BLOCK_LAYOUT)
     jobs = sorted({item["job"] for item in data})
@@ -463,7 +483,7 @@ def fit(data, *, stage1=True, x_mode="common", start=None, fixed_x=None):
             for b, cid in enumerate(item["circuits"]):
                 xb = xs[:, b] if xs.shape[1] > 1 else xs[:, 0]
                 db = np.clip(d[:, b, :] * scales[:, j, None], 0.0, 1.0)
-                laws.append(batch_laws(cid, xb, tau0[:, b], tau1[:, b], db, dark))
+                laws.append(batch_laws(cid, xb, tau0[:, b], tau1[:, b], db, dark, noise))
             pats, counts = item["patterns"], item["counts"]
             logp = sum(np.log(np.maximum(lw[:, pats[:, b]], 1e-300)) for b, lw in enumerate(laws))
             vacuum = np.prod([lw[:, 0] for lw in laws], axis=0)
@@ -492,7 +512,7 @@ def fit(data, *, stage1=True, x_mode="common", start=None, fixed_x=None):
                    bounds=bounds, options=options)
     res = minimize(objective, res.x, jac=True, method="L-BFGS-B", bounds=bounds,
                    options=options)
-    params = _unpack(res.x, nblocks, jobs, x_mode, fixed_x)
+    params = _unpack(res.x, nblocks, jobs, x_mode, fixed_x, noise)
     params.job_scale = {jobs[0]: 1.0, **params.job_scale}
     return params, {"converged": bool(res.success), "nll_minus_saturated": float(res.fun),
                     "iterations": int(res.nit), "x_mode": x_mode, "stage1": stage1,
@@ -525,11 +545,13 @@ def simulate(params, circuits, job, shots, rng):
 
 def synthesize(manifest_path, output, *, seed=20261204, x=0.88, eta=0.0309,
                asymmetries=((1.0, 1.13, 1.0, 1.0), (1.0, 0.92, 1.05, 1.0),
-                            (1.2, 1.0, 0.95, 1.0)), dark=1e-5, job_drift=0.97):
+                            (1.2, 1.0, 0.95, 1.0)), dark=1e-5, job_drift=0.97,
+               noise=(0.0, 0.0)):
     """Labelled synthetic captures for every manifest job (never hardware evidence)."""
     manifest = read_manifest(manifest_path)
     slots = [e["slot"] for e in manifest["entries"]]
     truth = scenario(eta, x, asymmetries, dark, {s: job_drift ** i for i, s in enumerate(slots)})
+    truth.noise = tuple(float(v) for v in noise)
     rng = np.random.default_rng(seed)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
@@ -614,14 +636,14 @@ def predicted(params, data, cid, x=None):
             "expected_two_click_events": float(sum(weights))}
 
 
-def x_uniformity(data, start):
+def x_uniformity(data, start, noise=(0.0, 0.0)):
     """LR test of one common x against one x per block (HOM must run in several blocks)."""
     from scipy.stats import chi2
     hom_blocks = {b for item in data for b, cid in enumerate(item["circuits"]) if cid == "hom"}
     if len(hom_blocks) < 2:
         return None
-    common, ic = fit(data, x_mode="common", start=start)
-    per, ip = fit(data, x_mode="per_block", start=common)
+    common, ic = fit(data, x_mode="common", start=start, noise=noise)
+    per, ip = fit(data, x_mode="per_block", start=common, noise=noise)
     llr = 2 * (ic["nll_minus_saturated"] - ip["nll_minus_saturated"])
     dof = len(BLOCK_LAYOUT) - 1
     return {"x_common": common.x.tolist(), "x_per_block": per.x.tolist(), "lr_statistic": llr,
@@ -652,10 +674,11 @@ def _profile_x_p40(params, data):
             "method": "profile of the P40 two-click pattern laws, stage-1 nuisances fixed"}
 
 
-def analyze_campaign(data, *, bootstrap=200, seed=20261204, x_mode="common"):
+def analyze_campaign(data, *, bootstrap=200, seed=20261204, x_mode="common",
+                     noise=(0.0, 0.0)):
     from scipy.stats import binom, chi2
     rng = np.random.default_rng(seed)
-    cal, info = fit(data, x_mode=x_mode)
+    cal, info = fit(data, x_mode=x_mode, noise=noise)
     p40 = [cid for cid in m.P40_CIRCUITS if _occurrences(data, cid)]
     pred = {cid: predicted(cal, data, cid) for cid in p40}
     boot = []
@@ -663,7 +686,7 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261204, x_mode="common"):
         fake = [to_item(it["slot"], it["circuits"],
                         simulate(cal, it["circuits"], it["job"], it["counts"].sum(), rng))
                 for it in data]
-        pb, _ = fit(fake, x_mode=x_mode, start=cal)
+        pb, _ = fit(fake, x_mode=x_mode, start=cal, noise=noise)
         boot.append((pb.x.tolist(), {cid: predicted(pb, data, cid) for cid in p40}))
     rows, chi2_total, dof, excluded = {}, 0.0, 0, []
     for cid in p40:
@@ -713,7 +736,7 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261204, x_mode="common"):
             "note": "sum of per-circuit z^2 over circuits with >= 5 expected successes and "
                     "failures; correlations through shared calibration ignored"},
         "x_from_p40_only_profile": _profile_x_p40(cal, data) if p40 else None,
-        "x_uniformity_across_input_pairs": x_uniformity(data, cal),
+        "x_uniformity_across_input_pairs": x_uniformity(data, cal, noise),
         "bootstrap": {"replicates": bootstrap, "seed": seed, "kind": "parametric, stage 1"},
         "model_assumptions": [*m.MODEL_ASSUMPTIONS,
                               "blocks independent: no crosstalk between blocks",
@@ -723,18 +746,19 @@ def analyze_campaign(data, *, bootstrap=200, seed=20261204, x_mode="common"):
 
 
 def analyze(manifest_path, capture_dirs, output, *, bootstrap=200, seed=20261204,
-            x_mode="common"):
+            x_mode="common", g2_sensitivity=False, epsilon=None):
     manifest, data, sources = load_captures(manifest_path, capture_dirs)
     kinds = sorted({s["evidence_kind"] for s in sources})
     hardware = kinds == ["hardware_threshold_capture"]
-    result = analyze_campaign(data, bootstrap=bootstrap, seed=seed, x_mode=x_mode)
+    noise, role = c.noise_setting(sources, g2_sensitivity=g2_sensitivity, epsilon=epsilon)
+    result = analyze_campaign(data, bootstrap=bootstrap, seed=seed, x_mode=x_mode, noise=noise)
     missing = [e["slot"] for e in manifest["entries"]
                if e["slot"] not in {s["slot"] for s in sources}]
     report = {"schema": ANALYSIS_SCHEMA, "created_utc": _now(), "evidence_kinds": kinds,
               "label": "HARDWARE" if hardware else "SYNTHETIC OR MIXED: NOT QPU EVIDENCE",
               "manifest_sha256": v1.sha(manifest_path), "sources": sources,
               "missing_manifest_jobs": missing, "physical_attempts": None, "pnr": False,
-              "analysis": result, "provenance": c.metadata()}
+              "analysis_setting": role, "analysis": result, "provenance": c.metadata()}
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     v1.write_json(output / "analysis.json", report)
@@ -882,6 +906,12 @@ def check_live(snapshot, auth):
         lo, hi = (constraints.get(f"{b}_{label}_count") for b in ("min", "max"))
         if type(lo) is not int or type(hi) is not int or not lo <= value <= hi:
             raise ValueError(f"Live {label} constraints do not admit {value} {label}s")
+    # Same floor as the between-job checkpoint, applied before the shots are spent.
+    # A missing value does not block (provider key may change); it is recorded.
+    eta = (snapshot.get("performances") or {}).get("Transmittance (%)")
+    floor = CHECKPOINT_RULES["min_declared_transmittance_percent"]
+    if isinstance(eta, (int, float)) and not isinstance(eta, bool) and eta < floor:
+        raise ValueError(f"Live declared transmittance {eta} % is below {floor} %")
 
 
 def live_check(authorization, output, *, runtime_factory=v1.load_runtime):
@@ -1001,6 +1031,7 @@ def execute(plan_path, authorization, manifest_path, output, *,
                      "output": str(output), "created_utc": _now(),
                      "status": "submission_may_have_occurred_do_not_retry"}
             v1.write_json(claim_path, entry)
+            stage = "claimed_submit_not_called"
             entry_path = ledger_claim(ledger, entry)
             before = t._jobs_record(output, "jobs-before-submit.json", job_lister)
             stage = "submission_may_have_occurred"
@@ -1020,7 +1051,13 @@ def execute(plan_path, authorization, manifest_path, output, *,
         v1.write_json(output / "interruption.json", {
             "stage": stage, "exception_type": type(exc).__name__,
             "message": str(exc)[:500], "automatic_retry": False, "created_utc": _now(),
-            "instruction": "Use `fetch` with the job id; never infer that no job was submitted"})
+            "submit_called": stage in ("submission_may_have_occurred",
+                                       "waiting_for_existing_job", "preserving_native_result"),
+            "instruction": ("submit was not called, but the plan is claimed: compare the "
+                            "provider job list before any manual release; never rerun "
+                            "automatically" if stage == "claimed_submit_not_called" else
+                            "Use `fetch` with the job id; never infer that no job was "
+                            "submitted")})
         raise
 
 
@@ -1074,7 +1111,11 @@ def checkpoint(manifest_path, capture_dirs, *, rules=CHECKPOINT_RULES):
             if share < rules["min_block_event_share"]:
                 stop.append(f"block {b} ({cid}) clicks in only {share:.1%} of events")
             if cid in m.CALIBRATION_CIRCUITS:
-                stray = float(counts[(pats[:, b] & 0b0011) > 0].sum() / n)
+                # Normalised by the events where this block clicks, as in the
+                # single-block checkpoint (dividing by all job events would
+                # dilute the threshold by the number of blocks).
+                active = float(counts[pops[:, b] > 0].sum())
+                stray = float(counts[(pats[:, b] & 0b0011) > 0].sum() / active) if active else 0.0
                 if stray > rules["max_crosstalk_fraction_calibration"]:
                     stop.append(f"block {b} ({cid}): {stray:.2%} of events click its modes 2/3")
             if _is_p40(cid):
@@ -1156,6 +1197,10 @@ def main(argv=None):
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--bootstrap", type=int, default=200)
     p.add_argument("--x-mode", choices=("common", "per_block"), default="common")
+    p.add_argument("--g2-sensitivity", action="store_true",
+                   help="secondary analysis: noise photon = mean declared g2 / 2")
+    p.add_argument("--noise-epsilon", type=float, default=None,
+                   help="secondary analysis with an explicit noise photon probability")
     args = parser.parse_args(argv)
     if args.command == "plan":
         path = campaign_plan(args.output, args.level, args.campaign_id)
@@ -1192,8 +1237,9 @@ def main(argv=None):
                                                        seed=args.seed))}
     else:
         report = analyze(args.manifest, args.capture, args.output, bootstrap=args.bootstrap,
-                         x_mode=args.x_mode)
-        result = {"label": report["label"],
+                         x_mode=args.x_mode, g2_sensitivity=args.g2_sensitivity,
+                         epsilon=args.noise_epsilon)
+        result = {"label": report["label"], "setting": report["analysis_setting"],
                   "x": report["analysis"]["stage1_calibration"]["params"]["x"]}
     print(json.dumps(result, indent=2, sort_keys=True, default=str))
 

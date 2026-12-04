@@ -86,6 +86,11 @@ def test_batch_laws_match_click_law():
         ref = np.array([m.click_law(m.logical_unitary(cid), xs[i], (t0[i], t1[i]), d[i], dark[i])
                         for i in range(v)])
         assert np.max(np.abs(batch - ref)) < 1e-14
+        noise = (0.013, 0.004)
+        batch = x.batch_laws(cid, xs, t0, t1, d, dark, noise)
+        ref = np.array([m.click_law(m.logical_unitary(cid), xs[i], (t0[i], t1[i]), d[i], dark[i],
+                                    noise) for i in range(v)])
+        assert np.max(np.abs(batch - ref)) < 1e-14
 
 
 def test_stage1_likelihood_matches_explicit_conditional_law():
@@ -124,11 +129,66 @@ def test_fit_is_start_independent_and_matches_reference_likelihood(synthetic):
         assert abs(q_fit - q_true) < 0.05
 
 
+def test_fit_with_noise_photon_matches_reference_likelihood(synthetic):
+    data, _, _ = synthetic
+    noise = (0.01, 0.01)
+    a, info = x.fit(data, noise=noise)
+    assert a.noise == noise
+    reference = -sum(x._log_likelihood(a, it, True) for it in data) + x._saturated(data, True)
+    assert math.isclose(info["nll_minus_saturated"], reference, rel_tol=1e-9, abs_tol=1e-6)
+    b, _ = x.fit(data)
+    assert a.x[0] > b.x[0]      # the noise photon fills the HOM dip: fixing it raises x
+
+
+def _with_declared_g2(sources, root, g2):
+    dirs = []
+    for s, value in zip(sources, g2):
+        folder = root / Path(s["directory"]).name
+        folder.mkdir(parents=True)
+        for name in ("request.json", "threshold-counts.json"):
+            (folder / name).write_text((Path(s["directory"]) / name).read_text())
+        perf = {"Transmittance (%)": 3.1} | ({} if value is None else {"g2 (%)": value})
+        (folder / "live-specs.json").write_text(json.dumps({"performances": perf}))
+        dirs.append(folder)
+    return dirs
+
+
+def test_noise_setting_rules(synthetic, tmp_path):
+    _, sources, _ = synthetic
+    g2 = [1.8 + 0.1 * i for i in range(len(sources))]
+    dirs = _with_declared_g2(sources, tmp_path / "a", g2)
+    src = [{"slot": s["slot"], "directory": str(d)} for s, d in zip(sources, dirs)]
+    noise, role = x.c.noise_setting(src)
+    assert noise == (0.0, 0.0) and role["analysis_role"].startswith("primary")
+    noise, role = x.c.noise_setting(src, g2_sensitivity=True)
+    assert math.isclose(noise[0], sum(g2) / len(g2) / 200) and noise[0] == noise[1]
+    assert role["declared_g2_percent_by_job"][sources[0]["slot"]] == g2[0]
+    assert x.c.noise_setting(src, epsilon=0.004)[0] == (0.004, 0.004)
+    for kwargs in ({"g2_sensitivity": True, "epsilon": 0.01}, {"epsilon": 0.5},
+                   {"epsilon": -0.01}):
+        with pytest.raises(ValueError):
+            x.c.noise_setting(src, **kwargs)
+    dirs = _with_declared_g2(sources, tmp_path / "b", [None] + g2[1:])
+    src = [{"slot": s["slot"], "directory": str(d)} for s, d in zip(sources, dirs)]
+    with pytest.raises(ValueError, match="declared g2 for every"):
+        x.c.noise_setting(src, g2_sensitivity=True)
+
+
+def test_g2_sensitivity_analysis_records_its_setting(manifest, synthetic, tmp_path):
+    _, sources, _ = synthetic
+    dirs = _with_declared_g2(sources, tmp_path / "cap", [2.0] * len(sources))
+    report = x.analyze(manifest, dirs, tmp_path / "an", bootstrap=2, g2_sensitivity=True)
+    assert report["analysis_setting"]["analysis_role"].startswith("secondary: g2")
+    assert report["analysis"]["stage1_calibration"]["params"]["noise_photon_per_input"] == \
+        [0.01, 0.01]
+
+
 def test_synthetic_end_to_end_analysis(manifest, synthetic, tmp_path):
     _, sources, _ = synthetic
     report = x.analyze(manifest, [s["directory"] for s in sources], tmp_path / "an",
                        bootstrap=3)
     assert report["label"] == "SYNTHETIC OR MIXED: NOT QPU EVIDENCE"
+    assert report["analysis_setting"]["noise_photon_per_input"] == 0.0
     a = report["analysis"]
     assert set(a["per_circuit"]) == set(m.P40_CIRCUITS)
     assert a["per_circuit"]["p40_r1_5"]["blocks"] == [0, 1, 2]
@@ -184,7 +244,7 @@ ALL_CONNECTED = (0, 2, 5, 7, 8, 10, 13, 15, 16, 18, 20, 23)
 
 
 def fake_runtime(*, connected=ALL_CONNECTED, status="running", max_photons=12,
-                 fail_submit=False, states=None):
+                 fail_submit=False, states=None, transmittance=3.1):
     from types import SimpleNamespace
 
     import perceval as pcvl
@@ -217,7 +277,7 @@ def fake_runtime(*, connected=ALL_CONNECTED, status="running", max_photons=12,
                     "constraints": {"min_mode_count": 1, "max_mode_count": 24,
                                     "min_photon_count": 1, "max_photon_count": max_photons,
                                     "support_multi_photon": False}}
-        retrieve_perf = staticmethod(lambda hw: {"Transmittance (%)": 3.1})
+        retrieve_perf = staticmethod(lambda hw: {"Transmittance (%)": transmittance})
         retrieve_type = staticmethod(lambda hw: "PHYSICAL")
         retrieve_status = staticmethod(lambda hw: status)
         retrieve_job_in_queue = staticmethod(lambda hw: "0")
@@ -317,7 +377,8 @@ def test_run_order_staged_prefix_ledger_and_single_submission(tmp_path, campaign
 @pytest.mark.parametrize("kwargs,match", [
     ({"status": "calibration"}, "platform status"),
     ({"connected": (0, 2, 5, 7)}, "connected_input_modes"),
-    ({"max_photons": 4}, "photon constraints")])
+    ({"max_photons": 4}, "photon constraints"),
+    ({"transmittance": 1.5}, "transmittance")])
 def test_live_checks_block_before_any_ledger_claim(tmp_path, campaign, kwargs, match):
     auth, ledger = authorize(tmp_path, campaign)
     factory, calls = fake_runtime(**kwargs)
@@ -340,6 +401,28 @@ def test_ambiguous_submit_is_recorded_and_counted(tmp_path, campaign):
     assert stop["stage"] == "submission_may_have_occurred" and stop["automatic_retry"] is False
     assert (tmp_path / "o/jobs-after-interruption.json").is_file()
     assert len(x.ledger_entries(ledger)[1]) == 1
+
+
+def test_missing_transmittance_does_not_block(tmp_path, campaign):
+    factory, _ = fake_runtime(transmittance=None)
+    auth, _ = authorize(tmp_path, campaign)
+    assert x.live_check(auth, tmp_path / "lc", runtime_factory=factory)["verdict"] == "PASS"
+
+
+def test_failure_after_claim_is_labelled_submit_not_called(tmp_path, campaign):
+    auth, ledger = authorize(tmp_path, campaign)
+    factory, calls = fake_runtime()
+
+    def lister():
+        raise RuntimeError("synthetic job-list failure")
+    with pytest.raises(RuntimeError):
+        x.execute(plan_at(campaign, 1), auth, campaign, tmp_path / "o", runtime_factory=factory,
+                  evidence_kind="local_mock", job_lister=lister)
+    stop = json.loads((tmp_path / "o/interruption.json").read_text())
+    assert stop["stage"] == "claimed_submit_not_called" and stop["submit_called"] is False
+    assert not any(call[0] == "submit" for call in calls)
+    assert (plan_at(campaign, 1).parent / "submission-claim.json").is_file()
+    assert len(x.ledger_entries(ledger)[1]) == 1  # stays claimed: release is a manual decision
 
 
 def test_single_block_ledger_cannot_be_reused(tmp_path, campaign):
@@ -380,6 +463,25 @@ def test_checkpoint_go_on_synthetic_and_stop_on_silent_block(manifest, synthetic
     (folder / "threshold-counts.json").write_text(json.dumps(counts))
     job = x.checkpoint(manifest, [folder])["jobs"][0]
     assert job["verdict"] == "STOP" and any("block 1" in r for r in job["reasons"])
+
+
+def test_checkpoint_crosstalk_is_relative_to_the_block_events(manifest, synthetic, tmp_path):
+    _, sources, _ = synthetic
+    src = Path(sources[0]["directory"])          # job 1: HOM | HOM | HOM
+    counts = json.loads((src / "threshold-counts.json").read_text())
+    block0 = sum(r["count"] for r in counts["rows"] if any(r["state"][0:4]))
+    stray = math.ceil(0.02 * block0)             # 2 % of block-0 events, < 1 % of the job
+    assert stray / (counts["total"] + stray) < 0.01
+    counts["rows"].append({"state": [0, 0, 1, 0] + [0] * 8, "count": stray})
+    counts["rows"].sort(key=lambda r: r["state"])
+    counts["total"] += stray
+    folder = tmp_path / "cap"
+    folder.mkdir()
+    (folder / "request.json").write_text((src / "request.json").read_text())
+    (folder / "threshold-counts.json").write_text(json.dumps(counts))
+    job = x.checkpoint(manifest, [folder])["jobs"][0]
+    assert job["verdict"] == "STOP" and any("block 0" in r and "modes 2/3" in r
+                                            for r in job["reasons"])
 
 
 def test_frugal_level_is_sealed_with_hom_in_every_job(tmp_path):
