@@ -63,11 +63,14 @@ deux campagnes refusent de tourner sous une transmittance déclarée de 2 %.
    multiplexage) est un brouillon **non envoyé**.
 2. **Choisir la campagne** : simple ou multiplexée. Le multiplexé est
    recommandé si le support ne s'y oppose pas.
-3. **Relire le chemin d'exécution multiplexé** (§9 de l'étude) : l'ordre des
-   opérations entre le registre et `submit` dans `execute`, les seuils de
-   `check_live`, et les seuils de `checkpoint` à figer avant les tirs.
-4. **Pré-enregistrer** l'analyse de sensibilité g2 comme analyse secondaire
-   (ε = g2 déclaré / 2).
+3. **Relire le chemin d'exécution multiplexé** : relecture guidée faite le 4/12
+   au soir ([LUCY_P40_MULTIPLEX_REVIEW.md](LUCY_P40_MULTIPLEX_REVIEW.md)),
+   avec cinq corrections testées. Restent les décisions D1 à D5 (libération
+   manuelle d'une réservation, statut ou transmittance absents, seuils de
+   `checkpoint` à figer, report dans le plan simple).
+4. **Pré-enregistrer** l'analyse de sensibilité g2 : texte proposé dans
+   [LUCY_P40_CAMPAIGN.md](LUCY_P40_CAMPAIGN.md) §4 point 5, et code prêt
+   (`analyze --g2-sensitivity`, deux plans). **À valider par Laurent.**
 5. **Monte-Carlo de validation** (dispersion des z avec bootstrap, plan
    multiplexé) : jamais fait. Calcul long, environ 1 h 30 avec 3 processus :
    seulement avec l'accord de Laurent.
@@ -106,7 +109,7 @@ Pour le plan simple, suivre [LUCY_P40_READINESS.md](LUCY_P40_READINESS.md).
   poste, dans `results/qpu/`, hors git ; ils sont hachés dans les
   enregistrements versionnés.
 * La `.venv` locale est en Python 3.11, avec ruff installé :
-  `.venv/bin/python -m pytest` (610 tests, environ 1 min), et
+  `.venv/bin/python -m pytest` (617 tests, environ 1 min 30), et
   `.venv/bin/ruff check <fichiers>`. Le dépôt contient des erreurs ruff
   antérieures : ne vérifier que les fichiers modifiés.
 * Les résultats synthétiques et de planification portent `local_synthetic` ou

@@ -205,6 +205,22 @@ Points répétés au niveau recommandé :
      g2, diaphonie, recouvrement différent dans l'interféromètre P40) ;
    * r = 1/10 et 1/20 sont des contrôles de cohérence, **pas dimensionnés**
      pour un test (§5).
+5. **Analyse secondaire de sensibilité au g2** (texte proposé le 4/12,
+   **à valider par Laurent avant le premier tir de la campagne** ;
+   [LUCY_P40_SYSTEMATICS.md](LUCY_P40_SYSTEMATICS.md) §2) :
+   * l'analyse **primaire** reste celle des points 1 à 4, sans photon parasite
+     (ε = 0) ;
+   * on rapporte **toujours** une analyse secondaire, identique en tout point
+     sauf le photon parasite : ε = moyenne des g2 déclarés / 2, chaque g2 étant
+     relevé dans le `live-specs.json` du job analysé. Commande : `analyze ...
+     --g2-sensitivity` (plan simple et plan multiplexé), qui refuse de tourner
+     s'il manque un g2 déclaré ;
+   * ε n'est jamais ajusté ; il est le même pour les deux entrées ;
+   * si les verdicts du point 4 diffèrent entre les deux analyses, on le
+     rapporte tel quel, sans choisir après coup. Le verdict primaire reste celui
+     de l'analyse à ε = 0 ;
+   * x_HOM est un recouvrement effectif : on ne le compare pas au HOM déclaré
+     par le fournisseur, en général corrigé du g2.
 
 ## 5. Budget justifié
 

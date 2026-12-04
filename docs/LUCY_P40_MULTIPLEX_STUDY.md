@@ -233,7 +233,7 @@ interdit (25 tests au total).
 
 | Élément | Comportement |
 | --- | --- |
-| Autorisation | schéma `pbp.lucy-p40-multiplex-authorization.v1`, liée au SHA du manifeste ; huit confirmations du plan simple plus `multiplexing_reviewed` ; modèle inerte `qpu/configs/lucy_p40_multiplex_authorization.example.json`, réglé sur le seul job M0 (8 000 tirs) |
+| Autorisation | schéma `pbp.lucy-p40-multiplex-authorization.v1`, liée au SHA du manifeste ; huit confirmations du plan simple plus `multiplexing_reviewed` ; modèle inerte `qpu/configs/lucy_p40_multiplex_authorization.example.json`, réglé sur le seul premier job (5 000 tirs, job 1 de `frugal9` ; 8 000 tirs avant le 4/12) |
 | Autorisation par étapes | l'autorisation couvre le plus long préfixe du manifeste dans ses plafonds ; `run` refuse les jobs suivants |
 | Registre | schéma propre ; les registres du pilote et du plan simple sont refusés ; entrée créée en exclusif **avant** `submit`, donc une soumission interrompue compte ; ordre strict ; aucune resoumission |
 | Contrôles en direct | type physique, fournisseur, statut `available`/`running`, détecteur seuil, entrées 0, 2, 5, 7, 8, 10 connectées, `sample_count` proposé, contraintes admettant 12 modes et 6 photons |
@@ -251,7 +251,13 @@ interdit (25 tests au total).
 3. `checkpoint` : les seuils (10 % par bloc, 1 % de diaphonie, 5 % par mode
    P40, p = 0,05 pour le creux HOM), à fixer avant les tirs.
 4. Le premier job (M0 : HOM | HOM | HOM) tient seul dans le modèle
-   d'autorisation, pour une première étape de 8 000 tirs.
+   d'autorisation, pour une première étape de 5 000 tirs (niveau `frugal9`).
+
+**Relecture guidée faite le 4/12 au soir :**
+[LUCY_P40_MULTIPLEX_REVIEW.md](LUCY_P40_MULTIPLEX_REVIEW.md). Cinq corrections,
+dont la normalisation de la diaphonie dans `checkpoint`, le contrôle de
+transmittance avant `submit` et l'analyse de sensibilité g2 ; il reste cinq
+décisions (D1 à D5).
 
 **Toujours en attente :** les réponses du support (questions 8 et 9) et une
 répartition des tirs optimisée.
