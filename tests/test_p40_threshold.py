@@ -210,3 +210,17 @@ def test_noise_photon_reduces_hom_dip_like_g2():
                        ["coincidence_fraction"])
     assert ratio(p) < 1e-6
     assert 0.005 < ratio(q) < 0.03
+
+
+def test_multiplex_law_factorizes_and_reduces_to_one_block():
+    p = m.scenario(eta=0.03)
+    a, b = p.law("identity"), p.law("hom")
+    assert np.allclose(m.multiplex_law([a]), a)
+    joint = m.multiplex_law([a, b])
+    assert joint.shape == (256,) and abs(joint.sum() - 1) < 1e-12
+    cube = joint.reshape(16, 16)
+    assert np.allclose(cube.sum(axis=1), a) and np.allclose(cube.sum(axis=0), b)
+    # global pattern index = block-A pattern then block-B pattern
+    assert joint[int("1100" + "0000", 2)] == a[int("1100", 2)] * b[0]
+    cond = m.conditional(joint)
+    assert abs(cond.sum() - 1) < 1e-12

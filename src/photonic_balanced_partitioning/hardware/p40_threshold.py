@@ -259,6 +259,21 @@ def click_law(u, x, tau=(1.0, 1.0), d=(1.0, 1.0, 1.0, 1.0), dark=0.0, noise=(0.0
     return p
 
 
+def multiplex_law(block_laws):
+    """Unconditioned law of a multiplexed job made of independent 4-mode blocks.
+
+    Blocks act on disjoint modes with disjoint inputs, so their photons never
+    interfere and the joint law is the Kronecker product of the unconditioned
+    block laws (each including its vacuum). Index = concatenated block patterns,
+    block 0 most significant (mode order of the job). Apply ``conditional`` to
+    model provider events, which are nonempty over the whole job.
+    """
+    law = np.ones(1)
+    for block in block_laws:
+        law = np.kron(law, np.asarray(block, float))
+    return law
+
+
 def conditional(p):
     """Law of nonempty patterns (vacuum removed and renormalized)."""
     tail = p[1:]

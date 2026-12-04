@@ -1,0 +1,148 @@
+# Campagne P40 multiplexée — étude hors ligne
+
+Version du 4 décembre 2026, branche `laurent/lucy-qpu-pilot`. Calcul hors
+ligne, quelques secondes sur un cœur. Rien n'a été soumis.
+
+Sorties : `qpu/tgcc/p40-multiplex-study-2026-12-04/` ; script
+`scripts/lucy_multiplex_study.py` ; modèle `p40_threshold.multiplex_law`.
+
+Point de départ : le mini-test SJob105597 (4/12) montre que la plateforme
+accepte un job de 8 modes et 4 photons fait de deux blocs indépendants
+([05-multiplex-mini-repeat-SJob105597.json](../qpu/tgcc/acquisitions/05-multiplex-mini-repeat-SJob105597.json)).
+
+## 1. Le modèle multiplexé reproduit le mini-test
+
+Des blocs sur des modes disjoints, avec des entrées disjointes, n'interfèrent
+pas. La loi d'un job est donc le produit (Kronecker) des lois non
+conditionnées des blocs, vide compris, conditionné sur « au moins un clic dans
+le job ».
+
+Ajustement sur SJob105597 (4 efficacités par mode et x_HOM, aucun autre
+paramètre) :
+
+| Classe d'événements | Observé | Attendu |
+| --- | --- | --- |
+| clics simples, bloc identity (modes 0, 2) | 464 | 465,0 |
+| clics simples, bloc HOM (modes 5, 7) | 496 | 495,6 |
+| deux clics identity 0+2 | 8 | 7,0 |
+| deux clics HOM 5+7 | 1 | 0,9 |
+| deux clics entre blocs | 31 | 31,0 |
+| autres (≥ 3 clics) | 0 | 0,5 |
+
+Efficacités ajustées : d0 = 2,49 %, d2 = 3,57 %, d5 = 3,26 %, d7 = 3,10 %,
+soit 3,1 % en moyenne. La transmittance déclarée était de 3,09 %.
+x_HOM = 0,77, IC 95 % [0,00 ; 0,98] : non contraint, comme attendu avec une
+seule coïncidence HOM.
+
+**Point nouveau** : les coïncidences entre blocs viennent de photons
+indépendants. Elles mesurent donc les efficacités **absolues** par mode, au
+lieu de se fier à la transmittance déclarée par le fournisseur. Ici, elles
+concordent avec la valeur déclarée.
+
+## 2. Le multiplexage ne réduit pas le budget de tirs
+
+Le fournisseur compte des événements non vides. Avec B blocs de 2 photons,
+ces événements sont environ B fois plus fréquents, alors que chaque bloc garde
+le même taux de coïncidences internes par impulsion. Calcul à η = 3,09 %, avec
+identity dans chaque bloc :
+
+| Blocs B | Photons | Événements par impulsion (× B = 1) | 2 clics dans un bloc donné, par événement | Somme sur les blocs | 2 clics entre blocs | ≥ 3 clics |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2 | 1,00 | 1,57 % | 1,57 % | 0 | 0 |
+| 2 | 4 | 1,94 | 0,81 % | 1,62 % | 3,0 % | 0,10 % |
+| 3 | 6 | 2,82 | 0,56 % | 1,67 % | 5,9 % | 0,32 % |
+| 6 | 12 | 5,16 | 0,30 % | 1,83 % | 13,3 % | 1,7 % |
+
+Lecture :
+
+* Pour obtenir les mêmes coïncidences par circuit, il faut **à peu près le
+  même nombre total de tirs** : 56 000 au niveau recommandé, avec un gain de
+  l'ordre de 5 % pour B = 3.
+* Le multiplexage n'est donc pas une économie de tirs. Ses gains sont
+  ailleurs (§3).
+
+## 3. Ce que le multiplexage apporte
+
+1. **Moins de jobs, donc moins d'attente.** Le même budget tient en environ
+   6 jobs de 9 000 à 10 000 tirs (B = 3), au lieu de 20. Les attentes en file
+   observées sont de 9 à 29 min par job : on passe d'environ 4 à 10 h
+   d'attente à environ 1 à 3 h.
+2. **Calibration et mesure dans la même fenêtre.** Un bloc HOM et des blocs
+   P40 dans le même job voient la même calibration du fournisseur. La dérive
+   entre calibration et mesure, principale faiblesse du plan actuel,
+   disparaît à l'intérieur d'un job.
+3. **Efficacités absolues mesurées** par les coïncidences entre blocs (§1).
+   Le circuit identity, qui servait surtout de référence de taux de
+   coïncidences, devient probablement en grande partie redondant. Environ
+   10 % des tirs pourraient alors passer aux circuits P40. **À confirmer** par
+   un calcul de Fisher sur le modèle multiplexé (petit calcul, quelques
+   secondes).
+
+## 4. Ce qu'il exige
+
+1. **Une calibration par bloc.** Chaque bloc a ses propres modes, donc ses
+   propres efficacités. Au mini-test, le rapport mode 2 / mode 0 vaut 1,40,
+   contre environ 1,13 au pilote. On ne peut pas transférer les efficacités
+   d'un bloc à l'autre ; le modèle les ajuste par bloc, ce que permettent les
+   clics simples et les coïncidences entre blocs.
+2. **Le recouvrement x pour chaque paire d'entrées.** Le HOM du bloc B mesure
+   x pour les entrées 5/7. Un circuit P40 placé dans le bloc A utilise les
+   entrées 0/2, dont le x peut différer (canaux du démultiplexeur et lignes à
+   retard différents). D'où un premier job « HOM | HOM | HOM » : il mesure x
+   pour chaque paire dans une même fenêtre et teste s'il est commun.
+   * Si x est commun, un bloc HOM par job suffit à le suivre dans chaque
+     fenêtre.
+   * Sinon, chaque circuit P40 doit être calibré par un HOM sur ses propres
+     entrées, et le plan change.
+3. **Un nouveau code de plan et d'analyse.** Il faut :
+   * un routage par bloc (les entrées connectées sont aux positions relatives
+     (0, 2) pour les blocs 0–3, 8–11 et 16–19, mais (1, 3) pour 4–7 et 12–15) ;
+   * des plans scellés multiplexés ;
+   * une vraisemblance globale (produit des blocs, conditionné).
+
+   La base existe : `multiplex_law` et le modèle par bloc. C'est un travail de
+   taille comparable à l'adaptateur P40 actuel.
+4. **L'accord de la plateforme.** On ne sait pas encore si cet usage est admis
+   ni dans quelles limites : nombre de photons, de modes, de tirs par job. Le
+   premier essai (SJob105479) a été annulé côté fournisseur, pour une raison
+   inconnue. Les questions 8 et 9 du message de relance
+   ([LUCY_TGCC_SUPPORT_QUESTION.md](LUCY_TGCC_SUPPORT_QUESTION.md)) n'ont pas
+   encore de réponse.
+
+## 5. Plan candidat (à valider, non scellé)
+
+Trois blocs sur 12 modes, 6 photons : A = modes 0–3 (entrées 0, 2),
+B = 4–7 (entrées 5, 7), C = 8–11 (entrées 8, 10).
+
+* **M0** : HOM | HOM | HOM, environ 9 000 tirs. Donne x par paire et les
+  efficacités de chaque bloc.
+* **M1 à M5** : chaque job contient un HOM et deux circuits P40, en rotation
+  pour que chaque circuit P40 passe dans plusieurs blocs, ce qui moyenne les
+  systématiques propres à un bloc. Environ 9 000 à 10 000 tirs par job.
+* Répartition des tirs par circuit : la même que le niveau recommandé
+  (r = 1/5 en priorité, puis r = 1/3, puis HOM), à réoptimiser par Fisher sur
+  le modèle multiplexé.
+* Critères pré-enregistrés, `checkpoint` entre jobs et autorisation par
+  étapes : inchangés dans leur principe.
+
+## 6. Recommandation
+
+* **Garder le plan non multiplexé prêt**
+  ([LUCY_P40_READINESS.md](LUCY_P40_READINESS.md)) : il ne dépend d'aucune
+  réponse du support.
+* **Ne pas basculer avant la réponse aux questions 8 et 9.**
+* **Étape hors ligne suivante, si tu es d'accord** : le calcul de Fisher du
+  plan multiplexé contre le plan actuel, à tirs égaux. Il dira si le gain du
+  §3.3 est réel et donnera la répartition des tirs. Il ne prend que quelques
+  secondes. Ensuite seulement viendrait le code de plan et d'analyse
+  multiplexés.
+
+## 7. Limites
+
+* Le modèle suppose des blocs strictement indépendants : pas de diaphonie
+  entre blocs sur la puce. Le mini-test n'en montre pas (aucun clic sur les
+  modes non utilisés), mais avec seulement 1 000 événements.
+* Il ne tient pas compte du g2. Les photons parasites augmentent avec le
+  nombre de photons injectés, dans la même proportion.
+* L'ajustement du mini-test repose sur 40 événements à deux clics ; il valide
+  la structure du modèle, pas une précision.
