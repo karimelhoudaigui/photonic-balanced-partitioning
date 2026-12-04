@@ -5,7 +5,7 @@ en panne ; on prépare une campagne d'environ 20 jobs de 1 000 à 5 000 tirs, en
 blocs entrelacés (calibrations identité et HOM autour de cinq circuits de
 4 modes).
 
-## Message (prêt à copier)
+## Message 1 — envoyé par Laurent, sans réponse au 4 décembre
 
 > Bonjour,
 >
@@ -40,6 +40,32 @@ blocs entrelacés (calibrations identité et HOM autour de cinq circuits de
 > Merci d'avance,
 > Laurent Facq
 
+## Message 2 — relance et annulation de SJob105479 (prêt à copier)
+
+Brouillon du 4 décembre 2026.
+
+> Bonjour,
+>
+> Je me permets de relancer ma question sur la politique de recalibration
+> de la QPU photonique (`qpu:bellatrix`), et j'en ajoute deux :
+>
+> 8. **Annulation** : notre job **SJob105479** (3 décembre, soumis vers
+>    15:34, un circuit de 8 modes avec 4 photons, 1 000 tirs) a été annulé,
+>    avec le message « Cancel requested from web interface » (identifiant
+>    Quandela `03f893f0-478f-4341-a2cd-216827649060`). Nous ne l'avons pas
+>    annulé nous-mêmes. Pouvez-vous nous en indiquer la raison ? Les tirs
+>    ont-ils été exécutés ou décomptés ? QLMaaS indique un statut `done`
+>    après environ 15 s d'exécution.
+> 9. **Multiplexage** : le même circuit, relancé le 4 décembre (SJob105597),
+>    s'est exécuté normalement. Il place deux circuits indépendants de 4 modes
+>    (modes 0–3 et 4–7, 2 photons chacun) dans un même job, pour qu'ils
+>    partagent la même fenêtre de calibration. Cet usage vous convient-il,
+>    et y a-t-il une limite à respecter (nombre de photons ou de modes par
+>    job, par exemple 3 × 4 modes sur les 12 entrées connectées) ?
+>
+> Merci d'avance,
+> Laurent Facq
+
 ## Pourquoi ces questions
 
 | Question | Ce que la réponse change |
@@ -50,3 +76,5 @@ blocs entrelacés (calibrations identité et HOM autour de cinq circuits de
 | 5 | Le multiplexage mettrait identity, HOM et un circuit P40 dans le même tir. Il supprimerait la dérive entre calibration et mesure, mais il demande de revoir le plan (6 photons, motifs sur 12 modes) : à ne lancer que si la réponse est positive. |
 | 6 | Le recyclage de photons modifierait la loi des motifs. Il est demandé désactivé, mais ce n'est pas confirmé. |
 | 7 | Les contrôles `live-check` le vérifient de toute façon avant chaque job ; savoir à l'avance évite un plan inutilisable. |
+| 8 | Si l'annulation vient d'une règle d'usage (multiplexage, nombre de photons) ou d'une maintenance, il faut le savoir avant de construire la campagne dessus. Savoir si des tirs ont été décomptés complète le registre. |
+| 9 | Le multiplexage marche techniquement (SJob105597). Avant d'en faire la base de la campagne P40, il faut savoir s'il est admis et dans quelles limites. |
