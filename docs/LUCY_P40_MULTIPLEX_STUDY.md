@@ -225,14 +225,36 @@ efficacités différentes par bloc, dérive de 3 % par job) :
 * x sur les seuls P40 : 0,86 [0,74 ; 0,95] ;
 * uniformité de x entre paires : p = 0,76.
 
-**Pas encore fait (étape suivante, à relire avec Laurent avant tout usage) :**
+## 9. Chemin d'exécution (4/12) — à relire avant tout usage
 
-* le chemin d'exécution : registre de campagne, autorisation liée au SHA du
-  manifeste, autorisation par étapes, contrôles en direct adaptés à 12 modes
-  et 6 photons, relevé des jobs avant soumission, `run`, `status` et `fetch` ;
-* l'enregistrement des comptes natifs au format `pbp.threshold-counts.multiplex.v1` ;
-* `checkpoint` multiplexé ;
-* une répartition des tirs optimisée.
+Même module. Il reprend `lucy_p40`, déjà relu, en l'adaptant à 12 modes et
+6 photons. 16 tests supplémentaires avec un faux transport et le réseau
+interdit (25 tests au total).
+
+| Élément | Comportement |
+| --- | --- |
+| Autorisation | schéma `pbp.lucy-p40-multiplex-authorization.v1`, liée au SHA du manifeste ; huit confirmations du plan simple plus `multiplexing_reviewed` ; modèle inerte `qpu/configs/lucy_p40_multiplex_authorization.example.json`, réglé sur le seul job M0 (8 000 tirs) |
+| Autorisation par étapes | l'autorisation couvre le plus long préfixe du manifeste dans ses plafonds ; `run` refuse les jobs suivants |
+| Registre | schéma propre ; les registres du pilote et du plan simple sont refusés ; entrée créée en exclusif **avant** `submit`, donc une soumission interrompue compte ; ordre strict ; aucune resoumission |
+| Contrôles en direct | type physique, fournisseur, statut `available`/`running`, détecteur seuil, entrées 0, 2, 5, 7, 8, 10 connectées, `sample_count` proposé, contraintes admettant 12 modes et 6 photons |
+| Soumission | délai borné ; jobs du compte relevés avant `submit` et après interruption ; `interruption.json` ; aucune relance automatique |
+| Résultats | fichiers natifs conservés ; comptes au format `pbp.threshold-counts.multiplex.v1`, sans aucun événement retiré ni requalifié ; reçu avec empreintes |
+| `fetch`, `status`, `live-check` | lecture seule |
+| `checkpoint` | GO / CHECK / STOP par job : transmittance déclarée ≥ 2 % ; chaque bloc présent dans au moins 10 % des événements ; pas plus de 1 % d'événements sur les modes 2/3 d'un bloc de calibration ; chaque mode P40 reçoit au moins 5 % des clics simples ; creux HOM de chaque bloc HOM testé contre la référence entre blocs. Ne regarde jamais q. |
+| Préparation au TGCC | `qpu/tgcc/p40_multiplex_prepare.sh` : tampon exigé, plan, preflight, registre ; aucune soumission |
+
+**Points à relire en priorité :**
+
+1. `execute` (`lucy_p40_multiplex.py`) : l'ordre des opérations entre la
+   création de l'entrée du registre et `submit`.
+2. `check_live` : les seuils sur les contraintes (12 modes, 6 photons).
+3. `checkpoint` : les seuils (10 % par bloc, 1 % de diaphonie, 5 % par mode
+   P40, p = 0,05 pour le creux HOM), à fixer avant les tirs.
+4. Le premier job (M0 : HOM | HOM | HOM) tient seul dans le modèle
+   d'autorisation, pour une première étape de 8 000 tirs.
+
+**Toujours en attente :** les réponses du support (questions 8 et 9) et une
+répartition des tirs optimisée.
 
 Règle commune ajoutée le 4/12 (plan simple et plan multiplexé) : le χ² global ne
 retient que les circuits où l'on attend au moins 5 réussites et 5 échecs.

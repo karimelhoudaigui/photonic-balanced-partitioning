@@ -6,9 +6,12 @@ logical modes 0 and 1 with a permutation, then runs one campaign circuit
 (identity, HOM or a sealed P40 circuit). Blocks never interfere, so the job law
 is the product of the block laws conditioned on a nonempty event.
 
-This module opens no connection and never submits: ``plan``, ``preflight``,
-``synthesize`` and ``analyze`` only. Execution (ledger, authorization, live
-checks, run) is a separate, reviewed step and is not implemented here.
+Only ``run`` submits. ``plan``, ``preflight``, ``ledger-init``, ``next``,
+``check-authorization``, ``synthesize``, ``checkpoint`` and ``analyze`` open no
+connection; ``live-check``, ``status`` and ``fetch`` read without submitting.
+Execution mirrors ``lucy_p40`` (strict order, campaign ledger claimed before
+submit, authorization tied to the manifest SHA with staged prefixes, live
+checks before each submission, job list recorded around the submit).
 
 Analysis, as in the single-block campaign (``p40_threshold.analyze_campaign``):
 * stage 1 (calibration): every block in full, except that events where a P40
@@ -28,6 +31,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -755,6 +759,347 @@ def markdown_table(report):
     return "\n".join(out) + "\n"
 
 
+# ---------------------------------------------------------------- authorization
+AUTH_SCHEMA = "pbp.lucy-p40-multiplex-authorization.v1"
+LEDGER_SCHEMA = "pbp.lucy-p40-multiplex-ledger.v1"
+CONFIRMATIONS = (*c.CONFIRMATIONS, "multiplexing_reviewed")
+AUTH_TEXT = c.AUTH_TEXT
+REQUIRED_INPUTS = sorted(i for lay in BLOCK_LAYOUT for i in lay["inputs"])
+MODES, PHOTONS = 4 * len(BLOCK_LAYOUT), 2 * len(BLOCK_LAYOUT)
+
+
+def authorized_prefix(auth, manifest):
+    """Longest manifest prefix within the authorization ceilings (staged campaigns)."""
+    shots = jobs = 0
+    for e in manifest["entries"]:
+        if (jobs + 1 > auth["max_jobs"] or e["max_shots"] > auth["max_shots_each"]
+                or shots + e["max_shots"] > auth["max_total_shots"]):
+            break
+        shots, jobs = shots + e["max_shots"], jobs + 1
+    return {"through_position": jobs, "shots": shots,
+            "complete": jobs == len(manifest["entries"])}
+
+
+def check_authorization(path, manifest_path):
+    auth = json.loads(Path(path).read_text())
+    manifest = read_manifest(manifest_path)
+    if (auth.get("schema") != AUTH_SCHEMA or auth.get("authorized") is not True
+            or auth.get("target") != t.TARGET
+            or auth.get("manifest_sha256") != v1.sha(manifest_path)):
+        raise ValueError("An explicit authorization for this exact multiplexed manifest is required")
+    for key in ("max_total_shots", "max_jobs", "max_shots_each"):
+        v1.positive(auth.get(key), key, c.HARD_LIMITS[key])
+    if auth.get("expected_detector") != t.EXPECTED_DETECTOR:
+        raise ValueError("Authorization must name the reviewed detector type")
+    for key in CONFIRMATIONS:
+        if auth.get(key) is not True:
+            raise ValueError("Operator confirmation required: " + key)
+    for key in AUTH_TEXT:
+        if not isinstance(auth.get(key), str) or not auth[key].strip() or "REPLACE" in auth[key]:
+            raise ValueError("Specify " + key)
+    if authorized_prefix(auth, manifest)["through_position"] == 0:
+        raise ValueError("Authorization ceilings cover no manifest job")
+    return auth, manifest
+
+
+# ---------------------------------------------------------------- ledger
+def ledger_init(path, manifest_path):
+    manifest = read_manifest(manifest_path)
+    path = Path(path)
+    path.mkdir(parents=True, exist_ok=False)
+    v1.write_json(path / "ledger.json", {
+        "schema": LEDGER_SCHEMA, "manifest_sha256": v1.sha(manifest_path),
+        "campaign_id": manifest["campaign_id"],
+        "limits": {"max_jobs": manifest["totals"]["jobs"],
+                   "max_total_shots": manifest["totals"]["shots"]},
+        "created_utc": _now()})
+    return path
+
+
+def ledger_entries(path, manifest_sha=None):
+    header = json.loads((Path(path) / "ledger.json").read_text())
+    if header.get("schema") != LEDGER_SCHEMA:
+        raise ValueError("Unexpected ledger (pilot and single-block ledgers cannot be reused)")
+    if manifest_sha is not None and header["manifest_sha256"] != manifest_sha:
+        raise ValueError("Ledger belongs to another manifest")
+    entries = [json.loads(p.read_text()) for p in sorted(Path(path).glob("entry-*.json"))]
+    return header, entries
+
+
+next_entry = c.next_entry
+
+
+def ledger_check(path, manifest, manifest_sha, plan_sha, max_shots):
+    header, entries = ledger_entries(path, manifest_sha)
+    if any(e["plan_sha256"] == plan_sha for e in entries):
+        raise ValueError("This plan is already in the ledger; inspect its job, do not resubmit")
+    expected = next_entry(manifest, entries)
+    if expected is None or expected["plan_sha256"] != plan_sha:
+        raise ValueError("Out of order: next manifest job is "
+                         + (expected["slot"] if expected else "none (campaign complete)"))
+    if len(entries) >= header["limits"]["max_jobs"]:
+        raise ValueError("Campaign job limit reached")
+    if sum(e["max_shots"] for e in entries) + max_shots > header["limits"]["max_total_shots"]:
+        raise ValueError("Campaign cumulative shot limit would be exceeded")
+    return entries
+
+
+def ledger_claim(path, entry):
+    _, entries = ledger_entries(path)
+    target = Path(path) / f"entry-{len(entries) + 1:02d}.json"
+    v1.write_json(target, entry)
+    return target
+
+
+# ---------------------------------------------------------------- live checks
+def check_live(snapshot, auth):
+    """Pre-submission checks for a 12-mode / 6-photon multiplexed job."""
+    if str(snapshot.get("provider_type")).strip('"').lower() not in {"qpu", "physical"}:
+        raise ValueError("Live provider does not identify a physical QPU")
+    if snapshot.get("provider_name") != auth["expected_provider_name"]:
+        raise ValueError("Live provider name differs from the authorized one")
+    status = snapshot.get("platform_status")
+    if status is not None and str(status).strip('"').lower() not in {"available", "running"}:
+        raise ValueError(f"Live platform status is {status!r}, not available/running")
+    specs = snapshot.get("specs") or {}
+    if specs.get("detector") != t.EXPECTED_DETECTOR:
+        raise ValueError(f"Live detector {specs.get('detector')!r} is not the reviewed one")
+    connected = specs.get("connected_input_modes")
+    if not isinstance(connected, list) or not set(REQUIRED_INPUTS) <= set(connected):
+        raise ValueError(f"Live connected_input_modes do not include {REQUIRED_INPUTS}")
+    commands = specs.get("available_commands")
+    if commands is not None and "sample_count" not in commands:
+        raise ValueError("Live platform does not offer sample_count")
+    constraints = specs.get("constraints") or {}
+    for label, value in (("mode", MODES), ("photon", PHOTONS)):
+        lo, hi = (constraints.get(f"{b}_{label}_count") for b in ("min", "max"))
+        if type(lo) is not int or type(hi) is not int or not lo <= value <= hi:
+            raise ValueError(f"Live {label} constraints do not admit {value} {label}s")
+
+
+def live_check(authorization, output, *, runtime_factory=v1.load_runtime):
+    """Query live specs and apply the multiplexed pre-submission checks; never submits."""
+    auth = json.loads(Path(authorization).read_text())
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    _, helper, factory = runtime_factory()
+    with v1.bounded_wait(120):
+        snapshot = t.live_snapshot(factory(), helper)
+    v1.write_json(output / "live-specs.json", t.serializable_snapshot(snapshot))
+    try:
+        check_live(snapshot, auth)
+        verdict = "PASS"
+    except ValueError as error:
+        verdict = "BLOCK: " + str(error)
+    report = {"verdict": verdict, "platform_status": snapshot.get("platform_status"),
+              "waiting_jobs": snapshot.get("waiting_jobs"),
+              "performances": snapshot.get("performances"),
+              "provider_name": snapshot.get("provider_name"),
+              "queried_utc": snapshot["queried_utc"], "submit_called": False,
+              "provenance": c.metadata()}
+    v1.write_json(output / "live-check.json", report)
+    return report
+
+
+# ---------------------------------------------------------------- results
+def counts_record(decoded, plan, *, evidence_kind):
+    """Plain-JSON copy of returned states; no event is dropped or relabelled."""
+    modes = plan["design"]["modes"]
+    rows, seen = [], set()
+    for state, count in decoded["results"].items():
+        occupation = [int(n) for n in state]
+        if (len(occupation) != modes or tuple(occupation) in seen
+                or int(count) != count or count < 0):
+            raise ValueError("Malformed provider counts")
+        seen.add(tuple(occupation))
+        rows.append({"state": occupation, "count": int(count)})
+    rows.sort(key=lambda r: r["state"])
+    return {"schema": COUNTS_SCHEMA, "evidence_kind": evidence_kind,
+            "circuits": plan["design"]["circuits"], "modes": modes,
+            "physical_input": plan["design"]["physical_input"],
+            "output_labels": plan["design"]["output_labels"],
+            "detector_declared_by_provider": t.EXPECTED_DETECTOR,
+            "filtering": {"min_detected_photons": plan["parameters"]["min_detected_photons"],
+                          "final_mode_number": modes, "discarded_events": None},
+            "physical_attempts": None, "rows": rows,
+            "states_with_value_above_one": sum(max(r["state"]) > 1 for r in rows),
+            "total": sum(r["count"] for r in rows)}
+
+
+def _preserve(result, helper, plan, output, evidence_kind):
+    from perceval.serialization import serialize
+    result.dump(str(output / "vendor-result.res"))
+    v1.write_json(output / "vendor-metadata.json",
+                  json.loads(json.dumps(dict(result.meta_data or {}), default=str)))
+    decoded = helper.retrieve_results(result)
+    v1.write_json(output / "perceval-result.json", serialize(decoded))
+    try:
+        v1.write_json(output / "threshold-counts.json",
+                      counts_record(decoded, plan, evidence_kind=evidence_kind))
+        status = "PASS"
+    except (KeyError, ValueError, TypeError) as error:
+        status = "FAIL: " + str(error)
+    files = {p.name: v1.sha(p) for p in sorted(output.iterdir()) if p.is_file()}
+    receipt = {"status": "CAPTURED", "evidence_kind": evidence_kind,
+               "threshold_export": status, "files": files, "physical_attempts": None,
+               "pnr": False, "physical_success_claim": False}
+    v1.write_json(output / "receipt.json", receipt)
+    return receipt
+
+
+# ---------------------------------------------------------------- remote paths
+def execute(plan_path, authorization, manifest_path, output, *,
+            runtime_factory=v1.load_runtime, evidence_kind="hardware_threshold_capture",
+            job_lister=None):
+    """One authorized multiplexed job of the manifest. The only submission in this module."""
+    plan_path, manifest_path = Path(plan_path).resolve(), Path(manifest_path).resolve()
+    plan = read_plan(plan_path)
+    auth, manifest = check_authorization(authorization, manifest_path)
+    plan_sha, manifest_sha = v1.sha(plan_path), v1.sha(manifest_path)
+    if plan_sha not in {e["plan_sha256"] for e in manifest["entries"]}:
+        raise ValueError("Plan is not in the authorized manifest")
+    prefix = authorized_prefix(auth, manifest)
+    if plan["campaign"]["position"] > prefix["through_position"]:
+        raise ValueError("Job beyond the authorized prefix (positions 1.."
+                         f"{prefix['through_position']}); a new authorization is required")
+    ledger = Path(auth["campaign_ledger"])
+    ledger_check(ledger, manifest, manifest_sha, plan_sha, plan["max_shots"])
+    claim_path = plan_path.parent / "submission-claim.json"
+    if claim_path.exists():
+        raise FileExistsError("Plan already claimed; inspect that job instead of resubmitting")
+    output = Path(output).resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    v1.write_json(output / "request.json", {
+        "plan": plan, "plan_sha256": plan_sha, "manifest_sha256": manifest_sha,
+        "authorization_sha256": v1.sha(authorization), "operator": auth["operator"],
+        "approval_reference": auth["approval_reference"], "tgcc_project": auth["tgcc_project"],
+        "cost_estimate": auth["cost_estimate"],
+        "capability_evidence": auth["capability_evidence"], "provenance": c.metadata()})
+    stage, before = "before_remote_contact", None
+    try:
+        with v1.bounded_wait(plan["wall_seconds"]):
+            pcvl, helper, factory = runtime_factory()
+            experiment, _ = build_experiment(pcvl, plan)
+            job = helper.make_job("sample_count", experiment, params=dict(plan["parameters"]),
+                                  max_shots=plan["max_shots"], max_samples=plan["max_samples"])
+            job.dump(str(output / "request.job"))
+            stage = "querying_live_specs"
+            qpu = factory()
+            snapshot = t.live_snapshot(qpu, helper)
+            v1.write_json(output / "live-specs.json", t.serializable_snapshot(snapshot))
+            check_live(snapshot, auth)
+            ledger_check(ledger, manifest, manifest_sha, plan_sha, plan["max_shots"])
+            entry = {"plan_sha256": plan_sha, "slot": plan["campaign"]["slot"],
+                     "circuits": plan["design"]["circuits"], "max_shots": plan["max_shots"],
+                     "output": str(output), "created_utc": _now(),
+                     "status": "submission_may_have_occurred_do_not_retry"}
+            v1.write_json(claim_path, entry)
+            entry_path = ledger_claim(ledger, entry)
+            before = t._jobs_record(output, "jobs-before-submit.json", job_lister)
+            stage = "submission_may_have_occurred"
+            pending = qpu.submit(job)  # The only hardware submission in this module.
+            identifiers = t.job_identifiers(pending)
+            v1.write_json(output / "job-identifiers.json",
+                          identifiers | {"ledger_entry": entry_path.name})
+            print("SUBMITTED job identifiers: " + json.dumps(identifiers),
+                  file=sys.stderr, flush=True)
+            stage = "waiting_for_existing_job"
+            result = pending.join() if callable(getattr(pending, "join", None)) else pending
+            stage = "preserving_native_result"
+            return _preserve(result, helper, plan, output, evidence_kind)
+    except BaseException as exc:
+        if stage in ("submission_may_have_occurred", "waiting_for_existing_job"):
+            t._jobs_record(output, "jobs-after-interruption.json", job_lister, before=before)
+        v1.write_json(output / "interruption.json", {
+            "stage": stage, "exception_type": type(exc).__name__,
+            "message": str(exc)[:500], "automatic_retry": False, "created_utc": _now(),
+            "instruction": "Use `fetch` with the job id; never infer that no job was submitted"})
+        raise
+
+
+def fetch(job_id, plan_path, output, *, connection_factory=None, helper=None,
+          evidence_kind="hardware_threshold_capture"):
+    """Retrieve an already submitted job's result; never submits."""
+    plan = read_plan(plan_path)
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    v1.write_json(output / "fetch.json", {"job_id": job_id, "plan_sha256": v1.sha(plan_path),
+                                          "fetched_utc": _now(), "provenance": c.metadata()})
+    if connection_factory is None:
+        from qat.qlmaas import QLMaaSConnection as connection_factory
+    if helper is None:
+        from perceval_interop import MyQLMHelper as helper
+    result = connection_factory().get_result(job_id)
+    return _preserve(result, helper, plan, output, evidence_kind)
+
+
+# ---------------------------------------------------------------- checkpoint
+# Technical go/no-go between jobs, fixed before the campaign. Never inspects the
+# P40 two-click success fraction q (no optional stopping on the outcome).
+CHECKPOINT_RULES = dict(c.CHECKPOINT_RULES, min_block_event_share=0.10)
+
+
+def _mode_of_single(pattern_row):
+    return [b * 4 + i for b, p in enumerate(pattern_row) for i in range(4) if p >> (3 - i) & 1]
+
+
+def checkpoint(manifest_path, capture_dirs, *, rules=CHECKPOINT_RULES):
+    """Per-job technical checks on multiplexed captures: GO, CHECK or STOP (local)."""
+    from scipy.stats import binom
+    _, data, sources = load_captures(manifest_path, capture_dirs)
+    jobs = []
+    for item, src in zip(data, sources):
+        pats, counts = item["patterns"], item["counts"]
+        n = float(counts.sum())
+        pops = POP[pats]
+        clicks = pops.sum(axis=1)
+        singles = np.zeros(MODES)
+        for row, k in zip(pats[clicks == 1], counts[clicks == 1]):
+            singles[_mode_of_single(row)[0]] += k
+        eta = c._declared_transmittance(src["directory"])
+        stop, check, blocks = [], [], []
+        if eta is not None and eta < rules["min_declared_transmittance_percent"]:
+            stop.append(f"declared transmittance {eta} % < "
+                        f"{rules['min_declared_transmittance_percent']} %")
+        for b, cid in enumerate(item["circuits"]):
+            share = float(counts[pops[:, b] > 0].sum() / n)
+            blocks.append({"block": b, "circuit_id": cid, "event_share": round(share, 4)})
+            if share < rules["min_block_event_share"]:
+                stop.append(f"block {b} ({cid}) clicks in only {share:.1%} of events")
+            if cid in m.CALIBRATION_CIRCUITS:
+                stray = float(counts[(pats[:, b] & 0b0011) > 0].sum() / n)
+                if stray > rules["max_crosstalk_fraction_calibration"]:
+                    stop.append(f"block {b} ({cid}): {stray:.2%} of events click its modes 2/3")
+            if _is_p40(cid):
+                s = singles[4 * b:4 * b + 4]
+                if s.sum() and (s / s.sum()).min() < rules["min_single_share_p40_mode"]:
+                    stop.append(f"block {b} ({cid}): a mode receives < "
+                                f"{rules['min_single_share_p40_mode']:.0%} of singles")
+        two = clicks == 2
+        cross_pairs = two & ((pops > 0).sum(axis=1) == 2)
+        n_cross = float(counts[cross_pairs].sum())
+        w_cross = sum(singles[i] * singles[j] for i in range(MODES) for j in range(i + 1, MODES)
+                      if i // 4 != j // 4)
+        for b, cid in enumerate(item["circuits"]):
+            if cid != "hom" or not n_cross or not w_cross:
+                continue
+            hom = float(counts[two & (pats[:, b] == int("1100", 2))].sum())
+            w_hom = 0.5 * singles[4 * b] * singles[4 * b + 1]
+            p_dip = float(binom.cdf(int(hom), int(hom + n_cross), w_hom / (w_hom + w_cross)))
+            blocks[b]["hom_dip_p_value"] = p_dip
+            if p_dip > rules["hom_dip_p_value"]:
+                check.append(f"block {b} HOM dip not significant (p = {p_dip:.3f})")
+        jobs.append({"slot": item["slot"], "circuits": list(item["circuits"]),
+                     "nonempty_events": int(n), "declared_transmittance_percent": eta,
+                     "blocks": blocks, "cross_block_two_click_events": int(n_cross),
+                     "verdict": "STOP" if stop else "CHECK" if check else "GO",
+                     "reasons": stop + check})
+    worst = ("STOP" if any(j["verdict"] == "STOP" for j in jobs) else
+             "CHECK" if any(j["verdict"] == "CHECK" for j in jobs) else "GO")
+    return {"verdict": worst, "jobs": jobs, "rules": rules,
+            "inspects_p40_success_fraction": False, "network_used": False}
+
+
 # ---------------------------------------------------------------- CLI
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
@@ -767,6 +1112,33 @@ def main(argv=None):
     p = sub.add_parser("preflight", help="Build every job offline in ccc-quantum")
     p.add_argument("--manifest", required=True, type=Path)
     p.add_argument("--output", required=True, type=Path)
+    p = sub.add_parser("ledger-init", help="Create the multiplexed campaign ledger (local)")
+    p.add_argument("--manifest", required=True, type=Path)
+    p.add_argument("--output", required=True, type=Path)
+    p = sub.add_parser("next", help="Next job to run and ledger totals (local)")
+    p.add_argument("--manifest", required=True, type=Path)
+    p.add_argument("--ledger", required=True, type=Path)
+    p = sub.add_parser("check-authorization", help="Validate the authorization (local)")
+    p.add_argument("--manifest", required=True, type=Path)
+    p.add_argument("--authorization", required=True, type=Path)
+    p = sub.add_parser("live-check", help="Live specs + pre-submission checks; never submits")
+    p.add_argument("--authorization", required=True, type=Path)
+    p.add_argument("--output", required=True, type=Path)
+    p = sub.add_parser("run", help="Submit ONE authorized multiplexed job to the QPU")
+    p.add_argument("--execute-qpu", required=True, action="store_true")
+    p.add_argument("--plan", required=True, type=Path)
+    p.add_argument("--manifest", required=True, type=Path)
+    p.add_argument("--authorization", required=True, type=Path)
+    p.add_argument("--output", required=True, type=Path)
+    p = sub.add_parser("status", help="Status of an existing job; never submits")
+    p.add_argument("--job-id", required=True)
+    p = sub.add_parser("fetch", help="Retrieve an existing job's result; never submits")
+    p.add_argument("--job-id", required=True)
+    p.add_argument("--plan", required=True, type=Path)
+    p.add_argument("--output", required=True, type=Path)
+    p = sub.add_parser("checkpoint", help="Technical GO/CHECK/STOP on captures so far (local)")
+    p.add_argument("--manifest", required=True, type=Path)
+    p.add_argument("--capture", required=True, type=Path, action="append")
     p = sub.add_parser("synthesize", help="Labelled synthetic captures (local, not QPU)")
     p.add_argument("--manifest", required=True, type=Path)
     p.add_argument("--output", required=True, type=Path)
@@ -784,6 +1156,30 @@ def main(argv=None):
                   "totals": json.loads(path.read_text())["totals"], "network_used": False}
     elif args.command == "preflight":
         result = preflight_all(args.manifest, args.output)
+    elif args.command == "ledger-init":
+        result = {"ledger": str(ledger_init(args.output, args.manifest))}
+    elif args.command == "next":
+        manifest = read_manifest(args.manifest)
+        header, entries = ledger_entries(args.ledger, v1.sha(args.manifest))
+        result = {"next": next_entry(manifest, entries), "jobs_claimed": len(entries),
+                  "shots_reserved": sum(e["max_shots"] for e in entries),
+                  "limits": header["limits"]}
+    elif args.command == "check-authorization":
+        auth, manifest = check_authorization(args.authorization, args.manifest)
+        result = {"verdict": "PASS", "totals": manifest["totals"],
+                  "authorized_prefix": authorized_prefix(auth, manifest),
+                  "tgcc_project": auth["tgcc_project"], "cost_estimate": auth["cost_estimate"]}
+    elif args.command == "live-check":
+        result = live_check(args.authorization, args.output)
+    elif args.command == "run":
+        result = execute(args.plan, args.authorization, args.manifest, args.output,
+                         job_lister=t.qlmaas_job_ids)
+    elif args.command == "status":
+        result = {"job_id": args.job_id, "status": t.job_status(args.job_id)}
+    elif args.command == "fetch":
+        result = fetch(args.job_id, args.plan, args.output)
+    elif args.command == "checkpoint":
+        result = checkpoint(args.manifest, args.capture)
     elif args.command == "synthesize":
         result = {"synthetic_captures": str(synthesize(args.manifest, args.output,
                                                        seed=args.seed))}
